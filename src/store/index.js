@@ -28,7 +28,9 @@ export const store = new Vuex.Store({
       Dateofbirth_YYYY__c: '',
       Language__c: '',
       ROP_Number__c: '',
-      DOB__c: ''
+      DOB__c: '',
+      Account__c: '',
+      Flg_Register__c: false
     },
     contextPDPA: '',
     pathJs: {
@@ -88,26 +90,10 @@ export const store = new Vuex.Store({
               Dateofbirth_YYYY__c: '',
               Language__c: '',
               ROP_Number__c: '',
-              DOB__c: ''
+              DOB__c: '',
+              Account__c: '',
+              Flg_Register__c: false
             }
-            // let formInputData = {
-            //   Id: '',
-            //   Title: 'Mr.',
-            //   First_Name__c: data.First_Name__c,
-            //   Middle_Name__c: 'xxx',
-            //   Last_Name__c: data.Last_Name__c,
-            //   Country_Code__c: '93',
-            //   MobilePhone: '111111119',
-            //   Email: data.email,
-            //   Nationality__c: 'Andorra',
-            //   Gender__c: 'Male',
-            //   Dateofbirth_DD__c: '01',
-            //   Dateofbirth_MM__c: '01',
-            //   Dateofbirth_YYYY__c: '2000',
-            //   Language__c: 'TH',
-            //   ROP_Number__c: '123456798',
-            //   DOB__c: ''
-            // }
             commit('setFormInputData', formInputData)
           }
           resolve(result)

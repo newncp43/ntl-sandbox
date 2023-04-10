@@ -61,7 +61,8 @@ export default {
       ddlLanguage: [
         { value: 'TH', label: 'TH' },
         { value: 'EN', label: 'EN' }
-      ]
+      ],
+      termsAndConditions: 'Membership in THAI Customer ID Program is subject to the following Terms and Conditions. These Terms and COnditions may be revised by THAI at any time.<br/>1. THAI Customer ID Program is open to any person 16 years of age or older who has a mailing address in Thailand or any country which has not prohibited participation in the frequent flyer program.<br/>2. Corporations or other legal entities cannot be enrolled as members.<br/>3. Only one person can be enrolled per THAI Customer ID account.<br/>Membership will be listed under the participant’s full name in English including title (Mr. Mrs. etc.).The individual’s signature or electronic acceptance of Terms and Conditions is required for enrolment and/or name or address changes. (Documentation of legal name change must be attached).'
     }
   },
   getPersonalInfo (params) {
@@ -90,7 +91,9 @@ export default {
         Dateofbirth_YYYY__c: '2001',
         Language__c: 'TH',
         ROP_Number__c: '12345',
-        DOB__c: '01/01/2001'
+        DOB__c: '01/01/2001',
+        Account__c: '123456654',
+        Flg_Register__c: false
       }
     }
     // }

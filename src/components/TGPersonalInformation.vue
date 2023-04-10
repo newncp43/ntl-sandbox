@@ -8,7 +8,7 @@
     <div class="header-topic">
       <h2 style="font-size: 30pt;">Personal Information</h2>
     </div>
-    <div style="font-size: 30px; text-align:center">Apply for membership with Thai airway, connect to ROP system, Consent to track information</div>
+    <div style="font-size: 30px; text-align:center">Apply for membership with THAI Airways, connect to ROP system, Consent to track information</div>
     <v-form ref="form" v-model="valid" lazy-validation>
       <v-container>
         <h4 style="font-size: 30px; margin-bottom: 30px;">Personal Information</h4>
@@ -38,9 +38,10 @@
             <v-text-field
               v-model="inputData.First_Name__c"
               :rules="FirstnameRules"
-              label="First Name"
-              placeholder="First Name"
+              label="First Name (as Per Passport)"
+              placeholder="First Name (as Per Passport)"
               @keypress="onlyGeneralChar"
+              @keyup="onKeyupFirstName"
               dense outlined 
               required
             ></v-text-field>
@@ -53,6 +54,7 @@
               v-model="inputData.Middle_Name__c"
               label="Middle Name"
               placeholder="Middle Name"
+              @keypress="onlyGeneralChar"
               dense outlined 
             ></v-text-field>
           </div>
@@ -65,12 +67,47 @@
             <v-text-field
               v-model="inputData.Last_Name__c"
               :rules="LastnameRules"
-              label="Last Name"
-              placeholder="Last Name"
+              label="Last Name (as Per Passport)"
+              placeholder="Last Name (as Per Passport)"
               @keypress="onlyGeneralChar"
+              @keyup="onKeyupLastName"
               dense outlined 
               required
             ></v-text-field>
+          </div>
+          <div class="col-md-2 col-sm-4 padding-b0">
+            Nationality<span style="color: red;">*</span>
+          </div>
+          <div class="col-md-3 col-sm-8 padding-b0">
+            <v-select
+              v-model="inputData.Nationality__c"
+              :rules="NationalRules"
+              :items="ddlData.ddlNationality"
+              item-text="label"
+              item-value="value"
+              label="Nationality"
+              dense outlined 
+              required
+              :menu-props="{ top: false, offsetY: true }"
+            />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-2 col-sm-4 padding-b0">
+            Email<span style="color: red;">*</span>
+          </div>
+          <div class="col-md-3 col-sm-8 padding-b0">
+            <v-text-field
+              v-model="inputData.Email"
+              :rules="emailRules"
+              label="Email"
+              placeholder="example@newtg.com"
+              dense outlined 
+              required
+              disabled
+              ></v-text-field>
+              <!-- :disabled="disabledHasId" -->
           </div>
           <div class="col-md-2 col-sm-4 padding-b0">
             Mobile Number<span style="color: red;">*</span>
@@ -104,40 +141,6 @@
                 />
               </div>
             </div>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-md-2 col-sm-4 padding-b0">
-            Email<span style="color: red;">*</span>
-          </div>
-          <div class="col-md-3 col-sm-8 padding-b0">
-            <v-text-field
-              v-model="inputData.Email"
-              :rules="emailRules"
-              label="Email"
-              placeholder="example@newtg.com"
-              dense outlined 
-              required
-              disabled
-              ></v-text-field>
-              <!-- :disabled="disabledHasId" -->
-          </div>
-          <div class="col-md-2 col-sm-4 padding-b0">
-            National<span style="color: red;">*</span>
-          </div>
-          <div class="col-md-3 col-sm-8 padding-b0">
-            <v-select
-              v-model="inputData.Nationality__c"
-              :rules="NationalRules"
-              :items="ddlData.ddlNationality"
-              item-text="label"
-              item-value="value"
-              label="National"
-              dense outlined 
-              required
-              :menu-props="{ top: false, offsetY: true }"
-            />
           </div>
         </div>
         <div class="row">
@@ -221,7 +224,9 @@
             <v-text-field
               v-model="inputData.ROP_Number__c"
               label="ROP Number" maxlength="10"
-              placeholder="ROP Number"
+              placeholder="sample AB12345"
+              @keypress="onKeypressROPNumber"
+              @keyup="onKeyupROPNumber"
               dense outlined 
               required
             ></v-text-field>
@@ -235,7 +240,7 @@
               v-model="acceptTermCond"
               :label="`Agreement`"
               :rules="TermsRules"
-              dense outlined 
+              dense outlined readonly
               required
             ></v-checkbox>
             <div style="display: inline-block;">Policy Detail : <span class="read-text-policy" @click.stop="clickDetailPolicy()">Click</span></div>
@@ -259,7 +264,7 @@
             <v-card-title>{{ title }}</v-card-title>
                 <!-- <v-divider></v-divider> -->
             <v-card-text v-if="dialog" name="scrollBarTableLookup" @scroll="onScrollTable">
-              <div name="tableLookupShowAllResult">{{ content }}</div>
+              <div v-html="ddlData.termsAndConditions" name="tableLookupShowAllResult"></div>
             </v-card-text>
             <div style="padding:15px;">
               <v-btn @click="btnAccept()" color="primary" @click.stop="dialog = false" :disabled="acceptBtnDisabled" variant="tonal" style="width:400;">
@@ -413,7 +418,7 @@ export default {
       ],
       defaultCountry: 'TH',
       select: null,
-      title: 'Term and Condition',
+      title: 'Terms and Conditions',
       content: 'Membership in THAI Customer ID Program is subject to the following Terms and Conditions. These Terms and Conditions may be revised by THAI at anytime. 1.THAI Customer ID Program is open to any person 2 years of age or older who has a mailing address in Thailand or any country which has not prohilbited participation in frequent flyer program.',
       dialog: true,
       dialogSaveResult: false,
@@ -477,7 +482,7 @@ export default {
       return days
     },
     disabledHasId () {
-      return this.inputData.Id !== ''
+      return this.inputData.Id !== '' && this.inputData.Flg_Register__c
     },
     acceptBtnDisabled () {
       return !this.acceptBtnDisableFlg && !this.acceptTermCond
@@ -550,6 +555,21 @@ export default {
     },
     cancelRegis () {
       this.$router.push({ path: 'Register' })
+    },
+    onKeyupFirstName () {
+      this.inputData.First_Name__c = this.inputData.First_Name__c.toUpperCase()
+    },
+    onKeyupLastName () {
+      this.inputData.Last_Name__c = this.inputData.Last_Name__c.toUpperCase()
+    },
+    onKeypressROPNumber ($event) {
+      let keyCode = ($event.keyCode ? $event.keyCode : $event.which)
+      if ((keyCode < 48 || keyCode > 57) && (keyCode < 65 || keyCode > 90) && (keyCode < 97 || keyCode > 122) && (keyCode < 3585 || keyCode > 3660)) { // 46 is dot
+        $event.preventDefault()
+      }
+    },
+    onKeyupROPNumber () {
+      this.inputData.ROP_Number__c = this.inputData.ROP_Number__c.toUpperCase()
     }
   }
 }
