@@ -117,6 +117,21 @@ export const store = new Vuex.Store({
           resolve(result)
         }, data)
       })
+    },
+    logout: ({commit}, data) => {
+      return new Promise((resolve, reject) => {
+        login.logout(result => {
+          console.log('logout result', result)
+          resolve(result)
+        }, data)
+      })
+    },
+    sendMsg: ({ commit }, data) => {
+      login.sendMsg(result => {
+        if (result) {
+          console.log('sendMsg successfully', result)
+        }
+      }, data)
     }
   }
 })

@@ -124,5 +124,34 @@ export default {
     } else {
       setTimeout(() => callback(mockup.getPathJs()), 100)
     }
+  },
+  logout (callback, params) {
+    if (process.env.NODE_ENV === 'production') {
+      console.log('params login == ', params)
+      LCC.callApex(
+        'MINTEL_SignInCustomerController.logout',
+        (result, event) => {
+          console.log('result login == ', result)
+          if (event.status) {
+            callback(result)
+          } else if (event.type === 'exception') {
+            console.log(event.message + ' : ' + event.where)
+          } else {
+            console.log('Unknown Error', event)
+          }
+        },
+        { escape: false }
+      )
+    } else {
+      setTimeout(() => callback(mockup.save()), 100)
+    }
+  },
+  sendMsg (callback, paramMsg) {
+    if (process.env.NODE_ENV === 'production') {
+      console.log('paramMsg == ', paramMsg)
+      LCC.sendMessage(paramMsg)
+      // console.log('sendMsgApi', paramMsg)
+      callback()
+    }
   }
 }

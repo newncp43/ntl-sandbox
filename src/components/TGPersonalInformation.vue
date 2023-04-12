@@ -4,6 +4,7 @@
       <div class="imgLogo">
         <img src="../assets/thaiair.jpg" width="83" />
       </div>
+      <label style="margin-left:15px; margin-right:15px; float:right; color:white;" class="logout" @click="clickLogout">Logout</label>
     </v-footer>
     <div class="header-topic">
       <h2 style="font-size: 30pt;">Personal Information</h2>
@@ -55,6 +56,7 @@
               label="Middle Name"
               placeholder="Middle Name"
               @keypress="onlyGeneralChar"
+              @keyup="onKeyupMidName"
               dense outlined 
             ></v-text-field>
           </div>
@@ -134,6 +136,7 @@
                   :rules="MobilePhoneRule"
                   @keypress="onlyNumber"
                   label=""
+                  placeholder="Ex. 099988xxxx"
                   maxlength="10"
                   inputmode="decimal"
                   dense outlined 
@@ -238,9 +241,9 @@
             <v-checkbox v-if="!disabledHasId" class="tick-accept" :style="acceptTermCond ? 'background-color:#D0F0CD;' : ''"
               color="success"
               v-model="acceptTermCond"
-              :label="`Agreement`"
+              :label="`Accept`"
               :rules="TermsRules"
-              dense outlined readonly
+              dense outlined :readonly="!acceptTermCond"
               required
             ></v-checkbox>
             <div style="display: inline-block;">Policy Detail : <span class="read-text-policy" @click.stop="clickDetailPolicy()">Click</span></div>
@@ -250,7 +253,7 @@
           <div class="col-12">
             <!-- <v-btn @click="cancelRegis()" variant="outlined" class="margin-r20">Cancel</v-btn> -->
 
-            <v-btn @click="saveBt()" color="info">Update</v-btn>
+            <v-btn @click="saveBt()" color="info"> {{disabledHasId ? 'Update' : 'Register'}} </v-btn>
           </div>
         </div>
 
@@ -264,7 +267,8 @@
             <v-card-title>{{ title }}</v-card-title>
                 <!-- <v-divider></v-divider> -->
             <v-card-text v-if="dialog" name="scrollBarTableLookup" @scroll="onScrollTable">
-              <div v-html="ddlData.termsAndConditions" name="tableLookupShowAllResult"></div>
+              <!-- <div v-html="ddlData.termsAndConditions" name="tableLookupShowAllResult"></div> -->
+              <div v-html="content" name="tableLookupShowAllResult"></div>
             </v-card-text>
             <div style="padding:15px;">
               <v-btn @click="btnAccept()" color="primary" @click.stop="dialog = false" :disabled="acceptBtnDisabled" variant="tonal" style="width:400;">
@@ -299,9 +303,9 @@
                 <img src="../assets/thaiair.jpg" width="83" />
               </div>
             </v-footer>
-            <div class="title-dialog" :style="saveResult.status ? 'display: none' : ''">{{'Error!'}}</div>
-            <v-card-text v-if="saveResult.status" style="background-color:#f2f2f2; padding:0px; margin:15px; padding:5px; width:auto;">
-              You have completed registarion. Verification link has been sent to <span style="color:blue; text-decoration:underline; ">{{ inputData.Email }}</span> please verify by clicking link in the email.
+            <div class="title-dialog">{{saveResult.status ? 'Success!' : 'Error!'}}</div>
+            <v-card-text v-if="saveResult.status">
+              Registration Successful.
             </v-card-text>
             <v-card-text v-else>
               {{saveResult.message}}
@@ -362,6 +366,11 @@
 .padding-b0 {
   padding-bottom: 0px;
 }
+.logout:hover {
+  cursor: pointer;
+  color: blue;
+  text-decoration: underline;
+}
 </style>
 
 
@@ -419,7 +428,7 @@ export default {
       defaultCountry: 'TH',
       select: null,
       title: 'Terms and Conditions',
-      content: 'Membership in THAI Customer ID Program is subject to the following Terms and Conditions. These Terms and Conditions may be revised by THAI at anytime. 1.THAI Customer ID Program is open to any person 2 years of age or older who has a mailing address in Thailand or any country which has not prohilbited participation in frequent flyer program.',
+      content: 'Membership in THAI Customer ID Program is subject to the following Terms and Conditions. These Terms and Conditions may be revised by THAI at any time.<br/>1. THAI Customer ID Program is open to any person 16 years of age or older who has a mailing address in Thailand or any country which has not prohibited participation in the frequent flyer program.<br/>2. Corporations or other legal entities cannot be enrolled as members.<br/>3. Only one person can be enrolled per THAI Customer ID account.<br/>Membership will be listed under the participant’s full name in English including title (Mr. Mrs. etc.).<br/>The individual’s signature or electronic acceptance of Terms and Conditions is required for enrolment and/or name or address changes. (Documentation of legal name change must be attached).',
       dialog: true,
       dialogSaveResult: false,
       dialogRegisResult: false,
@@ -511,8 +520,7 @@ export default {
     },
     onlyGeneralChar ($event) {
       let keyCode = ($event.keyCode ? $event.keyCode : $event.which)
-      console.log('keyCode', keyCode)
-      if ((keyCode < 65 || keyCode > 90) && (keyCode < 97 || keyCode > 122) && (keyCode < 3585 || keyCode > 3660)) { // 46 is dot
+      if (keyCode !== 32 && (keyCode < 65 || keyCode > 90) && (keyCode < 97 || keyCode > 122) && (keyCode < 3585 || keyCode > 3660)) { // 46 is dot
         $event.preventDefault()
       }
     },
@@ -528,13 +536,13 @@ export default {
         // this.$store.dispatch('saveUserData', this.inputData)
         this.$store.dispatch('saveUserData', this.inputData)
           .then(res => {
-            if (this.inputData.Id !== '') {
+            if (this.disabledHasId) {
               this.dialogSaveResult = true
             } else {
-              if (res.status) {
-                this.inputData.Id = res.userId
-              }
               this.dialogRegisResult = true
+            }
+            if (res.status) {
+              this.$store.dispatch('getPersonalInfo', {userId: this.userId})
             }
             this.saveResult = res
           })
@@ -562,6 +570,9 @@ export default {
     onKeyupLastName () {
       this.inputData.Last_Name__c = this.inputData.Last_Name__c.toUpperCase()
     },
+    onKeyupMidName () {
+      this.inputData.Middle_Name__c = this.inputData.Middle_Name__c.toUpperCase()
+    },
     onKeypressROPNumber ($event) {
       let keyCode = ($event.keyCode ? $event.keyCode : $event.which)
       if ((keyCode < 48 || keyCode > 57) && (keyCode < 65 || keyCode > 90) && (keyCode < 97 || keyCode > 122) && (keyCode < 3585 || keyCode > 3660)) { // 46 is dot
@@ -570,6 +581,16 @@ export default {
     },
     onKeyupROPNumber () {
       this.inputData.ROP_Number__c = this.inputData.ROP_Number__c.toUpperCase()
+    },
+    clickLogout () {
+      this.$store.dispatch('logout')
+        .then(res => {
+          if (res.status) {
+            this.$store.dispatch('sendMsg', {
+              loginType: 'logout'
+            })
+          }
+        })
     }
   }
 }
