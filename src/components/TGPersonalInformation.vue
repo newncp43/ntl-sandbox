@@ -1,5 +1,11 @@
 <template>
   <div name="tg-personal-information">
+    <v-overlay :value="overlay">
+      <v-progress-circular
+        :size="70" :width="5"
+        indeterminate color="#e6e6fa"
+      ></v-progress-circular>
+    </v-overlay>
     <v-footer color="#380e62" padless height="50">
       <div class="imgLogo">
         <img src="../assets/thaiair.jpg" width="83" />
@@ -182,6 +188,8 @@
                   v-model="inputData.Dateofbirth_MM__c"
                   :rules="DateOfBirthRules"
                   :items="fixDdl.month"
+                  item-text="desc"
+                  item-value="value"
                   label="Month"
                   dense outlined 
                   required
@@ -379,9 +387,21 @@
 export default {
   data () {
     return {
+      overlay: true,
       fixDdl: {
         day: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31'],
-        month: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
+        month: [{value: '01', desc: 'January'},
+          {value: '02', desc: 'February'},
+          {value: '03', desc: 'March'},
+          {value: '04', desc: 'April'},
+          {value: '05', desc: 'May'},
+          {value: '06', desc: 'June'},
+          {value: '07', desc: 'July'},
+          {value: '08', desc: 'August'},
+          {value: '09', desc: 'September'},
+          {value: '10', desc: 'October'},
+          {value: '11', desc: 'November'},
+          {value: '12', desc: 'December'}]
       },
       valid: true,
       TitleRules: [
@@ -452,6 +472,7 @@ export default {
         if (res.status) {
           this.$store.dispatch('getPersonalInfo', {userId: this.userId})
         }
+        this.overlay = false
       })
     this.$nextTick(() => {
       this.dialog = false
@@ -520,18 +541,14 @@ export default {
     },
     onlyGeneralChar ($event) {
       let keyCode = ($event.keyCode ? $event.keyCode : $event.which)
-      if (keyCode !== 32 && (keyCode < 65 || keyCode > 90) && (keyCode < 97 || keyCode > 122) && (keyCode < 3585 || keyCode > 3660)) { // 46 is dot
+      if (keyCode !== 32 && (keyCode < 65 || keyCode > 90) && (keyCode < 97 || keyCode > 122)) { // 46 is dot
         $event.preventDefault()
       }
-    },
-    backTo () {
-      // this.$store.dispatch('clearValue')
-      this.$router.push({ path: '/' })
-      // this.$store.replaceState(formInputData)
     },
     saveBt () {
       console.log('clicked')
       if (this.$refs.form.validate()) {
+        this.overlay = true
         console.log('validate pass')
         // this.$store.dispatch('saveUserData', this.inputData)
         this.$store.dispatch('saveUserData', this.inputData)
@@ -545,14 +562,12 @@ export default {
               this.$store.dispatch('getPersonalInfo', {userId: this.userId})
             }
             this.saveResult = res
+            this.overlay = false
           })
       }
     },
     closePopupRegisSuccess () {
       this.dialogRegisResult = false
-      if (this.saveResult.status) {
-        this.backTo()
-      }
     },
     clickDetailPolicy () {
       this.acceptBtnDisableFlg = false
