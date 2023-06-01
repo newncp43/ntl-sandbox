@@ -5,7 +5,11 @@ import App from './App'
 import router from './router'
 import { store } from './store'
 import vuetify from '@/plugins/vuetify' // path to vuetify export
+import VeeValidate from 'vee-validate'
+import ComboboxStd from './standardSalesforceCmp/ComboboxStd.vue'
 
+Vue.component('ComboboxStd', ComboboxStd)
+Vue.use(VeeValidate)
 Vue.config.productionTip = false
 
 /* eslint-disable no-new */

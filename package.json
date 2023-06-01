@@ -11,10 +11,12 @@
     "lint": "eslint --ext .js,.vue src"
   },
   "dependencies": {
+    "@salesforce-ux/design-system": "^2.18.0",
     "jsonwebtoken": "^9.0.0",
     "lightning-container": "^1.0.0",
     "maz-ui": "^2.4.7",
     "vue": "^2.5.2",
+    "vee-validate": "^2.2.15",
     "vue-phone-number-input": "^1.12.13",
     "vue-router": "^3.0.1",
     "vuetify": "^2.6.1",

@@ -24,17 +24,17 @@
             Title/Salutation<span style="color: red;">*</span>
           </div>
           <div class="col-md-3 col-sm-8 padding-b0">
-            <v-select
-                v-model="inputData.Title"
-                :items="ddlData.ddlTitle"
-                item-text="label"
-                item-value="value"
-                label=""
-                :rules="TitleRules"
-                :menu-props="{ top: false, offsetY: true }"
-                dense outlined 
-                required
-            ></v-select>
+            <combobox-std
+              v-model="inputData.Title"
+              v-validate="'required'"
+              data-vv-as="Title"
+              data-vv-value-path="inputValue"
+              name="Title"
+              :options="ddlData.ddlTitle"
+              required
+              :error="errors.has('Title')"
+            >
+            </combobox-std>
           </div>
         </div>
         <div class="row">
@@ -59,8 +59,6 @@
           <div class="col-md-3 col-sm-8 padding-b0">
             <v-text-field
               v-model="inputData.Middle_Name__c"
-              label="Middle Name"
-              placeholder="Middle Name"
               @keypress="onlyGeneralChar"
               @keyup="onKeyupMidName"
               dense outlined 
@@ -86,18 +84,17 @@
           <div class="col-md-2 col-sm-4 padding-b0">
             Nationality<span style="color: red;">*</span>
           </div>
-          <div class="col-md-3 col-sm-8 padding-b0">
-            <v-select
+          <div class="col-md-5 col-sm-8 padding-b0">
+            <combobox-std
               v-model="inputData.Nationality__c"
-              :rules="NationalRules"
-              :items="ddlData.ddlNationality"
-              item-text="label"
-              item-value="value"
-              label="Nationality"
-              dense outlined 
+              v-validate="'required'"
+              data-vv-as="Nationality"
+              data-vv-value-path="inputValue"
+              name="Nationality__c"
+              :options="ddlData.ddlNationality"
               required
-              :menu-props="{ top: false, offsetY: true }"
-            />
+              :error="errors.has('Nationality__c')">
+            </combobox-std>
           </div>
         </div>
 
@@ -109,7 +106,6 @@
             <v-text-field
               v-model="inputData.Email"
               :rules="emailRules"
-              label="Email"
               placeholder="example@newtg.com"
               dense outlined 
               required
@@ -120,28 +116,30 @@
           <div class="col-md-2 col-sm-4 padding-b0">
             Mobile Number<span style="color: red;">*</span>
           </div>
-          <div class="col-md-4 col-sm-8 padding-b0">
+          <div class="col-md-5 col-sm-8 padding-b0">
             <div class="row">
-              <div class="col-4">
-                <v-select
+              <div class="col-sm-5">
+                <combobox-std
                   v-model="inputData.Country_Code__c"
-                  :rules="CountryRule"
-                  :items="ddlData.ddlCountry"
-                  item-text="label"
-                  item-value="value"
-                  label=""
-                  dense outlined 
+                  v-validate="'required'"
+                  data-vv-as="Country Code"
+                  data-vv-value-path="inputValue"
+                  name="Country_Code__c"
+                  :options="ddlData.ddlCountry"
+                  placeholder="Country Code"
+                  :showOther="true"
                   required
-                  :menu-props="{ top: false, offsetY: true }"
-                />
+                  customStyle="text-align: center;"
+                  :error="errors.has('Country_Code__c')"
+                  class="country-code-select">
+                </combobox-std>
               </div>
 
-              <div class="col-8">
+              <div class="col-sm-7">
                 <v-text-field
                   v-model="inputData.MobilePhone"
                   :rules="MobilePhoneRule"
                   @keypress="onlyNumber"
-                  label=""
                   placeholder="Ex. 099988xxxx"
                   maxlength="10"
                   inputmode="decimal"
@@ -154,18 +152,14 @@
         </div>
         <div class="row">
           <div class="col-md-2 col-sm-4 padding-b0">
-            Gender (Optional)
+            Gender
           </div>
           <div class="col-md-3 col-sm-8 padding-b0">
-            <v-select
+            <combobox-std
               v-model="inputData.Gender__c"
-              :items="ddlData.ddlGender"
-              item-text="label"
-              item-value="value"
-              label=""
-              dense outlined 
-              :menu-props="{ top: false, offsetY: true }"
-            ></v-select>
+              name="Gender__c"
+              :options="ddlData.ddlGender"
+            />
           </div>
           <div class="col-md-2 col-sm-4 padding-b0">
             Date of Birth<span style="color: red;">*</span>
@@ -173,39 +167,48 @@
           <div class="col-md-4 col-sm-8 padding-b0">
             <div class="row">
               <div class="col-4">
-                <v-select
+                <combobox-std
                   v-model="inputData.Dateofbirth_DD__c"
-                  :rules="DateOfBirthRules"
-                  :items="ddlDBDay"
-                  label="Date"
-                  dense outlined 
+                  v-validate="'required'"
+                  data-vv-as="Day"
+                  data-vv-value-path="inputValue"
+                  name="Dateofbirth_DD__c"
+                  :options="ddlDBDay"
+                  placeholder="Day"
                   required
-                  :menu-props="{ top: false, offsetY: true }"
-                />
+                  :error="errors.has('Dateofbirth_DD__c')"
+                  customStyle="text-align: center;"
+                  class="date-birth-select">
+                </combobox-std>
               </div>
               <div class="col-4">
-                <v-select
+                <combobox-std
                   v-model="inputData.Dateofbirth_MM__c"
-                  :rules="DateOfBirthRules"
-                  :items="fixDdl.month"
-                  item-text="desc"
-                  item-value="value"
-                  label="Month"
-                  dense outlined 
+                  v-validate="'required'"
+                  data-vv-as="Month"
+                  data-vv-value-path="inputValue"
+                  name="Dateofbirth_MM__c"
+                  :options="fixDdl.month"
+                  placeholder="Month"
                   required
-                  :menu-props="{ top: false, offsetY: true }"
-                />
+                  :error="errors.has('Dateofbirth_MM__c')"
+                  class="month-birth-select">
+                </combobox-std>
               </div>
               <div class="col-4">
-                <v-select
+                <combobox-std
                   v-model="inputData.Dateofbirth_YYYY__c"
-                  :rules="DateOfBirthRules"
-                  :items="ddlDBYear"
-                  label="Year"
-                  dense outlined 
+                  v-validate="'required'"
+                  data-vv-as="Year"
+                  data-vv-value-path="inputValue"
+                  name="Dateofbirth_YYYY__c"
+                  :options="ddlDBYear"
+                  placeholder="Year"
                   required
-                  :menu-props="{ top: false, offsetY: true }"
-                />
+                  :error="errors.has('Dateofbirth_YYYY__c')"
+                  customStyle="text-align: center;"
+                  class="date-birth-select">
+                </combobox-std>
               </div>
             </div>
           </div>
@@ -215,16 +218,11 @@
             Language Preferences
           </div>
           <div class="col-md-3 col-sm-8 padding-b0">
-            <v-select
+            <combobox-std
               v-model="inputData.Language__c"
-              :rules="languagehRules"
-              label="Language Preferences"
-              :items="ddlData.ddlLanguage"
-              item-text="label"
-              item-value="value"
-              dense outlined 
-              :menu-props="{ top: false, offsetY: true }"
-            ></v-select>
+              name="Language__c"
+              :options="ddlData.ddlLanguage"
+            />
           </div>
         </div>
         <div class="row">
@@ -234,7 +232,7 @@
           <div class="col-md-3 col-sm-8 padding-b0">
             <v-text-field
               v-model="inputData.ROP_Number__c"
-              label="ROP Number" maxlength="10"
+              maxlength="10"
               placeholder="sample AB12345"
               @keypress="onKeypressROPNumber"
               @keyup="onKeyupROPNumber"
@@ -249,7 +247,7 @@
             <v-checkbox v-if="!disabledHasId" class="tick-accept" :style="acceptTermCond ? 'background-color:#D0F0CD;' : ''"
               color="success"
               v-model="acceptTermCond"
-              :label="`Accept`"
+              :label="'Accept'"
               :rules="TermsRules"
               dense outlined :readonly="!acceptTermCond"
               required
@@ -265,7 +263,7 @@
           </div>
         </div>
 
-        <v-dialog v-model="dialog" scrollable max-width="70%">
+        <v-dialog v-model="dialog" scrollable persistent max-width="70%">
           <v-card>
             <v-footer color="#380e62" padless height="50">
               <div class="imgLogo">
@@ -288,7 +286,7 @@
             </div>
           </v-card>
         </v-dialog>
-        <v-dialog v-model="dialogSaveResult" scrollable max-width="50%">
+        <v-dialog v-model="dialogSaveResult" scrollable persistent max-width="50%">
           <v-card>
             <v-footer color="#380e62" padless height="50">
               <div class="imgLogo">
@@ -304,7 +302,7 @@
             </v-card-actions>
           </v-card>
         </v-dialog>
-        <v-dialog v-model="dialogRegisResult" max-width="30%">
+        <v-dialog v-model="dialogRegisResult" persistent max-width="30%">
           <v-card>
             <v-footer color="#380e62" padless height="50">
               <div class="imgLogo">
@@ -379,6 +377,26 @@
   color: blue;
   text-decoration: underline;
 }
+/deep/ .country-code-select .slds-combobox_container .slds-dropdown {
+  left: 150px;
+}
+@media only screen and (max-width: 575px) {
+  /deep/ .country-code-select .slds-combobox_container .slds-dropdown {
+    left: 50%;
+  }
+}
+/deep/ .country-code-select .slds-combobox_container .slds-dropdown_fluid {
+  min-width: 300px;
+}
+/deep/ .v-text-field__details {
+  display: none;
+}
+/deep/ .date-birth-select .slds-combobox_container .slds-dropdown_fluid {
+  min-width: 4rem;
+}
+/deep/ .month-birth-select .slds-combobox_container .slds-dropdown_fluid {
+  min-width: 7rem;
+}
 </style>
 
 
@@ -390,18 +408,18 @@ export default {
       overlay: true,
       fixDdl: {
         day: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31'],
-        month: [{value: '01', desc: 'January'},
-          {value: '02', desc: 'February'},
-          {value: '03', desc: 'March'},
-          {value: '04', desc: 'April'},
-          {value: '05', desc: 'May'},
-          {value: '06', desc: 'June'},
-          {value: '07', desc: 'July'},
-          {value: '08', desc: 'August'},
-          {value: '09', desc: 'September'},
-          {value: '10', desc: 'October'},
-          {value: '11', desc: 'November'},
-          {value: '12', desc: 'December'}]
+        month: [{value: '01', label: 'January'},
+          {value: '02', label: 'February'},
+          {value: '03', label: 'March'},
+          {value: '04', label: 'April'},
+          {value: '05', label: 'May'},
+          {value: '06', label: 'June'},
+          {value: '07', label: 'July'},
+          {value: '08', label: 'August'},
+          {value: '09', label: 'September'},
+          {value: '10', label: 'October'},
+          {value: '11', label: 'November'},
+          {value: '12', label: 'December'}]
       },
       valid: true,
       TitleRules: [
@@ -488,7 +506,9 @@ export default {
       while (leastYear <= currentYear) {
         years.push((--currentYear).toString())
       }
-      return years
+      return years.map(dm => {
+        return {label: dm, value: dm}
+      })
     },
     ddlDBDay () {
       let days = this.fixDdl.day
@@ -509,7 +529,9 @@ export default {
           days = this.fixDdl.day
         }
       }
-      return days
+      return days.map(dm => {
+        return {label: dm, value: dm}
+      })
     },
     disabledHasId () {
       return this.inputData.Id !== '' && this.inputData.Flg_Register__c
@@ -545,25 +567,38 @@ export default {
         $event.preventDefault()
       }
     },
+    onKeyupFirstName () {
+      this.inputData.First_Name__c = this.inputData.First_Name__c.toUpperCase()
+    },
+    onKeyupLastName () {
+      this.inputData.Last_Name__c = this.inputData.Last_Name__c.toUpperCase()
+    },
+    onKeyupMidName () {
+      this.inputData.Middle_Name__c = this.inputData.Middle_Name__c.toUpperCase()
+    },
     saveBt () {
-      console.log('clicked')
+      this.$validator.validateAll()
       if (this.$refs.form.validate()) {
-        this.overlay = true
         console.log('validate pass')
         // this.$store.dispatch('saveUserData', this.inputData)
-        this.$store.dispatch('saveUserData', this.inputData)
-          .then(res => {
-            if (this.disabledHasId) {
-              this.dialogSaveResult = true
-            } else {
-              this.dialogRegisResult = true
-            }
-            if (res.status) {
-              this.$store.dispatch('getPersonalInfo', {userId: this.userId})
-            }
-            this.saveResult = res
-            this.overlay = false
-          })
+        this.$validator.validateAll().then((result) => {
+          if (result) {
+            this.overlay = true
+            this.$store.dispatch('saveUserData', this.inputData)
+              .then(res => {
+                if (this.disabledHasId) {
+                  this.dialogSaveResult = true
+                } else {
+                  this.dialogRegisResult = true
+                }
+                if (res.status) {
+                  this.$store.dispatch('getPersonalInfo', {userId: this.userId})
+                }
+                this.saveResult = res
+                this.overlay = false
+              })
+          }
+        })
       }
     },
     closePopupRegisSuccess () {
@@ -578,15 +613,6 @@ export default {
     },
     cancelRegis () {
       this.$router.push({ path: 'Register' })
-    },
-    onKeyupFirstName () {
-      this.inputData.First_Name__c = this.inputData.First_Name__c.toUpperCase()
-    },
-    onKeyupLastName () {
-      this.inputData.Last_Name__c = this.inputData.Last_Name__c.toUpperCase()
-    },
-    onKeyupMidName () {
-      this.inputData.Middle_Name__c = this.inputData.Middle_Name__c.toUpperCase()
     },
     onKeypressROPNumber ($event) {
       let keyCode = ($event.keyCode ? $event.keyCode : $event.which)
