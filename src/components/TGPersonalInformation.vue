@@ -6,12 +6,25 @@
         indeterminate color="#e6e6fa"
       ></v-progress-circular>
     </v-overlay>
-    <v-footer color="#380e62" padless height="50">
-      <div class="imgLogo">
-        <img src="../assets/thaiair.jpg" width="83" />
+    <v-footer color="#380e62" padless min-height="50">
+      <div class="header-main-menu">
+        <img src="../assets/thaiair.jpg" width="83" style="margin-right:15px;" />
+        <label class="main-menu" @click="gotoKMInfo">FAQs</label>
+        <label class="menu-selected">Personal Information</label>
       </div>
-      <label style="margin-left:15px; margin-right:15px; float:right; color:white;" class="logout" @click="clickLogout">Logout</label>
+      <label class="log-in-out" @click="clickLogout">Logout</label>
     </v-footer>
+    <!-- <div class="topnav">
+      <a href="#home" class="active">Logo</a>
+      <div id="myLinks">
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+      </div>
+      <a href="javascript:void(0);" class="icon" @click="activeMobileMenu">
+        <i class="fa fa-bars"></i>
+      </a>
+    </div> -->
     <div class="header-topic">
       <h2 style="font-size: 30pt;">Personal Information</h2>
     </div>
@@ -34,6 +47,9 @@
               required
               :error="errors.has('Title')"
             >
+              <template #error>
+                <span>{{ errors.first('Title') }}</span>
+              </template>
             </combobox-std>
           </div>
         </div>
@@ -94,6 +110,9 @@
               :options="ddlData.ddlNationality"
               required
               :error="errors.has('Nationality__c')">
+              <template #error>
+                <span>{{ errors.first('Nationality__c') }}</span>
+              </template>
             </combobox-std>
           </div>
         </div>
@@ -132,6 +151,9 @@
                   customStyle="text-align: center;"
                   :error="errors.has('Country_Code__c')"
                   class="country-code-select">
+                  <template #error>
+                    <span>{{ errors.first('Country_Code__c') }}</span>
+                  </template>
                 </combobox-std>
               </div>
 
@@ -164,13 +186,13 @@
           <div class="col-md-2 col-sm-4 padding-b0">
             Date of Birth<span style="color: red;">*</span>
           </div>
-          <div class="col-md-4 col-sm-8 padding-b0">
+          <div class="col-md-5 col-sm-8 padding-b0 date-of-birth-contain">
             <div class="row">
-              <div class="col-4">
+              <div class="col-3">
                 <combobox-std
                   v-model="inputData.Dateofbirth_DD__c"
                   v-validate="'required'"
-                  data-vv-as="Day"
+                  data-vv-as="Date of Birth"
                   data-vv-value-path="inputValue"
                   name="Dateofbirth_DD__c"
                   :options="ddlDBDay"
@@ -181,11 +203,11 @@
                   class="date-birth-select">
                 </combobox-std>
               </div>
-              <div class="col-4">
+              <div class="col-5">
                 <combobox-std
                   v-model="inputData.Dateofbirth_MM__c"
                   v-validate="'required'"
-                  data-vv-as="Month"
+                  data-vv-as="Date of Birth"
                   data-vv-value-path="inputValue"
                   name="Dateofbirth_MM__c"
                   :options="fixDdl.month"
@@ -199,7 +221,7 @@
                 <combobox-std
                   v-model="inputData.Dateofbirth_YYYY__c"
                   v-validate="'required'"
-                  data-vv-as="Year"
+                  data-vv-as="Date of Birth"
                   data-vv-value-path="inputValue"
                   name="Dateofbirth_YYYY__c"
                   :options="ddlDBYear"
@@ -211,6 +233,7 @@
                 </combobox-std>
               </div>
             </div>
+            <span style="padding-left:12px; color:red;">{{ errors.first('Dateofbirth_DD__c') || errors.first('Dateofbirth_MM__c') || errors.first('Dateofbirth_YYYY__c') }}</span>
           </div>
         </div>
         <div class="row">
@@ -327,76 +350,153 @@
 </template>
 
 <style scoped>
-.imgLogo {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.imgLogo {
-  position: relative;
-  margin-left: 15px;
-  margin-right: auto;
-}
-
-.header-topic {
-  margin-top: 50px;
-  color: #000000;
-  text-align: center;
-  font-size: 30pt;
-}
-.read-text-policy {
-  text-decoration: underline;
-  cursor: pointer;
-  color: blue;
-}
-.title-dialog {
-  text-align:center;
-  font-size:24px;
-  font-weight:bold;
-  padding: 15px 0 15px 0;
-  color: rgba(0,0,0,.6);
-}
-/deep/ .v-messages {
-  display: none;
-}
-.tick-accept {
-  display:inline-block;
-  background-color: #e0e0e0;
-  padding: 9px 15px 5px 15px;
-  border-radius: 5px;
-}
-.margin-r20 {
-  margin-right: 20px;
-}
-.padding-b0 {
-  padding-bottom: 0px;
-}
-.logout:hover {
-  cursor: pointer;
-  color: blue;
-  text-decoration: underline;
-}
-/deep/ .country-code-select .slds-combobox_container .slds-dropdown {
-  left: 150px;
-}
-@media only screen and (max-width: 575px) {
-  /deep/ .country-code-select .slds-combobox_container .slds-dropdown {
-    left: 50%;
+  .imgLogo {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
   }
-}
-/deep/ .country-code-select .slds-combobox_container .slds-dropdown_fluid {
-  min-width: 300px;
-}
-/deep/ .v-text-field__details {
-  display: none;
-}
-/deep/ .date-birth-select .slds-combobox_container .slds-dropdown_fluid {
-  min-width: 4rem;
-}
-/deep/ .month-birth-select .slds-combobox_container .slds-dropdown_fluid {
-  min-width: 7rem;
-}
+
+  .header-main-menu {
+    position: relative;
+    margin-left: 15px;
+    margin-right: auto;
+  }
+  /* @media only screen and (max-width: 425px) {
+    .main-menu {
+      display:none;
+    }
+    .menu-selected {
+      display:none;
+    }
+    .log-in-out {
+      display:none;
+    }
+  } */
+  .header-topic {
+    margin-top: 50px;
+    color: #000000;
+    text-align: center;
+    font-size: 30pt;
+  }
+  .read-text-policy {
+    text-decoration: underline;
+    cursor: pointer;
+    color: blue;
+  }
+  .title-dialog {
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    padding: 15px 0 15px 0;
+    color: rgba(0,0,0,.6);
+  }
+  .tick-accept {
+    display:inline-block;
+    background-color: #e0e0e0;
+    padding: 9px 15px 5px 15px;
+    border-radius: 5px;
+  }
+  /deep/ .tick-accept .v-messages {
+    display: none;
+  }
+  .margin-r20 {
+    margin-right: 20px;
+  }
+  .padding-b0 {
+    padding-bottom: 0px;
+  }
+  /deep/ .country-code-select .slds-combobox_container .slds-dropdown {
+    left: 150px;
+  }
+  @media only screen and (max-width: 575px) {
+    /deep/ .country-code-select .slds-combobox_container .slds-dropdown {
+      left: 50%;
+    }
+  }
+  /deep/ .country-code-select .slds-combobox_container .slds-dropdown_fluid {
+    min-width: 300px;
+  }
+  /deep/ .date-birth-select .slds-combobox_container .slds-dropdown_fluid {
+    min-width: 4rem;
+  }
+  /deep/ .month-birth-select .slds-combobox_container .slds-dropdown_fluid {
+    min-width: 7rem;
+  }
+  .menu-selected {
+    margin-left:15px;
+    margin-right:15px;
+    color:white;
+    text-decoration: underline;
+  }
+  .main-menu {
+    margin-left:15px;
+    margin-right:15px;
+    color:white;
+  }
+  .main-menu:hover {
+    cursor: pointer;
+    color: cornflowerblue;
+    text-decoration: underline;
+  }
+  .log-in-out {
+    margin-left:15px;
+    margin-right:15px;
+    float:right;
+    color:white;
+  }
+  .log-in-out:hover {
+    cursor: pointer;
+    color: cornflowerblue;
+    text-decoration: underline;
+  }
+  /* mobile menu */
+  .mobile-container {
+    max-width: 480px;
+    margin: auto;
+    background-color: #555;
+    height: 500px;
+    color: white;
+    border-radius: 10px;
+  }
+
+  .topnav {
+    overflow: hidden;
+    background-color: #333;
+    position: relative;
+  }
+
+  .topnav #myLinks {
+    display: none;
+  }
+
+  .topnav a {
+    color: white;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+    display: block;
+  }
+
+  .topnav a.icon {
+    background: black;
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  .topnav a:hover {
+    background-color: #ddd;
+    color: black;
+  }
+
+  .active {
+    background-color: #04AA6D;
+    color: white;
+  }
+  /deep/ .date-of-birth-contain .custom-error-msg {
+    min-height: 0px;
+  }
 </style>
 
 
@@ -461,7 +561,7 @@ export default {
       ],
       MobilePhoneRule: [
         v => !!v || 'Please Enter Your Mobile Number',
-        v => (v && v.length <= 10 && v.length >= 9) || 'Length of mobile number should be more then 9'
+        v => (v && v.length === 10) || 'Length of mobile number should be 10 digit'
       ],
       defaultCountry: 'TH',
       select: null,
@@ -538,6 +638,36 @@ export default {
     },
     acceptBtnDisabled () {
       return !this.acceptBtnDisableFlg && !this.acceptTermCond
+    }
+  },
+  watch: {
+    'inputData.Dateofbirth_MM__c' (newVal) {
+      if (['04', '06', '09', '11'].indexOf(newVal) !== -1 && this.inputData.Dateofbirth_DD__c === '31') {
+        this.inputData.Dateofbirth_DD__c = '30'
+      } else if (newVal === '02' && ['29', '30', '31'].indexOf(this.inputData.Dateofbirth_DD__c) !== -1) {
+        if (typeof this.inputData.Dateofbirth_YYYY__c !== 'undefined' && this.inputData.Dateofbirth_YYYY__c !== '') {
+          if ((this.inputData.Dateofbirth_YYYY__c % 4) === 0) {
+            this.inputData.Dateofbirth_DD__c = '29'
+          } else {
+            this.inputData.Dateofbirth_DD__c = '28'
+          }
+        } else {
+          this.inputData.Dateofbirth_DD__c = '28'
+        }
+      }
+    },
+    'inputData.Dateofbirth_YYYY__c' (newVal) {
+      if (this.inputData.Dateofbirth_MM__c === '02' && this.inputData.Dateofbirth_DD__c === '29') {
+        if (typeof newVal !== 'undefined' && newVal !== '') {
+          if ((newVal % 4) === 0) {
+            this.inputData.Dateofbirth_DD__c = '29'
+          } else {
+            this.inputData.Dateofbirth_DD__c = '28'
+          }
+        } else {
+          this.inputData.Dateofbirth_DD__c = '28'
+        }
+      }
     }
   },
   methods: {
@@ -632,6 +762,23 @@ export default {
             })
           }
         })
+    },
+    sendMsgLightning (loginType, directUrlLogin = '') {
+      this.$store.dispatch('sendMsg', {
+        loginType: loginType,
+        directUrl: directUrlLogin
+      })
+    },
+    gotoKMInfo () {
+      this.sendMsgLightning('kmInfoPage')
+    },
+    activeMobileMenu () {
+      var x = document.getElementById('myLinks')
+      if (x.style.display === 'block') {
+        x.style.display = 'none'
+      } else {
+        x.style.display = 'block'
+      }
     }
   }
 }

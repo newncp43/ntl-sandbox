@@ -7,6 +7,11 @@
 </template>
 
 <script>
+import { Validator } from 'vee-validate'
+import { phoneValidate, required } from './assets/veeValidateCustom.js'
+
+Validator.extend('phone', phoneValidate)
+Validator.extend('required', required)
 export default {
   name: 'app'
 }

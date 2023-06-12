@@ -35,7 +35,7 @@
           </div>
         </div>
       </div>
-      <div class="slds-form-element__help">
+      <div class="slds-form-element__help custom-error-msg" >
         <slot name="error"/>
       </div>
     </div>
@@ -81,8 +81,9 @@ export default {
   },
   computed: {
     filterOption () {
+      let textFilter = typeof this.textInputValue !== 'undefined' ? this.textInputValue.toLowerCase() : ''
       return this.options.filter(df => {
-        return df.label.indexOf(this.textInputValue) !== -1
+        return df.label.toLowerCase().indexOf(textFilter) !== -1
       })
     }
   },
@@ -167,5 +168,9 @@ export default {
     overflow-y: auto;
     overflow-x: hidden;
     contain: content;
+  }
+  .custom-error-msg {
+    padding-left: 12px;
+    min-height: 18px;
   }
 </style>

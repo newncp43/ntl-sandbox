@@ -176,7 +176,7 @@ export default {
         Gender__c: 'Other',
         Dateofbirth_DD__c: '01',
         Dateofbirth_MM__c: '01',
-        Dateofbirth_YYYY__c: '2001',
+        Dateofbirth_YYYY__c: '',
         Language__c: 'THAI',
         ROP_Number__c: '12345',
         DOB__c: '01/01/2001',
