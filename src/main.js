@@ -11,7 +11,15 @@ import ComboboxStd from './standardSalesforceCmp/ComboboxStd.vue'
 Vue.component('ComboboxStd', ComboboxStd)
 Vue.use(VeeValidate)
 Vue.config.productionTip = false
-
+// Vue.prototype.$windowWidth = window.innerWidth
+Vue.mixin({
+  data: function () {
+    return {
+      windowWidth: window.innerWidth,
+      isMobile: window.innerWidth <= 760
+    }
+  }
+})
 /* eslint-disable no-new */
 new Vue({
   el: '#app',
