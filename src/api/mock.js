@@ -182,7 +182,11 @@ export default {
         ROP_Number__c: '12345',
         DOB__c: '01/01/2001',
         Account__c: '123456654',
-        Flg_Register__c: false
+        Flg_Register__c: false,
+        Parent_DOB_DD__c: '',
+        Parent_DOB_MM__c: '',
+        Parent_DOB_YY__c: '',
+        Parent_Country_Code__c: ''
       }
     }
     // }

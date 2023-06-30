@@ -140,45 +140,6 @@
               required></v-text-field>
             <!-- :disabled="disabledHasId" -->
           </div>
-          <!-- <div class="col-md-2 col-sm-4 padding-b0">
-            Mobile Number<span style="color: red;">*</span>
-          </div>
-          <div class="col-md-5 col-sm-8 padding-b0">
-            <div class="row">
-              <div class="col-sm-5">
-                <combobox-std
-                  v-model="inputData.Country_Code__c"
-                  v-validate="'required'"
-                  data-vv-as="Country Code"
-                  data-vv-value-path="inputValue"
-                  name="Country_Code__c"
-                  :options="ddlData.ddlCountry"
-                  placeholder="Country Code"
-                  :showOther="true"
-                  required
-                  customStyle="text-align: center;"
-                  :error="errors.has('Country_Code__c')"
-                  class="country-code-select">
-                  <template #error>
-                    <span>{{ errors.first('Country_Code__c') }}</span>
-                  </template>
-                </combobox-std>
-              </div>
-
-              <div class="col-sm-7">
-                <v-text-field
-                  v-model="inputData.MobilePhone"
-                  :rules="MobilePhoneRule"
-                  @keypress="onlyNumber"
-                  placeholder="099988xxxx"
-                  maxlength="10"
-                  inputmode="decimal"
-                  dense outlined 
-                  required
-                />
-              </div>
-            </div>
-          </div> -->
         </div>
         <div class="row">
           <div class="col-md-2 col-sm-4 padding-b0">
@@ -230,71 +191,7 @@
             <v-text-field v-model="inputData.Ext__c" dense outlined @keypress="onlySpaceCommaDash"
               required></v-text-field>
           </div>
-          <!-- <div class="col-md-2 col-sm-4 padding-b0">
-            Date of Birth<span style="color: red;">*</span>
-          </div>
-          <div class="col-md-5 col-sm-8 padding-b0 date-of-birth-contain">
-            <div class="row">
-              <div class="col-3">
-                <combobox-std
-                  v-model="inputData.Dateofbirth_DD__c"
-                  v-validate="'required'"
-                  data-vv-as="Date of Birth"
-                  data-vv-value-path="inputValue"
-                  name="Dateofbirth_DD__c"
-                  :options="ddlDBDay"
-                  placeholder="Day"
-                  required
-                  :error="errors.has('Dateofbirth_DD__c')"
-                  customStyle="text-align: center;"
-                  class="date-birth-select">
-                </combobox-std>
-              </div>
-              <div class="col-5">
-                <combobox-std
-                  v-model="inputData.Dateofbirth_MM__c"
-                  v-validate="'required'"
-                  data-vv-as="Date of Birth"
-                  data-vv-value-path="inputValue"
-                  name="Dateofbirth_MM__c"
-                  :options="fixDdl.month"
-                  placeholder="Month"
-                  required
-                  :error="errors.has('Dateofbirth_MM__c')"
-                  class="month-birth-select">
-                </combobox-std>
-              </div>
-              <div class="col-4">
-                <combobox-std
-                  v-model="inputData.Dateofbirth_YYYY__c"
-                  v-validate="'required'"
-                  data-vv-as="Date of Birth"
-                  data-vv-value-path="inputValue"
-                  name="Dateofbirth_YYYY__c"
-                  :options="ddlDBYear"
-                  placeholder="Year"
-                  required
-                  :error="errors.has('Dateofbirth_YYYY__c')"
-                  customStyle="text-align: center;"
-                  class="date-birth-select">
-                </combobox-std>
-              </div>
-            </div>
-            <span style="padding-left:12px; color:red;">{{ errors.first('Dateofbirth_DD__c') || errors.first('Dateofbirth_MM__c') || errors.first('Dateofbirth_YYYY__c') }}</span>
-          </div> -->
         </div>
-        <!-- <div class="row">
-          <div class="col-md-2 col-sm-4 padding-b0">
-            Language Preferences
-          </div>
-          <div class="col-md-3 col-sm-8 padding-b0">
-            <combobox-std
-              v-model="inputData.Language__c"
-              name="Language__c"
-              :options="ddlData.ddlLanguage"
-            />
-          </div>
-        </div> -->
         <div class="row">
           <div class="col-md-2 col-sm-4 padding-b0">ROP Number</div>
           <div class="col-md-3 col-sm-8 padding-b0">
@@ -868,12 +765,14 @@ export default {
       if (age < 2) {
         this.isAgeLessThanTwoYears = true
         this.isAgeInRange = false
+        // this.clearData()
       } else if (age >= 2 && age <= 16) {
         this.isAgeLessThanTwoYears = false
         this.isAgeInRange = true
       } else {
         this.isAgeLessThanTwoYears = false
         this.isAgeInRange = false
+        // this.clearData()
       }
     },
     inputData () {
@@ -1066,6 +965,18 @@ export default {
     }
   },
   methods: {
+    clearData () {
+      this.inputData.Parent_DOB_DD__c = ''
+      this.inputData.Parent_DOB_MM__c = ''
+      this.inputData.Parent_DOB_YY__c = ''
+      this.inputData.Parent_Country_Code__c = ''
+      this.inputData.Parent_First_Name__c = ''
+      this.inputData.Parent_Last_Name__c = ''
+      this.inputData.Parent_Mobile_Number__c = ''
+      this.inputData.Parent_Email__c = ''
+      this.inputData.Parent_Home_Office_Number__c = ''
+      this.inputData.Parent_Ext__c = ''
+    },
     onScrollTable () {
       console.log('onScrollTable')
       let scrollTop = document.getElementsByName('scrollBarTableLookup')[0]
@@ -1131,11 +1042,9 @@ export default {
         this.inputData.Middle_Name__c.toUpperCase()
     },
     saveBt () {
-      // console.log(this.inputData)
       this.$validator.validateAll()
       if (this.$refs.form.validate()) {
         console.log('validate pass')
-        // this.$store.dispatch('saveUserData', this.inputData)
         this.$validator.validateAll().then((result) => {
           if (result) {
             console.log(this.inputData)
