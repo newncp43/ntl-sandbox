@@ -21,6 +21,7 @@ export const store = new Vuex.Store({
       Country_Code__c: '',
       MobilePhone: '',
       Email: '',
+      Confirm_Email__c: '',
       Nationality__c: '',
       Gender__c: '',
       Dateofbirth_DD__c: '',
@@ -30,7 +31,19 @@ export const store = new Vuex.Store({
       ROP_Number__c: '',
       DOB__c: '',
       Account__c: '',
-      Flg_Register__c: false
+      Flg_Register__c: false,
+      Home_Office_Number__c: '',
+      Ext__c: '',
+      Parent_First_Name__c: '',
+      Parent_Last_Name__c: '',
+      Parent_Country_Code__c: '',
+      Parent_Mobile_Number__c: '',
+      Parent_Email__c: '',
+      Parent_DOB_DD__c: '',
+      Parent_DOB_MM__c: '',
+      Parent_DOB_YY__c: '',
+      Parent_Home_Office_Number__c: '',
+      Parent_Ext__c: ''
     },
     contextPDPA: '',
     pathJs: {
@@ -47,16 +60,16 @@ export const store = new Vuex.Store({
     }
   },
   actions: {
-    getDataSetup: ({commit}) => {
+    getDataSetup: ({ commit }) => {
       return new Promise((resolve, reject) => {
         login.dataSetup(result => {
-          resolve({status: true})
+          resolve({ status: true })
           console.log('result data setup == ', result)
           commit('setDataSetup', result)
         })
       })
     },
-    getPersonalInfo: ({commit}, data) => {
+    getPersonalInfo: ({ commit }, data) => {
       console.log('data param', data)
       return new Promise((resolve, reject) => {
         login.getPersonalInfo(result => {
@@ -68,7 +81,7 @@ export const store = new Vuex.Store({
         }, data)
       })
     },
-    submitRegister: ({state, commit}, data) => {
+    submitRegister: ({ state, commit }, data) => {
       console.log('data param', data)
       return new Promise((resolve, reject) => {
         login.submitRegister(result => {
@@ -92,7 +105,20 @@ export const store = new Vuex.Store({
               ROP_Number__c: '',
               DOB__c: '',
               Account__c: '',
-              Flg_Register__c: false
+              Flg_Register__c: false,
+              Confirm_Email__c: '',
+              Home_Office_Number__c: '',
+              Ext__c: '',
+              Parent_First_Name__c: '',
+              Parent_Last_Name__c: '',
+              Parent_Country_Code__c: '',
+              Parent_Mobile_Number__c: '',
+              Parent_Email__c: '',
+              Parent_DOB_DD__c: '',
+              Parent_DOB_MM__c: '',
+              Parent_DOB_YY__c: '',
+              Parent_Home_Office_Number__c: '',
+              Parent_Ext__c: ''
             }
             commit('setFormInputData', formInputData)
           }
@@ -100,7 +126,7 @@ export const store = new Vuex.Store({
         }, data)
       })
     },
-    saveUserData: ({commit}, data) => {
+    saveUserData: ({ commit }, data) => {
       console.log('data param', data)
       return new Promise((resolve, reject) => {
         login.saveUserData(result => {
@@ -109,7 +135,7 @@ export const store = new Vuex.Store({
         }, data)
       })
     },
-    forgotPassword: ({commit}, data) => {
+    forgotPassword: ({ commit }, data) => {
       console.log('data param', data)
       return new Promise((resolve, reject) => {
         login.forgotPassword(result => {
@@ -118,7 +144,7 @@ export const store = new Vuex.Store({
         }, data)
       })
     },
-    logout: ({commit}, data) => {
+    logout: ({ commit }, data) => {
       return new Promise((resolve, reject) => {
         login.logout(result => {
           console.log('logout result', result)
