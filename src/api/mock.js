@@ -139,8 +139,7 @@ export default {
         { value: 'British Virgin Islands', label: 'British Virgin Islands' },
         { value: 'Brunei', label: 'Brunei' },
         { value: 'Bulgaria', label: 'Bulgaria' },
-        { value: 'Burkina Faso', label: 'Burkina Faso' },
-        { value: 'Thailand', label: 'Thailand' }
+        { value: 'Burkina Faso', label: 'Burkina Faso' }
       ],
       ddlGender: [
         { value: 'Male', label: 'Male' },
@@ -167,7 +166,7 @@ export default {
       userData: {
         Id: '1234567890',
         Title: 'Mr.',
-        First_Name__c: 'หหหggg',
+        First_Name__c: 'Man',
         Middle_Name__c: 'F',
         Last_Name__c: '',
         Country_Code__c: '',

@@ -3,21 +3,10 @@
     <v-overlay :value="overlay">
       <v-progress-circular :size="70" :width="5" indeterminate color="#e6e6fa"></v-progress-circular>
     </v-overlay>
-    <v-footer color="#380e62" padless height="50" width="100%">
-      <!-- <div class="row">
-        <div class="col-1 img-logo">
-          <img src="../assets/thaiair.jpg" width="83"/>
-        </div>
-        <div class="col-8 main-menu">
-          <label class="menu-unselect" @click="gotoKMInfo">FAQs</label>
-          <label class="menu-selected">Personal Information</label>
-        </div>
-      </div> -->
-      <div class="img-logo">
-        <img src="../assets/thaiair.jpg" width="83" />
-      </div>
-      <div class="main-menu">
-        <label class="menu-unselect" @click="gotoKMInfo">FAQs</label>
+    <v-footer color="#380e62" padless min-height="50">
+      <div class="header-main-menu">
+        <img src="../assets/thaiair.jpg" width="83" style="margin-right:15px;" />
+        <label class="main-menu" @click="gotoKMInfo">FAQs</label>
         <label class="menu-selected">Personal Information</label>
       </div>
       <label class="log-in-out" @click="clickLogout">Logout</label>
@@ -34,20 +23,148 @@
       </a>
     </div> -->
     <div class="header-topic">
-      <h2 :class="{ 'header-pc': !this.isMobile, 'header-mobile': this.isMobile }">
-        {{ disabledHasId ? 'Personal Information' : 'Registration Form' }}
-      </h2>
+      <h2 style="font-size: 30pt;">Personal Information</h2>
     </div>
+    <div style="font-size: 30px; text-align:center">Apply for membership with THAI Airways, connect to ROP system, Consent to track information</div>
     <v-form ref="form" v-model="valid" lazy-validation>
       <v-container>
-        <div v-show="!disabledHasId" class="row" justify="start">
-          <div class="col-md-7">
+        <h4 style="font-size: 30px; margin-bottom: 30px;">Personal Information</h4>
+        <div class="row">
+          <div class="col-md-2 col-sm-4 padding-b0">
+            Title/Salutation<span style="color: red;">*</span>
+          </div>
+          <div class="col-md-3 col-sm-8 padding-b0">
+            <combobox-std
+              v-model="inputData.Title"
+              v-validate="'required'"
+              data-vv-as="Title"
+              data-vv-value-path="inputValue"
+              name="Title"
+              :options="ddlData.ddlTitle"
+              required
+              :error="errors.has('Title')"
+            >
+              <template #error>
+                <span>{{ errors.first('Title') }}</span>
+              </template>
+            </combobox-std>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-2 col-sm-4 padding-b0">
+            First Name<span style="color: red;">*</span>
+          </div>
+          <div class="col-md-3 col-sm-8 padding-b0">
+            <v-text-field
+              v-model="inputData.First_Name__c"
+              :rules="FirstnameRules"
+              label="First Name (as Per Passport)"
+              placeholder="First Name (as Per Passport)"
+              @keypress="onlyGeneralChar"
+              @keyup="onKeyupFirstName"
+              dense outlined 
+              required
+            ></v-text-field>
+          </div>
+          <div class="col-md-2 col-sm-4 padding-b0">
+            Middle Name
+          </div>
+          <div class="col-md-3 col-sm-8 padding-b0">
+            <v-text-field
+              v-model="inputData.Middle_Name__c"
+              @keypress="onlyGeneralChar"
+              @keyup="onKeyupMidName"
+              dense outlined 
+            ></v-text-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-2 col-sm-4 padding-b0">
+            Last Name<span style="color: red;">*</span>
+          </div>
+          <div class="col-md-3 col-sm-8 padding-b0">
+            <v-text-field
+              v-model="inputData.Last_Name__c"
+              :rules="LastnameRules"
+              label="Last Name (as Per Passport)"
+              placeholder="Last Name (as Per Passport)"
+              @keypress="onlyGeneralChar"
+              @keyup="onKeyupLastName"
+              dense outlined 
+              required
+            ></v-text-field>
+          </div>
+          <div class="col-md-2 col-sm-4 padding-b0">
+            Nationality<span style="color: red;">*</span>
+          </div>
+          <div class="col-md-5 col-sm-8 padding-b0">
+            <combobox-std
+              v-model="inputData.Nationality__c"
+              v-validate="'required'"
+              data-vv-as="Nationality"
+              data-vv-value-path="inputValue"
+              name="Nationality__c"
+              :options="ddlData.ddlNationality"
+              required
+              :error="errors.has('Nationality__c')">
+              <template #error>
+                <span>{{ errors.first('Nationality__c') }}</span>
+              </template>
+            </combobox-std>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-2 col-sm-4 padding-b0">
+            Email<span style="color: red;">*</span>
+          </div>
+          <div class="col-md-3 col-sm-8 padding-b0">
+            <v-text-field
+              v-model="inputData.Email"
+              :rules="emailRules"
+              placeholder="example@newtg.com"
+              dense outlined 
+              required
+              disabled
+              ></v-text-field>
+              <!-- :disabled="disabledHasId" -->
+          </div>
+          <div class="col-md-2 col-sm-4 padding-b0">
+            Mobile Number<span style="color: red;">*</span>
+          </div>
+          <div class="col-md-5 col-sm-8 padding-b0">
             <div class="row">
-              <div class="col-12" :class="{
-                'topic-pc': !this.isMobile,
-                'topic-mobile topic-label-mobile': this.isMobile
-              }">
-                <span>Please complete your personal information below</span>
+              <div class="col-sm-5">
+                <combobox-std
+                  v-model="inputData.Country_Code__c"
+                  v-validate="'required'"
+                  data-vv-as="Country Code"
+                  data-vv-value-path="inputValue"
+                  name="Country_Code__c"
+                  :options="ddlData.ddlCountry"
+                  placeholder="Country Code"
+                  :showOther="true"
+                  required
+                  customStyle="text-align: center;"
+                  :error="errors.has('Country_Code__c')"
+                  class="country-code-select">
+                  <template #error>
+                    <span>{{ errors.first('Country_Code__c') }}</span>
+                  </template>
+                </combobox-std>
+              </div>
+
+              <div class="col-sm-7">
+                <v-text-field
+                  v-model="inputData.MobilePhone"
+                  :rules="MobilePhoneRule"
+                  @keypress="onlyNumber"
+                  placeholder="Ex. 099988xxxx"
+                  maxlength="10"
+                  inputmode="decimal"
+                  dense outlined 
+                  required
+                />
               </div>
             </div>
           </div>
@@ -115,30 +232,49 @@
                 </combobox-std>
               </div>
             </div>
-            <span style="padding-left: 12px; color: red">{{
-              errors.first( 'Dateofbirth_DD__c' ) ||
-              errors.first( 'Dateofbirth_MM__c' ) ||
-              errors.first( 'Dateofbirth_YYYY__c' )
-            }}</span>
+            <span style="padding-left:12px; color:red;">{{ errors.first('Dateofbirth_DD__c') || errors.first('Dateofbirth_MM__c') || errors.first('Dateofbirth_YYYY__c') }}</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-2 col-sm-4 padding-b0">
+            Language Preferences
+          </div>
+          <div class="col-md-3 col-sm-8 padding-b0">
+            <combobox-std
+              v-model="inputData.Language__c"
+              name="Language__c"
+              :options="ddlData.ddlLanguage"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-2 col-sm-4 padding-b0">
+            ROP Number
+          </div>
+          <div class="col-md-3 col-sm-8 padding-b0">
+            <v-text-field
+              v-model="inputData.ROP_Number__c"
+              maxlength="10"
+              placeholder="sample AB12345"
+              @keypress="onKeypressROPNumber"
+              @keyup="onKeyupROPNumber"
+              dense outlined 
+              required
+            ></v-text-field>
           </div>
         </div>
 
         <div class="row">
-          <div class="col-md-2 col-sm-4 padding-b0">
-            Email<span style="color: red">*</span>
-          </div>
-          <div class="col-md-3 col-sm-8 padding-b0">
-            <v-text-field v-model="inputData.Email" :rules="emailRules" placeholder="example@newtg.com" dense outlined
-              required disabled></v-text-field>
-            <!-- :disabled="disabledHasId" -->
-          </div>
-          <div class="col-md-2 col-sm-4 padding-b0">
-            Confirm Email<span style="color: red">*</span>
-          </div>
-          <div class="col-md-3 col-sm-8 padding-b0">
-            <v-text-field v-model="inputData.Confirm_Email__c" :rules="confirmEmailRule" placeholder="example@newtg.com" dense outlined
-              required></v-text-field>
-            <!-- :disabled="disabledHasId" -->
+          <div class="col-md-12" >
+            <v-checkbox v-if="!disabledHasId" class="tick-accept" :style="acceptTermCond ? 'background-color:#D0F0CD;' : ''"
+              color="success"
+              v-model="acceptTermCond"
+              :label="'Accept'"
+              :rules="TermsRules"
+              dense outlined :readonly="!acceptTermCond"
+              required
+            ></v-checkbox>
+            <div style="display: inline-block;">Policy Detail : <span class="read-text-policy" @click.stop="clickDetailPolicy()">Click</span></div>
           </div>
         </div>
         <div class="row">
@@ -342,26 +478,25 @@
           </div>
         </div>
 
-        <v-dialog v-model="dialog" scrollable persistent :max-width="isMobile ? '100%' : '70%'">
+        <v-dialog v-model="dialog" scrollable persistent max-width="70%">
           <v-card>
             <v-footer color="#380e62" padless height="50">
               <div class="imgLogo">
                 <img src="../assets/thaiair.jpg" width="83" />
               </div>
             </v-footer>
-            <v-card-title>Terms and conditions</v-card-title>
-            <!-- <v-divider></v-divider> -->
+            <v-card-title>{{ title }}</v-card-title>
+                <!-- <v-divider></v-divider> -->
             <v-card-text v-if="dialog" name="scrollBarTableLookup" @scroll="onScrollTable">
               <!-- <div v-html="ddlData.termsAndConditions" name="tableLookupShowAllResult"></div> -->
               <div v-html="content" name="tableLookupShowAllResult"></div>
             </v-card-text>
-            <div style="padding: 15px ;text-align: right;">
-              <!-- <v-btn @click="btnAccept()" color="primary" @click.stop="dialog = false" :disabled="acceptBtnDisabled"
-                variant="tonal" style="width: 400; margin-bottom: 15px">
-                Accept
-              </v-btn> -->
-              <v-btn rounded @click.stop="dialog = false" outlined class="goback-btn" style="margin-bottom: 15px;">
-                Back
+            <div style="padding:15px;">
+              <v-btn @click="btnAccept()" color="primary" @click.stop="dialog = false" :disabled="acceptBtnDisabled" variant="tonal" style="width:400;">
+                Accept terms and conditions
+              </v-btn>
+              <v-btn @click.stop="dialog = false" variant="tonal">
+                Go back
               </v-btn>
             </div>
           </v-card>
@@ -456,52 +591,91 @@
       display:none;
     }
   } */
-.header-topic {
-  margin-top: 50px;
-  color: #000000;
-  text-align: center;
-  font-size: 30pt;
-}
-
-.read-text-policy {
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.title-dialog {
-  text-align: center;
-  font-size: 24px;
-  font-weight: bold;
-  padding: 15px 0 15px 0;
-  color: rgba(0, 0, 0, 0.6);
-}
-
-.tick-accept {
-  display: inline-block;
-  background-color: #e0e0e0;
-  padding: 9px 15px 5px 15px;
-  border-radius: 5px;
-}
-
-/deep/ .tick-accept .v-messages {
-  display: none;
-}
-
-.margin-r20 {
-  margin-right: 20px;
-}
-
-.padding-b0 {
-  padding-bottom: 0px;
-}
-
-/deep/ .country-code-select .slds-combobox_container .slds-dropdown {
-  left: 150px;
-}
-
-@media only screen and (max-width: 575px) {
+  .header-topic {
+    margin-top: 50px;
+    color: #000000;
+    text-align: center;
+    font-size: 30pt;
+  }
+  .read-text-policy {
+    text-decoration: underline;
+    cursor: pointer;
+    color: blue;
+  }
+  .title-dialog {
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    padding: 15px 0 15px 0;
+    color: rgba(0,0,0,.6);
+  }
+  .tick-accept {
+    display:inline-block;
+    background-color: #e0e0e0;
+    padding: 9px 15px 5px 15px;
+    border-radius: 5px;
+  }
+  /deep/ .tick-accept .v-messages {
+    display: none;
+  }
+  .margin-r20 {
+    margin-right: 20px;
+  }
+  .padding-b0 {
+    padding-bottom: 0px;
+  }
   /deep/ .country-code-select .slds-combobox_container .slds-dropdown {
-    left: 50%;
+    left: 150px;
+  }
+  @media only screen and (max-width: 575px) {
+    /deep/ .country-code-select .slds-combobox_container .slds-dropdown {
+      left: 50%;
+    }
+  }
+  /deep/ .country-code-select .slds-combobox_container .slds-dropdown_fluid {
+    min-width: 300px;
+  }
+  /deep/ .date-birth-select .slds-combobox_container .slds-dropdown_fluid {
+    min-width: 4rem;
+  }
+  /deep/ .month-birth-select .slds-combobox_container .slds-dropdown_fluid {
+    min-width: 7rem;
+  }
+  .menu-selected {
+    margin-left:15px;
+    margin-right:15px;
+    color:white;
+    text-decoration: underline;
+  }
+  .main-menu {
+    margin-left:15px;
+    margin-right:15px;
+    color:white;
+  }
+  .main-menu:hover {
+    cursor: pointer;
+    color: cornflowerblue;
+    text-decoration: underline;
+  }
+  .log-in-out {
+    margin-left:15px;
+    margin-right:15px;
+    float:right;
+    color:white;
+  }
+  .log-in-out:hover {
+    cursor: pointer;
+    color: cornflowerblue;
+    text-decoration: underline;
+  }
+  /* mobile menu */
+  .mobile-container {
+    max-width: 480px;
+    margin: auto;
+    background-color: #555;
+    height: 500px;
+    color: white;
+    border-radius: 10px;
   }
 }
 
@@ -693,22 +867,13 @@ export default {
       valid: true,
       TitleRules: [(v) => !!v || 'Please Enter Your Title'],
       FirstnameRules: [
-        (v) => !!v || 'Please Enter Your First Name',
-        (v) =>
-          !!/^[a-zA-Z]+$/.test(v) ||
-          'Please enter letters of the English alphabet only'
+        v => !!v || 'Please Enter Your First Name'
       ],
       MiddlenameRules: [
-        (v) => !!v || 'Please Enter Your Middle Name',
-        (v) =>
-          !!/^[a-zA-Z]+$/.test(v) ||
-          'Please enter letters of the English alphabet only'
+        v => !!v || 'Please Enter Your Middle Name'
       ],
       LastnameRules: [
-        (v) => !!v || 'Please Enter Your Last Name',
-        (v) =>
-          !!/^[a-zA-Z]+$/.test(v) ||
-          'Please enter letters of the English alphabet only'
+        v => !!v || 'Please Enter Your Last Name'
       ],
       emailRules: [
         (v) => !!v || 'Email is required.',
@@ -736,9 +901,8 @@ export default {
       ],
       defaultCountry: 'TH',
       select: null,
-      // content:
-      // 'Membership in THAI Customer ID Program is subject to the following Terms and Conditions. These Terms and Conditions may be revised by THAI at any time.<br/>1. THAI Customer ID Program is open to any person 16 years of age or older who has a mailing address in Thailand or any country which has not prohibited participation in the frequent flyer program.<br/>2. Corporations or other legal entities cannot be enrolled as members.<br/>3. Only one person can be enrolled per THAI Customer ID account.<br/>Membership will be listed under the participant’s full name in English including title (Mr. Mrs. etc.).<br/>The individual’s signature or electronic acceptance of Terms and Conditions is required for enrolment and/or name or address changes. (Documentation of legal name change must be attached).',
-      content: '<b>Membership in THAI Customer ID Program is subject to the following terms and conditions.</b><br/> 1. Only one person can be enrolled per account. Membership will be listed under the participant’s email address and full name in English.<br/>2. Registered Customer accounts may be created by either signing up with unique and valid personal email address  to the registered customer or by linking the registered customer’s applicable social media accounts to the registered customer account.<br/>3. All existing subscribers to our newsletters are permitted to open a Registered Customer account. If you are an existing subscriber to our newsletter, by opening a Registered Customer account, you agree and acknowledge that the data stored in relation to your subscription will be transferred to your Registered Customer account.<br/>4. THAI Customer ID  is open to any person 16 years of age or older who has a mailing address or any country which has not prohibited participation in the frequent flyer program<br/>5. An applicant can register to become a member of Thai Airways through a self-initiated registration process found at www.thaiairways.com or via the official THAI’s mobile application.<br/>&emsp;5.1. Members shall keep their personal information provided to Thai Airways Intl up-to-date in all respects and at all times. Member could update their personal information by themselves via www.thaiairways.com.<br/>&emsp;5.2. Thai Airways reserve all of its rights to not be responsible or liable for any losses or damages from counterfeiting information.<br/>&emsp;5.3. Thai Airways reserve all of its rights to not be responsible or liable for any fines, losses, damages, penalties, expenses, or any other costs or liabilities resulting from member failing to provide ThaiI Airways with up-to-date personal information.<br/>6. Membership is not transferable. Members are responsible for any use of the Thai Airways websites that occurs in conjunction with your username and password. Please keep your password secure and do not let any person use your username and password.<br/>7. Thai Airways is entitled to unilaterally amend the membership terms and conditions without giving further notice to the individual member. Such change will, unless otherwise stated, take immediate effect. Thai Airways will publish changes to the terms and conditions on its website. However, members are responsible to keeping themselves updated in relation to any changes to the terms and conditions.<br/>8. In connection with the enforcement of any of the terms & conditions governing the program, Thai Airways reserves the right to take appropriate legal action as it deems necessary against members who violate the terms & conditions of THAI membership, and may recover damages, attorneys’ fees, court costs and litigation fees.<br/>9. If the audit reveals that members violate terms & conditions or commit any fraudulent activity or false statements, Thai Airways retains the right to THAI membership, deactivate or delete a personal member account without notice to members.<br/>10. Thai Airways reserves the right to terminate THAI membership at any time with 30-day prior notice.<br/><div style="text-align:right">Updated 6 Jun 2023</div>',
+      title: 'Terms and Conditions',
+      content: 'Membership in THAI Customer ID Program is subject to the following Terms and Conditions. These Terms and Conditions may be revised by THAI at any time.<br/>1. THAI Customer ID Program is open to any person 16 years of age or older who has a mailing address in Thailand or any country which has not prohibited participation in the frequent flyer program.<br/>2. Corporations or other legal entities cannot be enrolled as members.<br/>3. Only one person can be enrolled per THAI Customer ID account.<br/>Membership will be listed under the participant’s full name in English including title (Mr. Mrs. etc.).<br/>The individual’s signature or electronic acceptance of Terms and Conditions is required for enrolment and/or name or address changes. (Documentation of legal name change must be attached).',
       dialog: true,
       dialogSaveResult: false,
       dialogRegisResult: false,
@@ -952,28 +1116,6 @@ export default {
         } else {
           this.inputData.Dateofbirth_DD__c = '28'
         }
-      }
-    },
-    'inputData.Parent_DOB_YY__c' (newVal) {
-      if (
-        this.inputData.Parent_DOB_MM__c === '02' &&
-        this.inputData.Parent_DOB_DD__c === '29'
-      ) {
-        if (typeof newVal !== 'undefined' && newVal !== '') {
-          if (newVal % 4 === 0) {
-            this.inputData.Parent_DOB_DD__c = '29'
-          } else {
-            this.inputData.Parent_DOB_DD__c = '28'
-          }
-        } else {
-          this.inputData.Parent_DOB_DD__c = '28'
-        }
-      }
-    },
-    'inputData.Nationality__c' (newVal) {
-      console.log('newVal', newVal)
-      if (newVal === 'Thailand') {
-        this.inputData.Country_Code__c = 'Thailand (+66)'
       }
     }
   },

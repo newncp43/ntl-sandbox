@@ -13,27 +13,13 @@ import { phoneValidate, required } from './assets/veeValidateCustom.js'
 Validator.extend('phone', phoneValidate)
 Validator.extend('required', required)
 export default {
-  name: 'app',
-  mounted () {
-    this.$nextTick(() => {
-      window.addEventListener('resize', this.onResize)
-    })
-  },
-  beforeDestroy () {
-    window.removeEventListener('resize', this.onResize)
-  },
-  methods: {
-    onResize () {
-      this.windowWidth = window.innerWidth
-      this.isMobile = this.windowWidth <= 760
-    }
-  }
+  name: 'app'
 }
 </script>
 
 <style>
   @import url('../node_modules/@salesforce-ux/design-system/assets/styles/salesforce-lightning-design-system.min.css');
-  /* @font-face {
+  @font-face {
     font-family: 'Sukhumvit';
     src: url('./assets/sukhumvit-set/SukhumvitSet-Medium.ttf');
   }
@@ -44,8 +30,8 @@ export default {
   @font-face {
     font-family: 'Sukhumvit Bold';
     src: url('./assets/sukhumvit-set/SukhumvitSet-Bold.ttf');
-  } */
-  @font-face {
+  }
+  /* @font-face {
     font-family: 'Poppins';
     src: url('./assets/poppins-set/Poppins-Medium.ttf');
   }
@@ -56,7 +42,7 @@ export default {
   @font-face {
     font-family: 'Poppins Bold';
     src: url('./assets/poppins-set/Poppins-Bold.ttf');
-  }
+  } */
   #app {
     font-family: 'Sukhumvit', Helvetica, Arial, sans-serif;
     /* -webkit-font-smoothing: antialiased;
