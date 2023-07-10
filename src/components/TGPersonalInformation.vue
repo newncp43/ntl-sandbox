@@ -314,6 +314,13 @@
           </div>
         </div>
         <div class="row">
+          <div class="col-md-12" style="padding-top: 0px;">
+            <!-- :rules="[v => v === 'true' || '']" -->
+            <label><br/><span style="padding-top: 20px;">THAI always treat your personal data carefully. Please see more detail in Royal Orchid Plus and our <a href="https://www.thaiairways.com/en/terms_of_use/privacy_policy.page" target="_blank" @click.stop style="color: #3D1A6E">Privacy Policy</a> and <a href="#" @click.stop="clickDetailPolicy()" style="color: #3D1A6E">Terms and Conditions.</a> However, from time to time THAI would like to send news and promotions to your provided email.</span></label>
+            
+          </div>
+        </div>
+        <!-- <div class="row">
           <div class="col-md-12">
             <v-checkbox v-if="!disabledHasId" class="tick-accept"
               :style="acceptTermCond ? 'background-color:#D0F0CD;' : ''" color="success" v-model="acceptTermCond"
@@ -324,7 +331,7 @@
               and terms and conditions
             </div>
           </div>
-        </div>
+        </div> -->
         <div class="row">
           <div class="col-12">
             <!-- <v-btn @click="cancelRegis()" variant="outlined" class="margin-r20">Cancel</v-btn> -->
@@ -342,19 +349,19 @@
                 <img src="../assets/thaiair.jpg" width="83" />
               </div>
             </v-footer>
-            <v-card-title>Privacy policy</v-card-title>
+            <v-card-title>Terms and conditions</v-card-title>
             <!-- <v-divider></v-divider> -->
             <v-card-text v-if="dialog" name="scrollBarTableLookup" @scroll="onScrollTable">
               <!-- <div v-html="ddlData.termsAndConditions" name="tableLookupShowAllResult"></div> -->
               <div v-html="content" name="tableLookupShowAllResult"></div>
             </v-card-text>
-            <div style="padding: 15px">
-              <v-btn @click="btnAccept()" color="primary" @click.stop="dialog = false" :disabled="acceptBtnDisabled"
+            <div style="padding: 15px ;text-align: right;">
+              <!-- <v-btn @click="btnAccept()" color="primary" @click.stop="dialog = false" :disabled="acceptBtnDisabled"
                 variant="tonal" style="width: 400; margin-bottom: 15px">
                 Accept
-              </v-btn>
-              <v-btn @click.stop="dialog = false" variant="tonal" style="margin-bottom: 15px">
-                Go back
+              </v-btn> -->
+              <v-btn rounded @click.stop="dialog = false" outlined class="goback-btn" style="margin-bottom: 15px;">
+                Back
               </v-btn>
             </div>
           </v-card>
@@ -408,6 +415,11 @@
 </template>
 
 <style scoped>
+  .goback-btn {
+    background-color: #fbfbfb !important;
+    color: #3D1A6E !important;
+    border-color: #3D1A6E !important;
+  }
 /deep/ .customDropdown .dropdown-scroll .slds-dropdown .slds-dropdown_fluid {
   max-height: 235px;
 }
@@ -724,8 +736,9 @@ export default {
       ],
       defaultCountry: 'TH',
       select: null,
-      content:
-        'Membership in THAI Customer ID Program is subject to the following Terms and Conditions. These Terms and Conditions may be revised by THAI at any time.<br/>1. THAI Customer ID Program is open to any person 16 years of age or older who has a mailing address in Thailand or any country which has not prohibited participation in the frequent flyer program.<br/>2. Corporations or other legal entities cannot be enrolled as members.<br/>3. Only one person can be enrolled per THAI Customer ID account.<br/>Membership will be listed under the participant’s full name in English including title (Mr. Mrs. etc.).<br/>The individual’s signature or electronic acceptance of Terms and Conditions is required for enrolment and/or name or address changes. (Documentation of legal name change must be attached).',
+      // content:
+      // 'Membership in THAI Customer ID Program is subject to the following Terms and Conditions. These Terms and Conditions may be revised by THAI at any time.<br/>1. THAI Customer ID Program is open to any person 16 years of age or older who has a mailing address in Thailand or any country which has not prohibited participation in the frequent flyer program.<br/>2. Corporations or other legal entities cannot be enrolled as members.<br/>3. Only one person can be enrolled per THAI Customer ID account.<br/>Membership will be listed under the participant’s full name in English including title (Mr. Mrs. etc.).<br/>The individual’s signature or electronic acceptance of Terms and Conditions is required for enrolment and/or name or address changes. (Documentation of legal name change must be attached).',
+      content: '<b>Membership in THAI Customer ID Program is subject to the following terms and conditions.</b><br/> 1. Only one person can be enrolled per account. Membership will be listed under the participant’s email address and full name in English.<br/>2. Registered Customer accounts may be created by either signing up with unique and valid personal email address  to the registered customer or by linking the registered customer’s applicable social media accounts to the registered customer account.<br/>3. All existing subscribers to our newsletters are permitted to open a Registered Customer account. If you are an existing subscriber to our newsletter, by opening a Registered Customer account, you agree and acknowledge that the data stored in relation to your subscription will be transferred to your Registered Customer account.<br/>4. THAI Customer ID  is open to any person 16 years of age or older who has a mailing address or any country which has not prohibited participation in the frequent flyer program<br/>5. An applicant can register to become a member of Thai Airways through a self-initiated registration process found at www.thaiairways.com or via the official THAI’s mobile application.<br/>&emsp;5.1. Members shall keep their personal information provided to Thai Airways Intl up-to-date in all respects and at all times. Member could update their personal information by themselves via www.thaiairways.com.<br/>&emsp;5.2. Thai Airways reserve all of its rights to not be responsible or liable for any losses or damages from counterfeiting information.<br/>&emsp;5.3. Thai Airways reserve all of its rights to not be responsible or liable for any fines, losses, damages, penalties, expenses, or any other costs or liabilities resulting from member failing to provide ThaiI Airways with up-to-date personal information.<br/>6. Membership is not transferable. Members are responsible for any use of the Thai Airways websites that occurs in conjunction with your username and password. Please keep your password secure and do not let any person use your username and password.<br/>7. Thai Airways is entitled to unilaterally amend the membership terms and conditions without giving further notice to the individual member. Such change will, unless otherwise stated, take immediate effect. Thai Airways will publish changes to the terms and conditions on its website. However, members are responsible to keeping themselves updated in relation to any changes to the terms and conditions.<br/>8. In connection with the enforcement of any of the terms & conditions governing the program, Thai Airways reserves the right to take appropriate legal action as it deems necessary against members who violate the terms & conditions of THAI membership, and may recover damages, attorneys’ fees, court costs and litigation fees.<br/>9. If the audit reveals that members violate terms & conditions or commit any fraudulent activity or false statements, Thai Airways retains the right to THAI membership, deactivate or delete a personal member account without notice to members.<br/>10. Thai Airways reserves the right to terminate THAI membership at any time with 30-day prior notice.<br/><div style="text-align:right">Updated 6 Jun 2023</div>',
       dialog: true,
       dialogSaveResult: false,
       dialogRegisResult: false,

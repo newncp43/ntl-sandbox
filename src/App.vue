@@ -33,7 +33,7 @@ export default {
 
 <style>
   @import url('../node_modules/@salesforce-ux/design-system/assets/styles/salesforce-lightning-design-system.min.css');
-  @font-face {
+  /* @font-face {
     font-family: 'Sukhumvit';
     src: url('./assets/sukhumvit-set/SukhumvitSet-Medium.ttf');
   }
@@ -44,6 +44,18 @@ export default {
   @font-face {
     font-family: 'Sukhumvit Bold';
     src: url('./assets/sukhumvit-set/SukhumvitSet-Bold.ttf');
+  } */
+  @font-face {
+    font-family: 'Poppins';
+    src: url('./assets/poppins-set/Poppins-Medium.ttf');
+  }
+  @font-face {
+    font-family: 'Poppins Semi Bold';
+    src: url('./assets/poppins-set/Poppins-SemiBold.ttf');
+  }
+  @font-face {
+    font-family: 'Poppins Bold';
+    src: url('./assets/poppins-set/Poppins-Bold.ttf');
   }
   #app {
     font-family: 'Sukhumvit', Helvetica, Arial, sans-serif;
