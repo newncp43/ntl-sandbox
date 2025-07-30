@@ -1,14 +1,17 @@
+'use client';
+
 import React from 'react';
-import { 
-  HomeIcon, 
-  ListBulletIcon, 
-  UserGroupIcon, 
-  UserIcon, 
-  DocumentTextIcon, 
-  ChartBarIcon, 
-  CogIcon, 
+import { useRouter } from 'next/navigation';
+import {
+  HomeIcon,
+  ListBulletIcon,
+  UserGroupIcon,
+  UserIcon,
+  DocumentTextIcon,
+  ChartBarIcon,
+  CogIcon,
   ChatBubbleLeftRightIcon,
-  PhoneIcon 
+  PhoneIcon
 } from '@heroicons/react/24/outline';
 
 interface SidebarProps {
@@ -16,11 +19,13 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ className = '' }) => {
+  const router = useRouter();
+
   const menuItems = [
-    //listbullet icon add
+    // listbullet icon add
     { icon: ListBulletIcon, label: '', active: false },
     { icon: HomeIcon, label: 'หน้าหลัก', active: false },
-    { icon: UserGroupIcon, label: 'แดชบอร์ด', active: false },
+    { icon: UserGroupIcon, label: 'แดชบอร์ด', active: false, href: '/agentdashboard' },
     { icon: UserIcon, label: 'User Access', active: false },
     { icon: CogIcon, label: 'Agent Profile', active: false },
     { icon: DocumentTextIcon, label: 'Admin Script', active: false },
@@ -28,6 +33,12 @@ const Sidebar: React.FC<SidebarProps> = ({ className = '' }) => {
     { icon: PhoneIcon, label: 'Noti Center', active: false },
     { icon: ChatBubbleLeftRightIcon, label: 'Commu Center', active: false },
   ];
+
+  const handleNavigation = (href?: string) => {
+    if (href) {
+      router.push(href);
+    }
+  };
 
   return (
     <div className={`w-28 bg-white border-r border-gray-200 flex flex-col py-4 ${className}`}>
@@ -39,7 +50,7 @@ const Sidebar: React.FC<SidebarProps> = ({ className = '' }) => {
           </div>
         </div>
       </div> */}
-
+      
       {/* Menu Items */}
       <nav className="flex flex-col space-y-2 px-4">
         {menuItems.map((item, index) => {
@@ -49,11 +60,12 @@ const Sidebar: React.FC<SidebarProps> = ({ className = '' }) => {
               key={index}
               className={`
                 flex flex-col items-center justify-center px-3 py-3 rounded-lg cursor-pointer transition-colors
-                ${item.active 
-                  ? 'bg-blue-100 text-blue-600' 
+                ${item.active
+                  ? 'bg-blue-100 text-blue-600'
                   : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50'
                 }
               `}
+              onClick={() => handleNavigation(item.href)}
             >
               <Icon className="w-6 h-6 mb-1" />
               <span className="text-xs font-medium text-center leading-tight">{item.label}</span>
