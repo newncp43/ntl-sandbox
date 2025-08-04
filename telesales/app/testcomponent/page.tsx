@@ -1,11 +1,11 @@
-'use client';
-import SearchFilters from '../components/SearchFilters';
-import DatePicker from '../components/datepicker';
+"use client";
+import SearchFilters from "../components/SearchFilters";
+import Datepicker from "../components/datepicker";
 export default function MyPage() {
   return (
     <div>
       {/* <SearchFilters /> */}
-      <DatePicker />
+      <Datepicker />
     </div>
   );
 }

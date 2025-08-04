@@ -83,6 +83,33 @@ const SearchFilters: React.FC = () => {
     </div>
   );
 
+  const DatePickerField = ({
+    placeholder,
+    field,
+    icon
+  }: {
+    placeholder: string;
+    field: keyof FilterData;
+    icon?: React.ReactNode;
+  }) => (
+    <div className="flex-1 min-w-0 relative">
+      {icon && (
+        <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+          {icon}
+        </div>
+      )}
+      <input
+        type="date"
+        placeholder={placeholder}
+        value={filters[field]}
+        onChange={(e) => handleInputChange(field, e.target.value)}
+        className={`w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 ${
+          icon ? 'pl-10' : ''
+        }`}
+      />
+    </div>
+  );
+
   const InputField = ({ 
     placeholder, 
     field, 
@@ -112,121 +139,97 @@ const SearchFilters: React.FC = () => {
 
   return (
     <div className='p-4 border-b border-gray-200'>
-      {/* <CustomDropdown 
-        title="ตัวกรองการค้นหา" 
-        defaultOpen={true}
-        className="bg-white shadow-sm"
-        titleClassName="bg-gray-50 hover:bg-gray-100 border-b"
-        contentClassName="p-6"
-      > */}
-        <div className="space-y-4">
-          {/* Row 1 */}
-          <div className="flex flex-wrap gap-4">
-            <DropdownField
-              label="สถานะ Opportunity"
-              field="status"
-              options={['New', 'In Progress', 'Qualified', 'Closed Won', 'Closed Lost']}
-            />
-            <InputField
-              placeholder="ตำบล"
-              field="district"
-              icon={<MapPin size={16} />}
-            />
-            <InputField
-              placeholder="คิง"
-              field="region"
-              icon={<MapPin size={16} />}
-            />
-            <DropdownField
-              label="ช่องทาง"
-              field="province"
-              options={['Online', 'Walk-in', 'Referral', 'Telemarketing', 'Event']}
-            />
-            <DropdownField
-              label="ประเภทหลักประกัน"
-              field="subdistrict"
-              options={['ประกันชีวิต', 'ประกันวินาศภัย', 'ประกันสุขภาพ', 'ประกันอุบัติเหตุ']}
-            />
-            <DropdownField
-              label="Lead Group"
-              field="leadGroup"
-              options={['Group A', 'Group B', 'Group C', 'VIP']}
-            />
-          </div>
-
-          {/* Row 2 */}
-          <div className="flex flex-wrap gap-4">
-            <DropdownField
-              label="Hot Lead"
-              field="hotLead"
-              options={['Yes', 'No']}
-            />
-            <InputField
-              placeholder="Lead ID"
-              field="leadId"
-            />
-            <InputField
-              placeholder="OPP ID"
-              field="oppId"
-            />
-            <DropdownField
-              label="PIN"
-              field="pin"
-              options={['Active', 'Inactive', 'Pending']}
-            />
-            <DropdownField
-              label="Agent name"
-              field="agentName"
-              options={['Agent 1', 'Agent 2', 'Agent 3', 'Agent 4']}
-            />
-            <DropdownField
-              label="Team"
-              field="team"
-              options={['Team A', 'Team B', 'Team C', 'Team D']}
-            />
-          </div>
-
-          {/* Row 3 */}
-          <div className="flex flex-wrap gap-4">
-            <InputField
-              placeholder="เลขมือถือลูกค้า/เลขบัตรประชาชน"
-              field="customerPhone"
-            />
-            <InputField
-              placeholder="ชื่อ"
-              field="customerName"
-            />
-            <InputField
-              placeholder="นามสกุล"
-              field="customerEmail"
-            />
-            <InputField
-              placeholder="กะเมียนรถ/เลขที่โฉนด"
-              field="productType"
-            />
-            <InputField
-              placeholder="กะเมียนรถ/เลขที่โฉนด"
-              field="productCategory"
-            />
-          </div>
-
-          {/* Action Buttons */}
-          {/* <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
-            <button
-              type="button"
-              className="px-4 py-2 text-sm text-gray-600 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
-            >
-              ล้างตัวกรอง
-            </button>
-            <button
-              type="button"
-              className="px-6 py-2 text-sm text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
-            >
-              ค้นหา
-            </button>
-          </div> */}
+      <div className="space-y-4">
+        {/* Row 1 */}
+        <div className="flex flex-wrap gap-4">
+          <DropdownField
+            label="สถานะ Opportunity"
+            field="status"
+            options={['New', 'In Progress', 'Qualified', 'Closed Won', 'Closed Lost']}
+          />
+          <DatePickerField
+            placeholder="ตำบล"
+            field="district"
+            icon={<Calendar size={16} />}
+          />
+          <DatePickerField
+            placeholder="คิง"
+            field="region"
+            icon={<Calendar size={16} />}
+          />
+          <DropdownField
+            label="ช่องทาง"
+            field="province"
+            options={['Online', 'Walk-in', 'Referral', 'Telemarketing', 'Event']}
+          />
+          <DropdownField
+            label="ประเภทหลักประกัน"
+            field="subdistrict"
+            options={['ประกันชีวิต', 'ประกันวินาศภัย', 'ประกันสุขภาพ', 'ประกันอุบัติเหตุ']}
+          />
+          <DropdownField
+            label="Lead Group"
+            field="leadGroup"
+            options={['Group A', 'Group B', 'Group C', 'VIP']}
+          />
         </div>
-      {/* </CustomDropdown> */}
+
+        {/* Row 2 */}
+        <div className="flex flex-wrap gap-4">
+          <DropdownField
+            label="Hot Lead"
+            field="hotLead"
+            options={['Yes', 'No']}
+          />
+          <InputField
+            placeholder="Lead ID"
+            field="leadId"
+          />
+          <InputField
+            placeholder="OPP ID"
+            field="oppId"
+          />
+          <DropdownField
+            label="PIN"
+            field="pin"
+            options={['Active', 'Inactive', 'Pending']}
+          />
+          <DropdownField
+            label="Agent name"
+            field="agentName"
+            options={['Agent 1', 'Agent 2', 'Agent 3', 'Agent 4']}
+          />
+          <DropdownField
+            label="Team"
+            field="team"
+            options={['Team A', 'Team B', 'Team C', 'Team D']}
+          />
+        </div>
+
+        {/* Row 3 */}
+        <div className="flex flex-wrap gap-4">
+          <InputField
+            placeholder="เลขบัตรประชาชน/เลขนิติบุคคล"
+            field="customerPhone"
+          />
+          <InputField
+            placeholder="ชื่อ"
+            field="customerName"
+          />
+          <InputField
+            placeholder="นามสกุล"
+            field="customerEmail"
+          />
+          <InputField
+            placeholder="ทะเบียนรถ/เลขที่โฉนด"
+            field="productType"
+          />
+          <InputField
+            placeholder="ทะเบียนรถ/เลขที่โฉนด"
+            field="productCategory"
+          />
+        </div>
+      </div>
     </div>
   );
 };

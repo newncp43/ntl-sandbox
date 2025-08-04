@@ -411,16 +411,12 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
         <div className="flex items-center space-x-4">
           <h2 className="text-lg font-semibold">รายการค้นหา</h2>
           <span className="text-sm text-gray-600">
-            ผลการด้นหา <span className="font-semibold text-blue-600">112</span> รายการ
+            ผลการค้นหา <span className="font-semibold text-blue-600">112</span> รายการ
           </span>
           
         </div>
         <div className="flex items-center space-x-2">
           
-          <button className="flex items-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50">
-            <FunnelIcon className="w-4 h-4 mr-2" />
-            เคลียร์
-          </button>
           <button 
             onClick={handleAddLead}
             className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
@@ -428,7 +424,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
             <PlusIcon className="w-4 h-4 mr-2" />
             เพิ่ม Lead
           </button>
-          <button className="p-2 text-gray-400 hover:text-gray-600">
+          <button className="p-2 text-blue-600  bg-blue-100 rounded-md">
             <UserIcon className="w-5 h-5" />
           </button>
         </div>
