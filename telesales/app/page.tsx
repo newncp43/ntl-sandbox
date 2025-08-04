@@ -8,11 +8,9 @@ export default function HomePage() {
   const router = useRouter();
 
   useEffect(() => {
-    // Redirect ไปหน้า agentdashboard ทันทีที่เข้าเว็บ
     router.push('/agentdashboard');
   }, [router]);
 
-  // แสดง loading หรือ spinner ระหว่างรอ redirect
   return (
     <div className="flex items-center justify-center min-h-screen">
       <div className="text-center">

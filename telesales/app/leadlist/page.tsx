@@ -13,6 +13,7 @@ import {
   XMarkIcon,
   EyeIcon
 } from '@heroicons/react/24/outline';
+import SearchFilters from '../components/SearchFilters';
 
 interface Lead {
   id: string;
@@ -38,6 +39,9 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
   const [showModal, setShowModal] = useState(false);
   const [dateFrom, setDateFrom] = useState<string>('');
   const [dateTo, setDateTo] = useState<string>('');
+  
+  // เปลี่ยนจาก showFilters เป็น showAdvancedFilters
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
 
   const leads: Lead[] = [
     {
@@ -265,6 +269,11 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
     setDateTo('');
   };
 
+  // Toggle filters function - เปลี่ยนชื่อและการทำงาน
+  const toggleFilters = () => {
+    setShowAdvancedFilters(!showAdvancedFilters);
+  };
+
   return (
     <div className={`bg-white ${className}`}>
       {/* Breadcrumb */}
@@ -288,8 +297,16 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
             </button>
           </div>
           <div className="flex items-center space-x-2">
+             <button 
+              onClick={toggleFilters}
+              className="flex items-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 bg-blue-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              <FunnelIcon className="w-6 h-6 mr-2 text-blue-500" />
+              <span className="text-sm font-medium text-gray-700">
+                {showAdvancedFilters ? 'ตัวกรองพื้นฐาน' : 'ตัวกรองขั้นสูง'}
+              </span>
+            </button>
             <button className="flex items-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50">
-              <FunnelIcon className="w-4 h-4 mr-2" />
               เคลียร์
             </button>
             <button className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
@@ -299,87 +316,95 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
-        <div className="grid grid-cols-4 gap-4 mb-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Opportunity ของวันที่ที่ Assign :
-            </label>
-            <input
-              type="date"
-              value={dateFrom}
-              onChange={(e) => handleDateFromChange(e.target.value)}
-              max={getTodayDate()}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-          <div className="flex items-end">
-            <div className="w-full">
+      {/* Filters Section - เปลี่ยนตรรกะการแสดงผล */}
+      {showAdvancedFilters ? (
+        /* Advanced Filters - SearchFilters Component */
+        <div className="mb-0">
+          <SearchFilters />
+        </div>
+      ) : (
+        /* Default Filters */
+        <div className="px-6 py-4  border-b border-gray-200">
+          <div className="grid grid-cols-4 gap-4 mb-4">
+            <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                ถึง
+                Opportunity ของวันที่ที่ Assign :
               </label>
               <input
                 type="date"
-                value={dateTo}
-                onChange={(e) => handleDateToChange(e.target.value)}
-                min={dateFrom || undefined}
+                value={dateFrom}
+                onChange={(e) => handleDateFromChange(e.target.value)}
                 max={getTodayDate()}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
+            <div className="flex items-end">
+              <div className="w-full">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  ถึง
+                </label>
+                <input
+                  type="date"
+                  value={dateTo}
+                  onChange={(e) => handleDateToChange(e.target.value)}
+                  min={dateFrom || undefined}
+                  max={getTodayDate()}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Agent name
+              </label>
+              <input
+                type="text"
+                placeholder="ศุภรกิจ ประสานงาน"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Team
+              </label>
+              <input
+                type="text"
+                placeholder="GL เลขานุการ (แนบ)"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
           </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Agent name
-            </label>
-            <input
-              type="text"
-              placeholder="ศุภรกิจ ประสานงาน"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Team
-            </label>
-            <input
-              type="text"
-              placeholder="GL เลขานุการ (แนบ)"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+          
+          {/* Quick Date Range Buttons */}
+          <div className="flex items-center space-x-2 mt-2">
+            <span className="text-sm text-gray-600">ช่วงเวลา:</span>
+            <button
+              onClick={setDateRangeToday}
+              className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100"
+            >
+              วันนี้
+            </button>
+            <button
+              onClick={setDateRangeLastWeek}
+              className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100"
+            >
+              7 วันที่แล้ว
+            </button>
+            <button
+              onClick={setDateRangeLastMonth}
+              className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100"
+            >
+              30 วันที่แล้ว
+            </button>
+            <button
+              onClick={clearDateRange}
+              className="px-3 py-1 text-xs text-red-600 border border-red-300 rounded hover:bg-red-50"
+            >
+              ล้างวันที่
+            </button>
           </div>
         </div>
-        
-        {/* Quick Date Range Buttons */}
-        <div className="flex items-center space-x-2 mt-2">
-          <span className="text-sm text-gray-600">ช่วงเวลา:</span>
-          <button
-            onClick={setDateRangeToday}
-            className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100"
-          >
-            วันนี้
-          </button>
-          <button
-            onClick={setDateRangeLastWeek}
-            className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100"
-          >
-            7 วันที่แล้ว
-          </button>
-          <button
-            onClick={setDateRangeLastMonth}
-            className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100"
-          >
-            30 วันที่แล้ว
-          </button>
-          <button
-            onClick={clearDateRange}
-            className="px-3 py-1 text-xs text-red-600 border border-red-300 rounded hover:bg-red-50"
-          >
-            ล้างวันที่
-          </button>
-        </div>
-      </div>
+      )}
 
       {/* Actions Bar */}
       <div className="px-6 py-4 flex items-center justify-between">
@@ -391,6 +416,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
           
         </div>
         <div className="flex items-center space-x-2">
+          
           <button className="flex items-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50">
             <FunnelIcon className="w-4 h-4 mr-2" />
             เคลียร์

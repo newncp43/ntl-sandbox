@@ -514,16 +514,7 @@ const AgentWorkspace = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
         {/* Revenue Progress */}
         <div className="bg-white rounded-lg ">
-            <GraphDashboard 
-            actualAmount={1500000}
-            targetAmount={2000000}
-            monthlyExpense={50000}
-            quarterlyData={{
-              labels: ['ม.ค.', 'ก.พ.', 'มี.ค.'],
-              amounts: [2000000, 3000000, 3500000],
-              intensive: [10, 15, 20]
-            }}
-          />
+            <GraphDashboard />
         </div>
 
         {/* Revenue Chart */}

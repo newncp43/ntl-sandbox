@@ -9,6 +9,7 @@ interface GraphDashboardProps {
   quarterlyData?: {
     labels: string[];
     amounts: number[];
+    targets?: number[];
     intensive: number[];
   };
   dateRange?: string;
@@ -20,12 +21,13 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
   targetAmount = 2000000,
   monthlyExpense = 50000,
   quarterlyData = {
-    labels: ['ม.ค.', 'ก.พ.', 'มี.ค.'],
-    amounts: [2000000, 3000000, 3500000],
-    intensive: [10, 15, 20]
+    labels: ['เม.ย', 'พ.ค', 'มิ.ย'],
+    amounts: [1500000, 2300000, 3000000],
+    targets: [2000000, 2500000, 3200000],
+    intensive: [20000, 30000, 45000]
   },
   dateRange = '01/04/2568- 30/04/2568',
-  quarterlyDateRange = '01/01/2568 - 01/03/2568'
+  quarterlyDateRange = '01/04/2568 - 31/06/2568'
 }) => {
   // Calculate progress percentage
   const progressPercentage = (actualAmount / targetAmount) * 100;
@@ -33,17 +35,19 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
   // Format number with commas
   const formatNumber = (num: number) => {
     return num.toLocaleString('th-TH', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
     });
   };
 
   // Prepare chart data
   const chartData = quarterlyData.labels.map((label, index) => ({
     name: label,
-    รายได้: quarterlyData.amounts[index] / 1000000, // Convert to millions
-    intensive: quarterlyData.intensive[index],
-    originalAmount: quarterlyData.amounts[index]
+    เป้าหมาย: (quarterlyData.targets && quarterlyData.targets[index]) ? quarterlyData.targets[index] / 1000000 : 0,
+    ยอดที่ทำได้จริง: quarterlyData.amounts[index] / 1000000, // Convert to millions
+    ค่าคอมมิชชั่น: quarterlyData.intensive[index],
+    originalAmount: quarterlyData.amounts[index],
+    originalTarget: (quarterlyData.targets && quarterlyData.targets[index]) ? quarterlyData.targets[index] : 0
   }));
 
   // Custom tooltip
@@ -53,8 +57,9 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       return (
         <div className="bg-white p-3 border border-gray-300 rounded shadow-lg">
           <p className="font-medium">{`เดือน: ${label}`}</p>
-          <p className="text-blue-600">{`รายได้: ${formatNumber(payload[0].payload.originalAmount)}`}</p>
-          <p className="text-orange-500">{`Intensive: ${payload[1].value}%`}</p>
+          <p className="text-blue-300">{`เป้าหมาย: ${formatNumber(payload[0].payload.originalTarget)}`}</p>
+          <p className="text-blue-600">{`ยอดที่ทำได้จริง: ${formatNumber(payload[0].payload.originalAmount)}`}</p>
+          <p className="text-orange-500">{`ค่าคอมมิชชั่น: ${formatNumber(payload[2].value)}`}</p>
         </div>
       );
     }
@@ -126,21 +131,21 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
           <span className="text-green-600 font-medium">{quarterlyDateRange}</span>
         </div>
         
-        <div className="bg-gray-50 border-2 border-blue-200 rounded-lg p-4">
+        <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-6">
           {/* Chart Legend */}
           <div className="flex justify-between items-center mb-4 text-sm text-gray-600">
             <div>
-              <div className="font-medium">รายได้</div>
-              <div>(ล้านบาท)</div>
+              <div className="font-medium">จำนวนเงิน</div>
+              <div>(บาท)</div>
             </div>
             <div className="text-right">
-              <div className="font-medium">Intensive</div>
-              <div>(%)</div>
+              <div className="font-medium">ค่าคอมมิชชั่น</div>
+              <div>(บาท)</div>
             </div>
           </div>
           
           {/* Chart */}
-          <div className="h-64">
+          <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={chartData}
@@ -148,7 +153,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
                   top: 20,
                   right: 30,
                   left: 20,
-                  bottom: 5,
+                  bottom: 60,
                 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -156,7 +161,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
                   dataKey="name" 
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 12, fill: '#64748b' }}
+                  tick={{ fontSize: 14, fill: '#64748b' }}
                 />
                 <YAxis 
                   yAxisId="left"
@@ -164,7 +169,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
                   axisLine={false}
                   tickLine={false}
                   tick={{ fontSize: 11, fill: '#64748b' }}
-                  domain={[0, 5]}
+                  domain={[0, 4]}
                 />
                 <YAxis 
                   yAxisId="right"
@@ -172,38 +177,50 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
                   axisLine={false}
                   tickLine={false}
                   tick={{ fontSize: 11, fill: '#64748b' }}
-                  domain={[0, 25]}
+                  domain={[0, 50000]}
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Bar 
                   yAxisId="left"
-                  dataKey="รายได้" 
+                  dataKey="เป้าหมาย" 
+                  fill="#93c5fd"
+                  radius={[4, 4, 0, 0]}
+                  barSize={30}
+                />
+                <Bar 
+                  yAxisId="left"
+                  dataKey="ยอดที่ทำได้จริง" 
                   fill="#3b82f6"
                   radius={[4, 4, 0, 0]}
-                  barSize={40}
+                  barSize={30}
                 />
                 <Line 
                   yAxisId="right"
                   type="monotone" 
-                  dataKey="intensive" 
+                  dataKey="ค่าคอมมิชชั่น" 
                   stroke="#f97316"
                   strokeWidth={3}
-                  dot={{ fill: '#f97316', strokeWidth: 2, r: 5 }}
-                  activeDot={{ r: 7, fill: '#f97316' }}
+                  dot={{ fill: '#f97316', strokeWidth: 2, r: 6 }}
+                  activeDot={{ r: 8, fill: '#f97316' }}
                 />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
           
-          {/* Data Labels */}
-          <div className="flex justify-between mt-2">
-            {quarterlyData.amounts.map((amount, index) => (
-              <div key={index} className="text-center">
-                <div className="text-blue-600 font-medium text-sm">
-                  {formatNumber(amount)}
-                </div>
-              </div>
-            ))}
+          {/* Chart Legend */}
+          <div className="flex justify-center items-center mt-4 space-x-6 text-sm">
+            <div className="flex items-center">
+              <div className="w-4 h-4 bg-blue-300 rounded mr-2"></div>
+              <span>เป้าหมาย</span>
+            </div>
+            <div className="flex items-center">
+              <div className="w-4 h-4 bg-blue-600 rounded mr-2"></div>
+              <span>ยอดที่ทำได้จริง</span>
+            </div>
+            <div className="flex items-center">
+              <div className="w-4 h-2 bg-orange-500 rounded mr-2"></div>
+              <span>ค่าคอมมิชชั่น</span>
+            </div>
           </div>
         </div>
       </div>
