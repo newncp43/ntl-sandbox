@@ -494,14 +494,20 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
                 </div>
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                <div className="flex items-center cursor-pointer" onClick={() => handleSort('age')}>
-                  Age from Modify
-                  <span className="ml-1 bg-blue-500 text-white px-1 py-0.5 rounded text-xs">S</span>
-                  {renderSortIcon('age')}
+                <div className="flex items-center cursor-pointer" onClick={() => handleSort('province')}>
+                  Aging from last Modify Date
+                  <ArrowUpIcon className="w-3 h-3 ml-1" />
+                  {renderSortIcon('province')}
                 </div>
               </th>
               <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
                 <span className="bg-gray-200 px-2 py-1 rounded">3/30</span>
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <div className="flex items-center cursor-pointer" onClick={() => handleSort('province')}>
+                  Lead Expired Date
+                  {renderSortIcon('province')}
+                </div>
               </th>
             </tr>
           </thead>
