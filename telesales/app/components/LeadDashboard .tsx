@@ -525,10 +525,10 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto bg-white font-sans rounded-lg ">
+<div className="max-w-6xl mx-auto bg-white font-sans rounded-lg">
       {/* Header */}
-      <div className="flex flex-col items-center gap-4 p-4 w-full">
-        <div className="text-blue-600 text-lg font-medium mt-3">
+      <div className="flex flex-col items-center gap-4 p-4 w-full mt-2">
+        <div className="text-blue-600 text-lg font-medium ">
           งานของฉันที่ได้รับ : {formatNumber(totalItems)} รายการ
         </div>
         
@@ -552,105 +552,115 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
         </div>
       </div>
 
-      {/* Stats Grid */}
-      <div className="flex-1 w-full px-6 pb-6">
-        <div className="grid grid-cols-2 gap-6 h-full min-h-[480px]">
-          {/* Left Column - งานของฉัน */}
+      {/* Main Layout - 3 Sections */}
+      <div className="flex-1 w-full px-6 pb-6 mt-6 ">
+        <div className="grid grid-cols-3 gap-8 h-full min-h-[480px] bg-[#F6F9FE] rounded-md p-3">
+          
+          {/* Section 1: Labels */}
+          <div className="flex flex-col gap-6 h-full">
+            <h3 className="text-center font-medium text-gray-800 mb-2">รายการ</h3>
+            
+            <div className="flex items-center justify-center h-30">
+              <span className="font-medium text-sm text-center">New :</span>
+            </div>
+            
+            <div className="flex items-center justify-center h-30">
+              <span className="font-medium text-sm text-center">Cancel/Delete<br/>(ไม่คำขอ) :</span>
+            </div>
+            
+            <div className="flex items-center justify-center h-30">
+              <span className="font-medium text-sm text-center">Follow/<br/>Return :</span>
+            </div>
+            
+            <div className="flex items-center justify-center h-30">
+              <span className="font-medium text-sm text-center">Refer/<br/>Pending<br/>(CCS) :</span>
+            </div>
+            
+            <div className="flex items-center justify-center h-30">
+              <span className="font-medium text-sm text-center">Book/<br/>Completed :</span>
+            </div>
+          </div>
+
+          {/* Section 2: งานของฉัน - Large Containers */}
           <div className="flex flex-col gap-6 h-full">
             <h3 className="text-center font-medium text-gray-800 mb-2">งานของฉัน</h3>
             
-            {/* New */}
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <span className="font-medium">New :</span>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-blue-600">{leadData.new}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.new}</div>
+                <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
 
-            {/* Cancel/Delete */}
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <span className="font-medium text-sm">Cancel/Delete<br/>(ไม่คำขอ) :</span>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-blue-600">{leadData.cancelDelete}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.cancelDelete}</div>
+                <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
 
-            {/* Follow/Return */}
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <span className="font-medium text-sm">Follow/<br/>Return :</span>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-blue-600">{leadData.followReturn}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.followReturn}</div>
+                <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
 
-            {/* Refer/Pending */}
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <span className="font-medium text-sm">Refer/<br/>Pending<br/>(CCS) :</span>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-blue-600">{leadData.referPending.count}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
-                <div className="text-xs text-gray-400 mt-1">{formatNumber(leadData.referPending.amount)} บาท</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.referPending.count}</div>
+                <div className="text-sm text-gray-500 mb-1">รายการ</div>
+                <div className="text-xs text-gray-400">{formatNumber(leadData.referPending.amount)} บาท</div>
               </div>
             </div>
 
-            {/* Book/Completed */}
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <span className="font-medium text-sm">Book/<br/>Completed :</span>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-blue-600">{leadData.bookCompleted.count}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
-                <div className="text-xs text-gray-400 mt-1">{formatNumber(leadData.bookCompleted.amount)} บาท</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.bookCompleted.count}</div>
+                <div className="text-sm text-gray-500 mb-1">รายการ</div>
+                <div className="text-xs text-gray-400">{formatNumber(leadData.bookCompleted.amount)} บาท</div>
               </div>
             </div>
           </div>
 
-          {/* Right Column - เป้าหมายทีม */}
+          {/* Section 3: ค่าเฉลี่ยทีม - Large Containers */}
           <div className="flex flex-col gap-6 h-full">
             <h3 className="text-center font-medium text-gray-800 mb-2">ค่าเฉลี่ยทีม</h3>
             
-            {/* Goal items */}
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <div className="text-xs text-gray-600 mb-1">GL เจษฎากรรค์ (แมน)</div>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-gray-500">{goalData.new}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.new}</div>
+                <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
 
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <div className="text-xs text-gray-600 mb-1">GL เจษฎากรรค์ (แมน)</div>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-gray-500">{goalData.cancelDelete}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.cancelDelete}</div>
+                <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
 
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <div className="text-xs text-gray-600 mb-1">GL เจษฎากรรค์ (แมน)</div>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-gray-500">{goalData.followReturn}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.followReturn}</div>
+                <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
 
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <div className="text-xs text-gray-600 mb-1">GL เจษฎากรรค์ (แมน)</div>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-gray-500">{goalData.referPending}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
-                <div className="text-xs text-gray-400 mt-1">12,257,304 บาท</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.referPending}</div>
+                <div className="text-sm text-gray-500 mb-1">รายการ</div>
+                <div className="text-xs text-gray-400">12,257,304 บาท</div>
               </div>
             </div>
 
-            <div className="bg-gray-50 rounded-lg p-3 flex justify-between items-center h-30">
-              <div className="text-xs text-gray-600 mb-1">GL เจษฎากรรค์ (แมน)</div>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-gray-500">{goalData.bookCompleted}</div>
-                <div className="text-xs text-gray-500">รายการ</div>
-                <div className="text-xs text-gray-400 mt-1">12,257,304 บาท</div>
+            <div className="bg-gray-50 rounded-lg p-6 flex justify-center items-center h-30 resize">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.bookCompleted}</div>
+                <div className="text-sm text-gray-500 mb-1">รายการ</div>
+                <div className="text-xs text-gray-400">12,257,304 บาท</div>
               </div>
             </div>
           </div>
