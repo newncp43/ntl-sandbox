@@ -52,32 +52,46 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
       followTime: "01:42:00"
     }
   ]
-}) => { 
+}) => {
   return (
-    <div className="max-w-4xl mx-auto bg-white font-sans rounded-lg  p-6 space-y-8">
+    <div className="max-w-4xl mx-auto bg-white font-sans rounded-lg p-6 space-y-2">
       {/* Header */}
       <div className="flex items-center gap-2 w-full">
         <span className="text-blue-500 text-lg font-bold">เวลาทำงานของฉัน ณ วันที่</span>
         <span className="text-green-500 text-sm font-bold">{date}</span>
-        {/* <span className="text-gray-400 text-sm ml-auto">(ข้อมูลล่าสุด ณ เวลา 23:00)</span> */}
       </div>
 
       {/* Top Status Cards */}
       <div className="flex gap-4 w-full">
-        <div className="flex flex-col items-center p-4 bg-gray-100 rounded-lg flex-1 h-35">
-          <span className="text-gray-700 font-medium mb-2 text-sm">Not Ready</span>
-          <span className="text-blue-500 text-sm font-medium">100%</span>
-          <span className="text-gray-600 text-2xl font-bold">{notReadyTime}</span>
+        <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-40 text-center overflow-hidden">
+          <div className="pt-4 pb-2 px-4 w-full bg-[#F5F5F5] rounded-t-lg shadow-sm">
+            <span className="text-gray-700 font-medium text-sm">Not Ready</span>
+          </div>
+          <div className="w-full border-t border-[#F5F5F5]"></div>
+          <div className="pt-2 pb-4 px-4 w-full space-y-1 bg-white rounded-b-lg shadow-sm">
+            <span className="text-blue-500 text-sm font-medium block">100%</span>
+            <span className="text-gray-600 text-2xl font-bold block">{notReadyTime}</span>
+          </div>
         </div>
-        <div className="flex flex-col items-center p-4 bg-gray-100 rounded-lg flex-1">
-          <span className="text-gray-700 font-medium mb-2 text-sm">Handling New</span>
-          <span className="text-blue-500 text-sm font-medium">100%</span>
-          <span className="text-gray-600 text-2xl font-bold">{handlingNewTime}</span>
+         <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-40 text-center overflow-hidden">
+          <div className="pt-4 pb-2 px-4 w-full bg-[#F5F5F5] rounded-t-lg shadow-sm">
+            <span className="text-gray-700 font-medium text-sm">Not Ready</span>
+          </div>
+          <div className="w-full border-t border-[#F5F5F5]"></div>
+          <div className="pt-2 pb-4 px-4 w-full space-y-1 bg-white rounded-b-lg shadow-sm">
+            <span className="text-blue-500 text-sm font-medium block">100%</span>
+            <span className="text-gray-600 text-2xl font-bold block">{notReadyTime}</span>
+          </div>
         </div>
-        <div className="flex flex-col items-center p-4 bg-gray-100 rounded-lg flex-1">
-          <span className="text-gray-700 font-medium mb-2 text-sm">Handling Follow</span>
-          <span className="text-blue-500 text-sm font-medium">100%</span>
-          <span className="text-gray-600 text-2xl font-bold">{handlingFollowTime}</span>
+         <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-40 text-center overflow-hidden">
+          <div className="pt-4 pb-2 px-4 w-full bg-[#F5F5F5] rounded-t-lg shadow-sm">
+            <span className="text-gray-700 font-medium text-sm">Not Ready</span>
+          </div>
+          <div className="w-full border-t border-[#F5F5F5]"></div>
+          <div className="pt-2 pb-4 px-4 w-full space-y-1 bg-white rounded-b-lg shadow-sm">
+            <span className="text-blue-500 text-sm font-medium block">100%</span>
+            <span className="text-gray-600 text-2xl font-bold block">{notReadyTime}</span>
+          </div>
         </div>
       </div>
 
@@ -89,20 +103,28 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
             <div className="w-13 text-gray-700 font-medium text-right">
               {metric.label} :
             </div>
-            
             {/* New Column */}
-            <div className="flex flex-col items-center p-3 bg-gray-100 rounded-lg flex-1 h-35">
-              <span className="text-gray-700 font-medium mb-1">{metric.label} New</span>
-              <span className="text-blue-500 text-sm font-medium">{metric.newPercentage}%</span>
-              <span className="text-gray-600 text-xl font-bold">{metric.newTime}</span>
-            </div>
-            
+            <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-40 text-center overflow-hidden">
+          <div className="pt-4 pb-2 px-4 w-full bg-[#F5F5F5] rounded-t-lg shadow-sm">
+            <span className="text-gray-700 font-medium text-sm">Not Ready</span>
+          </div>
+          <div className="w-full border-t border-[#F5F5F5]"></div>
+          <div className="pt-2 pb-4 px-4 w-full space-y-1 bg-white rounded-b-lg shadow-sm">
+            <span className="text-blue-500 text-sm font-medium block">100%</span>
+            <span className="text-gray-600 text-2xl font-bold block">{notReadyTime}</span>
+          </div>
+        </div>
             {/* Follow Column */}
-            <div className="flex flex-col items-center p-3 bg-gray-100 rounded-lg flex-1 h-35">
-              <span className="text-gray-700 font-medium mb-1">{metric.label} Follow</span>
-              <span className="text-blue-500 text-sm font-medium">{metric.followPercentage}%</span>
-              <span className="text-gray-600 text-xl font-bold">{metric.followTime}</span>
-            </div>
+            <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-40 text-center overflow-hidden">
+          <div className="pt-4 pb-2 px-4 w-full bg-[#F5F5F5] rounded-t-lg shadow-sm">
+            <span className="text-gray-700 font-medium text-sm">Not Ready</span>
+          </div>
+          <div className="w-full border-t border-[#F5F5F5]"></div>
+          <div className="pt-2 pb-4 px-4 w-full space-y-1 bg-white rounded-b-lg shadow-sm">
+            <span className="text-blue-500 text-sm font-medium block">100%</span>
+            <span className="text-gray-600 text-2xl font-bold block">{notReadyTime}</span>
+          </div>
+        </div>
           </div>
         ))}
       </div>

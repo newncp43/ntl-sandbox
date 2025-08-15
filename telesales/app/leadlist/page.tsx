@@ -14,6 +14,8 @@ import {
   EyeIcon
 } from '@heroicons/react/24/outline';
 import SearchFilters from '../components/SearchFilters';
+import LeadModal from '../components/LeadModal';
+import EmployeeModal from '../components/EmployeeModal'; // เพิ่ม import
 
 interface Lead {
   id: string;
@@ -29,19 +31,54 @@ interface Lead {
   ageFromModify: string;
 }
 
+interface LeadData {
+  oppId: string;
+  name: string;
+  phone: string;
+}
+
+// เพิ่มชนิดสำหรับ lead ที่ส่งจาก LeadModal (match กับ components/LeadModal)
+interface LeadResult {
+  oppId: string;
+  name: string;
+  phone: string;
+}
+
 interface LeadListProps {
   className?: string;
+}
+
+function parseThaiDate(dateStr: string): Date | null {
+  const parts = dateStr.split('/');
+  if (parts.length !== 3) return null;
+  const day = parseInt(parts[0]);
+  const month = parseInt(parts[1]) - 1;
+  const year = parseInt(parts[2]) - 543;
+  return new Date(year, month, day);
+}
+
+function formatThaiDate(date: Date | null): string {
+  if (!date) return '';
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const year = date.getFullYear() + 543;
+  return `${day}/${month}/${year}`;
 }
 
 const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
   const [sortField, setSortField] = useState<string>('');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
   const [showModal, setShowModal] = useState(false);
+  const [showLeadModal, setShowLeadModal] = useState(false); // already in your code
+  const [showEmployeeModal, setShowEmployeeModal] = useState(false); // เพิ่ม state สำหรับ EmployeeModal
   const [dateFrom, setDateFrom] = useState<string>('');
   const [dateTo, setDateTo] = useState<string>('');
   
   // เปลี่ยนจาก showFilters เป็น showAdvancedFilters
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+
+  // เก็บ selected leads ที่มาจาก LeadModal
+  const [selectedLeads, setSelectedLeads] = useState<LeadResult[]>([]);
 
   const leads: Lead[] = [
     {
@@ -198,6 +235,43 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
     setShowModal(false);
   };
 
+  // Handle LeadModal functions
+  const handleOpenLeadModal = () => {
+    setShowLeadModal(true);
+  };
+
+  const handleCloseLeadModal = () => {
+    setShowLeadModal(false);
+  };
+
+  // **ใหม่**: เมื่อ LeadModal กด "ถัดไป" จะเรียก handler นี้ (รับ selected leads)
+  const handleLeadNext = (leads: LeadResult[]) => {
+    // เก็บ selected leads ไว้ และเปิด EmployeeModal
+    setSelectedLeads(leads);
+    setShowLeadModal(false);
+    setShowEmployeeModal(true);
+    console.log('LeadModal -> selected leads:', leads);
+  };
+
+  // **ใหม่**: เมื่อ EmployeeModal กด "โอนงาน" จะเรียก handler นี้
+  const handleTransfer = (employee: { id: string; firstName?: string; lastName?: string } | null) => {
+    if (!employee) return;
+    // TODO: เรียก API เพื่อทำการโอนจริง (payload: employee.id + selectedLeads)
+    console.log('Transfer leads:', selectedLeads, 'to employee:', employee);
+
+    // ปิด EmployeeModal หลังโอน
+    setShowEmployeeModal(false);
+
+    // (option) แสดง toast หรืออัพเดตตาราง
+  };
+
+  const handleLeadModalSubmit = (data: LeadData) => {
+    console.log('Lead search data:', data);
+    // Here you can add logic to search/filter leads based on the submitted data
+    setShowLeadModal(false);
+    // You might want to add API call here to search for leads
+  };
+
   const handleViewDetail = () => {
     // Handle view detail action
     console.log('View detail clicked');
@@ -299,11 +373,11 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
           <div className="flex items-center space-x-2">
              <button 
               onClick={toggleFilters}
-              className="flex items-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 bg-blue-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              className="flex items-center px-4 py-2 border-none rounded-md hover:bg-gray-50 bg-[#E9EFFD] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
             >
               <FunnelIcon className="w-6 h-6 mr-2 text-blue-500" />
               <span className="text-sm font-medium text-gray-700">
-                {showAdvancedFilters ? 'ตัวกรองพื้นฐาน' : 'ตัวกรองขั้นสูง'}
+                {showAdvancedFilters}
               </span>
             </button>
             <button className="flex items-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50">
@@ -373,36 +447,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-          </div>
-          
-          {/* Quick Date Range Buttons */}
-          <div className="flex items-center space-x-2 mt-2">
-            <span className="text-sm text-gray-600">ช่วงเวลา:</span>
-            <button
-              onClick={setDateRangeToday}
-              className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100"
-            >
-              วันนี้
-            </button>
-            <button
-              onClick={setDateRangeLastWeek}
-              className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100"
-            >
-              7 วันที่แล้ว
-            </button>
-            <button
-              onClick={setDateRangeLastMonth}
-              className="px-3 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100"
-            >
-              30 วันที่แล้ว
-            </button>
-            <button
-              onClick={clearDateRange}
-              className="px-3 py-1 text-xs text-red-600 border border-red-300 rounded hover:bg-red-50"
-            >
-              ล้างวันที่
-            </button>
-          </div>
+          </div>      
         </div>
       )}
 
@@ -424,7 +469,10 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
             <PlusIcon className="w-4 h-4 mr-2" />
             เพิ่ม Lead
           </button>
-          <button className="p-2 text-blue-600  bg-blue-100 rounded-md">
+          <button 
+            onClick={handleOpenLeadModal}
+            className="p-2 text-blue-600 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors"
+          >
             <UserIcon className="w-5 h-5" />
           </button>
         </div>
@@ -598,9 +646,9 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
         </div>
       </div>
 
-     {/* Modal */}
+     {/* Create Lead Modal (existing modal) */}
      {showModal && (
-        <div className="fixed inset-0 bg-opacity-25 flex items-center justify-center z-50">
+        <div className="fixed inset-0 flex items-center justify-center z-50">
           <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full mx-4">
             {/* Modal Header */}
             <div className="flex flex-col items-center p-8 pb-4">
@@ -677,6 +725,20 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
           </div>
         </div>
       )}
+
+      {/* LeadModal Component */}
+      <LeadModal
+        isOpen={showLeadModal}
+        onClose={handleCloseLeadModal}
+        onNext={handleLeadNext}   // เปลี่ยนเป็น onNext เพื่อรับ selected leads
+      />
+
+      {/* EmployeeModal Component */}
+      <EmployeeModal
+        isOpen={showEmployeeModal}
+        onClose={() => setShowEmployeeModal(false)}
+        onTransfer={handleTransfer}
+      />
     </div>
   );
 };
