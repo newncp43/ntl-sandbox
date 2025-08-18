@@ -93,9 +93,9 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({ isOpen, onClose, onTransf
     <>
       <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-60">
         <div className="bg-white rounded-xl p-6 w-full max-w-5xl mx-4 shadow-lg">
-          <div className="text-center mb-6">
+          <div className="text-start mb-6">
             <h3 className="text-2xl font-semibold text-gray-800">โอนงานให้พนักงาน</h3>
-            <p className="text-gray-600 mt-1">กรุณาเลือกพนักงานที่จะโอน lead ให้</p>
+            {/* <p className="text-gray-600 mt-1">กรุณาเลือกพนักงานที่จะโอน lead ให้</p> */}
           </div>
 
           <div className="bg-gray-50 rounded-lg p-4 mb-2">

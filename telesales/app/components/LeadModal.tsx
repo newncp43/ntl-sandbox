@@ -314,7 +314,7 @@ const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, onNext }) => {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm"
+            className="px-15 py-3 border border-gray-300  rounded-lg hover:bg-gray-50 transition-colors text-sm"
           >
             ปิด
           </button>
@@ -323,8 +323,8 @@ const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, onNext }) => {
             type="button"
             onClick={handleNext}
             disabled={selectedIds.size === 0}
-            className={`px-5 py-3 rounded-lg text-white text-sm transition-colors ${
-              selectedIds.size === 0 ? 'bg-blue-300 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'
+            className={`px-15 py-3 rounded-lg text-white text-sm transition-colors ${
+              selectedIds.size === 0 ? 'bg-blue-200 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'
             }`}
           >
             ถัดไป
