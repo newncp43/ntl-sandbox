@@ -1,5 +1,6 @@
 'use client';
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { 
   BellIcon, 
   Cog6ToothIcon,
@@ -19,12 +20,17 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
   return (
     <div className={`bg-white border-b border-gray-200 px-6 py-3 ${className}`}>
       <div className="flex items-center justify-between">
-        {/* Left Side - Logo */}
+        {/* Left Side - Logo (ใช้รูปจาก public/TELESALES.svg) */}
         <div className="flex items-center p-1">
-          <h1 className="text-3xl font-bold tracking-wide">
-            <span className="text-blue-600">T</span>
-            <span className="text-black">ELESALES</span>
-          </h1>
+          <div className="relative w-[160px] h-[36px]">
+            <Image
+              src="/TELESALES.svg"
+              alt="TELESALES"
+              fill
+              style={{ objectFit: 'contain' }}
+              priority={true}
+            />
+          </div>
         </div>
 
         {/* Right Side - User Controls */}

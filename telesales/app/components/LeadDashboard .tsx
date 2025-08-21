@@ -86,13 +86,13 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto bg-white rounded-lg shadow-md">
+    <div className="max-w-6xl mx-auto bg-white rounded-lg">
       {/* Header */}
-      <div className="flex flex-col items-start gap-4 p-6 w-full">
-        <div className="text-blue-600 text-lg font-medium ">
-          งานของฉันที่ได้รับ : {formatNumber(totalItems)} รายการ
+      <div className="flex flex-col items-start gap-4 p-5 w-full">
+        <div className="flex justify-between items-center w-full text-lg font-medium text-blue-600">
+          <span>งานของฉันที่ได้รับ</span>
+          <span>: {formatNumber(totalItems)} รายการ</span>
         </div>
-        
         {/* Date Range */}
         <div className="flex items-end gap-4 w-full relative">
           <ThaiDatePicker
@@ -102,8 +102,7 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
             onEndChange={setEndDate}
             dateRange={dateRange}
             onDateRangeChange={handleDateRangeChange}
-          />
-          
+          />     
           <button 
             onClick={handleSearch}
             className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors"
@@ -114,24 +113,24 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
       </div>
 
       {/* Main Layout - 3 Sections */}
-      <div className="flex-1 w-full px-6 pb-6 mt-6 ">
+      <div className="flex-1 w-full px-5 pb-5">
         <div className="grid grid-cols-3 gap-3 h-full min-h-[480px] bg-[#F6F9FE] rounded-md p-6">
           {/* Section 1: Labels */}
           <div className="flex flex-col gap-6 h-full ">
             <h3 className="text-center font-medium text-gray-800 mb-2">รายการ</h3>
-            <div className="flex items-center justify-center h-30">
+            <div className="flex items-center justify-center h-27">
               <span className="font-medium text-sm text-center">New :</span>
             </div>
-            <div className="flex items-center justify-center h-30">
+            <div className="flex items-center justify-center h-27">
               <span className="font-medium text-sm text-center">Cancel/Delete<br/>(ไม่คำขอ) :</span>
             </div>
-            <div className="flex items-center justify-center h-30">
+            <div className="flex items-center justify-center h-27">
               <span className="font-medium text-sm text-center">Follow/<br/>Return :</span>
             </div>
-            <div className="flex items-center justify-center h-30">
+            <div className="flex items-center justify-center h-27">
               <span className="font-medium text-sm text-center">Refer/<br/>Pending<br/>(CCS) :</span>
             </div>
-            <div className="flex items-center justify-center h-30">
+            <div className="flex items-center justify-center h-27">
               <span className="font-medium text-sm text-center">Book/<br/>Completed :</span>
             </div>
           </div>
@@ -139,32 +138,32 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
           {/* Section 2: งานของฉัน */}
           <div className="flex flex-col gap-6 h-full">
             <h3 className="text-center font-medium text-gray-800 mb-2">งานของฉัน</h3>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.new}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.cancelDelete}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.followReturn}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.referPending.count}</div>
                 <div className="text-sm text-gray-500 mb-1">รายการ</div>
                 <div className="text-xs text-gray-400">{formatNumber(leadData.referPending.amount)} บาท</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-blue-600 mb-1">{leadData.bookCompleted.count}</div>
                 <div className="text-sm text-gray-500 mb-1">รายการ</div>
@@ -176,32 +175,32 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
           {/* Section 3: ค่าเฉลี่ยทีม */}
           <div className="flex flex-col gap-6 h-full">
             <h3 className="text-center font-medium text-gray-800 mb-2">ค่าเฉลี่ยทีม</h3>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.new}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.cancelDelete}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.followReturn}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.referPending}</div>
                 <div className="text-sm text-gray-500 mb-1">รายการ</div>
                 <div className="text-xs text-gray-400">12,257,304 บาท</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-30 resize">
+            <div className="bg-white rounded-lg p-6 flex justify-center items-center h-27 resize">
               <div className="text-center">
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.bookCompleted}</div>
                 <div className="text-sm text-gray-500 mb-1">รายการ</div>
@@ -214,5 +213,4 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
     </div>
   );
 };
-
 export default LeadDashboard;
