@@ -19,6 +19,18 @@ import LeadDashboard from "../components/LeadDashboard ";
 import CallDashboard from "../components/CallDashboard";
 import Image from "next/image";
 import sign from "../../public/sign.png";
+import Breadcrumb from "../components/breadcrumb";
+
+type BreadcrumbItem = {
+  label: string;
+  href?: string;
+  isActive?: boolean;
+};
+
+const breadcrumbItems: BreadcrumbItem[] = [
+    { label: 'หน้าหลัก', href: '/' },
+    { label: 'Dashboard', href: '/agentdashboard' },
+];
 
 const AgentDashboard = () => {
   const [selectedTab, setSelectedTab] = useState("งานวันนี้");
@@ -28,6 +40,29 @@ const AgentDashboard = () => {
     { name: "ก.พ", value: 13359234567.53 },
     { name: "มี.ค", value: 7359234567.53 },
   ];
+
+  // Data for today's work
+  const todayData = {
+    hotLead: { received: 80, completed: 80, overSla: 80 },
+    outbound: { received: 80, completed: 80, pulled: 0 },
+    inbound: { received: 15, completed: 12, pulled: 3 },
+    totalNew: 175,
+    totalFollow: 28,
+    totalAll: 203
+  };
+
+  // Data for tomorrow's work (all zeros for new work)
+  const tomorrowData = {
+    hotLead: { received: 0, completed: 0, overSla: 0 },
+    outbound: { received: 0, completed: 0, pulled: 0 },
+    inbound: { received: 0, completed: 0, pulled: 0 },
+    totalNew: 0,
+    totalFollow: 28, // Keep follow-up work
+    totalAll: 28
+  };
+
+  // Select data based on active tab
+  const currentData = selectedTab === "งานวันนี้" ? todayData : tomorrowData;
 
   const leadData = [
     {
@@ -79,29 +114,41 @@ const AgentDashboard = () => {
   return (
     <div className="min-h-screen bg-gray-50 p-4">
       {/* Header */}
+      <div className="bg-gray-50 mb-4">
+          <div className="ml-2">
+            <Breadcrumb
+              items={breadcrumbItems}
+            />
+        </div>
+      </div>
       <div className="bg-white rounded-lg shadow-sm p-4">
         <div className="grid grid-cols-1">
           <div className="flex justify-between items-center mb-4">
             <h1 className="text-2xl font-bold text-gray-800">
               งานของวันนี้และงานที่ทำไม่เสร็จ
             </h1>
-            <div className="flex gap-2">
+            <div role="tablist" aria-label="งาน" className="inline-flex rounded-lg border border-blue-200 overflow-hidden">
               <button
+                role="tab"
+                aria-selected={selectedTab === "งานวันนี้"}
                 onClick={() => setSelectedTab("งานวันนี้")}
-                className={`px-4 py-2 rounded-lg font-medium ${
-                  selectedTab === "งานวันนี้"
-                    ? "bg-blue-600 text-white"
-                    : "bg-white text-[#404954] border"
+                className={`px-6 py-2 font-medium ${
+                  selectedTab === "งานวันนี้" 
+                    ? "bg-[#4F79F6] text-white" 
+                    : "bg-white text-gray-400"
                 }`}
               >
                 งานวันนี้
               </button>
+
               <button
+                role="tab"
+                aria-selected={selectedTab === "งานพรุ่งนี้"}
                 onClick={() => setSelectedTab("งานพรุ่งนี้")}
-                className={`px-4 py-2 rounded-lg font-medium ${
-                  selectedTab === "งานพรุ่งนี้"
-                    ? "bg-blue-600 text-white"
-                    : "bg-white text-[#404954] border"
+                className={`px-6 py-2 font-medium ${
+                  selectedTab === "งานพรุ่งนี้" 
+                    ? "bg-[#4F79F6] text-white" 
+                    : "bg-white text-gray-400"
                 }`}
               >
                 งานพรุ่งนี้
@@ -143,7 +190,7 @@ const AgentDashboard = () => {
                       <div className="text-sm text-[#404954]">งานที่ได้รับ</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
-                      <div className="font-bold text-[#4F79F6] text-lg">80</div>
+                      <div className="font-bold text-[#4F79F6] text-lg">{currentData.hotLead.received}</div>
                     </div>
                   </div>
 
@@ -152,7 +199,7 @@ const AgentDashboard = () => {
                       <div className="text-sm text-[#404954]">งานที่ทำแล้ว</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
-                      <div className="font-bold text-[#4F79F6] text-lg">80</div>
+                      <div className="font-bold text-[#4F79F6] text-lg">{currentData.hotLead.completed}</div>
                     </div>
                   </div>
 
@@ -164,7 +211,7 @@ const AgentDashboard = () => {
                       </div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
-                      <div className="font-bold text-[#EF3A4D] text-lg">80</div>
+                      <div className="font-bold text-[#EF3A4D] text-lg">{currentData.hotLead.overSla}</div>
                     </div>
                   </div>
                 </div>
@@ -191,7 +238,7 @@ const AgentDashboard = () => {
                       <div className="text-sm text-[#404954]">งานที่ได้รับ</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
-                      <div className="font-bold text-[#4F79F6] text-xl">80</div>
+                      <div className="font-bold text-[#4F79F6] text-xl">{currentData.outbound.received}</div>
                     </div>
                   </div>
 
@@ -200,7 +247,7 @@ const AgentDashboard = () => {
                       <div className="text-sm text-[#404954]">งานที่ทำแล้ว</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
-                      <div className="font-bold text-[#4F79F6] text-xl">80</div>
+                      <div className="font-bold text-[#4F79F6] text-xl">{currentData.outbound.completed}</div>
                     </div>
                   </div>
 
@@ -209,7 +256,7 @@ const AgentDashboard = () => {
                       <div className="text-sm text-[#EF3A4D]">งานถูกดึง</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
-                      <div className="font-bold text-[#EF3A4D] text-xl">0</div>
+                      <div className="font-bold text-[#EF3A4D] text-xl">{currentData.outbound.pulled}</div>
                     </div>
                   </div>
                 </div>
@@ -236,7 +283,7 @@ const AgentDashboard = () => {
                       <div className="text-sm text-[#404954]">งานที่ได้รับ</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
-                      <div className="font-bold text-[#4F79F6] text-xl">15</div>
+                      <div className="font-bold text-[#4F79F6] text-xl">{currentData.inbound.received}</div>
                     </div>
                   </div>
 
@@ -245,7 +292,7 @@ const AgentDashboard = () => {
                       <div className="text-sm text-[#404954]">งานที่ทำแล้ว</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
-                      <div className="font-bold text-[#4F79F6] text-xl">12</div>
+                      <div className="font-bold text-[#4F79F6] text-xl">{currentData.inbound.completed}</div>
                     </div>
                   </div>
 
@@ -254,7 +301,7 @@ const AgentDashboard = () => {
                       <div className="text-sm text-[#EF3A4D]">งานถูกดึง</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
-                      <div className="font-bold text-[#EF3A4D] text-xl">3</div>
+                      <div className="font-bold text-[#EF3A4D] text-xl">{currentData.inbound.pulled}</div>
                     </div>
                   </div>
                 </div>
@@ -420,7 +467,7 @@ const AgentDashboard = () => {
             </div>
           </div>
 
-                    {/* Component 3 - สรุปงานทั้งหมด */}
+          {/* Component 3 - สรุปงานทั้งหมด */}
           <div className="flex-[1] flex flex-col bg-white rounded-lg shadow-sm p-4">
             <h2 className="text-lg font-bold text-[#4F79F6] mb-5 text-center">
               งานทั้งหมดที่ทำวันนี้
@@ -431,7 +478,7 @@ const AgentDashboard = () => {
               <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3]">
                 <div className="flex flex-col justify-center items-center p-4 w-full">
                   <div className="text-center">
-                    <div className="font-bold text-[#4F79F6] text-2xl">175</div>
+                    <div className="font-bold text-[#4F79F6] text-2xl">{currentData.totalNew}</div>
                   </div>
                 </div>
               </div>
@@ -440,7 +487,7 @@ const AgentDashboard = () => {
               <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3]">
                 <div className="flex flex-col justify-center items-center p-4 w-full">
                   <div className="text-center">
-                    <div className="font-bold text-[#4F79F6] text-2xl">28</div>
+                    <div className="font-bold text-[#4F79F6] text-2xl">{currentData.totalFollow}</div>
                   </div>
                 </div>
               </div>
@@ -449,7 +496,7 @@ const AgentDashboard = () => {
               <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3]">
                 <div className="flex flex-col justify-center items-center p-4 w-full">
                   <div className="text-center">
-                    <div className="font-bold text-[#4F79F6] text-2xl">203</div>
+                    <div className="font-bold text-[#4F79F6] text-2xl">{currentData.totalAll}</div>
                   </div>
                 </div>
               </div>
