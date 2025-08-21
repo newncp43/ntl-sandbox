@@ -54,7 +54,7 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
   ]
 }) => {
   return (
-    <div className="max-w-4xl mx-auto bg-white font-sans rounded-lg p-6 space-y-2">
+    <div className="max-w-4xl mx-auto bg-white rounded-lg p-6 space-y-2">
       {/* Header */}
       <div className="flex items-center gap-2 w-full">
         <span className="text-blue-500 text-lg font-bold">เวลาทำงานของฉัน ณ วันที่</span>

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 
-// Stepper Component
 interface StepperStep {
   id: number;
   label: string;

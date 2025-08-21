@@ -49,7 +49,6 @@ export default function AgentworkspacePage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header with Breadcrumb */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl  px-4 sm:px-6 lg:px-8">
           <div className="py-4">
@@ -62,27 +61,22 @@ export default function AgentworkspacePage() {
         </div>
       </div>
 
-      {/* Stepper Section */}
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Stepper steps={stepperSteps} />
         </div>
       </div>
 
-      {/* Main Content Area */}
       <div className="max-w-[1600px] px-4 sm:px-6 lg:px-8 mt-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Customer Info Card */}
           <div className="lg:col-span-1">
             <CustomerInfoCard customer={customerData} />
           </div>
           <div className="lg:col-span-2 space-y-6">
-            {/* Greeting Form Step */}
             <GreetingForm />
             <CarDetailsForm />
             <LoanCalculator />
             <CustomerForm />
-            {/* ปรับส่วนอื่น ๆ ตามขั้นตอนถัดไป */}
           </div>
         </div>
       </div>

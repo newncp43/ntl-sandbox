@@ -4,10 +4,16 @@ import "./globals.css";
 // import { AuthProvider } from "./Providers";
 import Sidebar from "./components/sidebar";
 import Header from "./components/header";
-
+import { Noto_Sans_Thai } from 'next/font/google';
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const notoSansThai = Noto_Sans_Thai({
+      subsets: ['latin', 'thai'], // Specify necessary subsets
+      display: 'swap', // Recommended for better performance
+      variable: '--font-noto-sans-thai', // Optional: Define a CSS variable for easier use
 });
 
 const geistMono = Geist_Mono({
@@ -26,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={notoSansThai.className}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {/* <AuthProvider> */}
           <div className="flex h-screen bg-gray-100">

@@ -1,4 +1,3 @@
-// EmployeeModal.tsx (ปรับปรุง)
 'use client';
 import React from 'react';
 import EmployeeModal_CF from './EmployeeModal_CF';
@@ -73,18 +72,15 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({ isOpen, onClose, onTransf
     setSelectedId(id);
   };
 
-  // เมื่อกดปุ่ม "โอนงาน" ใน modal นี้ ให้เปิด confirmation modal แทนส่งทันที
   const openConfirm = () => {
     if (!selectedId) return;
     setShowConfirm(true);
   };
-
-  // เมื่อยืนยันจริง ๆ ใน confirmation modal
   const confirmTransfer = () => {
     const emp = list.find(e => e.id === selectedId) ?? null;
     onTransfer(emp);
     setShowConfirm(false);
-    onClose(); // ปิด employee modal ด้วย (ถ้าต้องการ)
+    onClose(); 
   };
 
   if (!isOpen) return null;

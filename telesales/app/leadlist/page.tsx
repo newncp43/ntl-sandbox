@@ -26,13 +26,13 @@ interface Lead {
   leadId: string;
   campaign: string;
   leadGroup: string;
-  rating: number; // 1-5
+  rating: number; 
   customerName: string;
   province: string;
   channel: string;
   assignedDate: string;
   followUpDate: string;
-  ageFromModify: string; // used for "Aging from Last Modify Date"
+  ageFromModify: string; 
   leadExpiredDate: string;
   hotLead: boolean;
   agentName: string;
@@ -77,14 +77,10 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [selectedLeads, setSelectedLeads] = useState<LeadResult[]>([]);
   
-  // Pagination states
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(10);
-
-  // ref for horizontal scrolling
   const tableWrapperRef = useRef<HTMLDivElement | null>(null);
 
-  // Mock data with new fields
   const baseLeads: Lead[] = [
     {
       id: '1',
@@ -153,7 +149,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
       id: '4',
       slaTimer: '20:00',
       slaStatus: 'normal',
-      status: 'ส่งมาด',
+      status: 'ใหม่',
       oppId: 'OPPID1234567890123459',
       leadId: 'LID-0004',
       campaign: 'Campaign A',
@@ -235,12 +231,11 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
     }
   ];
 
-  // generator mock data with new fields
   const extra = Array.from({ length: 50 }, (_, i) => ({
     id: `${i + 8}`,
     slaTimer: i % 3 === 0 ? '15:00' : i % 3 === 1 ? '30:00' : '',
     slaStatus: (i % 3 === 0 ? 'hot' : i % 3 === 1 ? 'normal' : 'cold') as 'hot' | 'normal' | 'cold',
-    status: ['ใหม่', 'ติดต่อ', 'ยกเลิก', 'ส่งมาด'][i % 4],
+    status: ['ใหม่', 'ติดต่อ', 'ยกเลิก'][i % 4],
     oppId: `OPPID123456789012${(3463 + i).toString()}`,
     leadId: `LID-${(i + 8).toString().padStart(4, '0')}`,
     campaign: ['Campaign A','Campaign B','Campaign C','Campaign D'][i % 4],
@@ -260,7 +255,6 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
 
   const allLeads: Lead[] = [...baseLeads, ...extra];
 
-  // Filter and search logic (รวมทั้งการกรอง agent/team) - uses applied filters
   const filteredLeads = useMemo(() => {
     let result = allLeads.filter(lead => {
       if (appliedAgentName && !lead.agentName.toLowerCase().includes(appliedAgentName.toLowerCase())) {
@@ -269,17 +263,12 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
       if (appliedTeam && !lead.team.toLowerCase().includes(appliedTeam.toLowerCase())) {
         return false;
       }
-
-      // TODO: dateFrom/dateTo filtering ถ้าต้องการให้เปิดใช้งาน ให้ parse/compare assignedDate
-      // keep flexible so demo data isn't blocked if format differs
       if (appliedDateFrom || appliedDateTo) {
-        // placeholder for date filter logic
       }
 
       return true;
     });
 
-    // Basic sorting (ถ้ามีการกำหนด sortField)
     if (sortField) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       result = result.slice().sort((a: any, b: any) => {
@@ -289,12 +278,10 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
         if (av == null) return sortDirection === 'asc' ? -1 : 1;
         if (bv == null) return sortDirection === 'asc' ? 1 : -1;
 
-        // ถ้าเป็นตัวเลข
         if (typeof av === 'number' && typeof bv === 'number') {
           return sortDirection === 'asc' ? av - bv : bv - av;
         }
 
-        // ถ้าเป็นวันที่รูปแบบ ISO หรือ strings ปกติ
         const aStr = String(av).toLowerCase();
         const bStr = String(bv).toLowerCase();
         if (aStr < bStr) return sortDirection === 'asc' ? -1 : 1;
@@ -306,13 +293,11 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
     return result;
   }, [appliedAgentName, appliedTeam, appliedDateFrom, appliedDateTo, allLeads, sortField, sortDirection]);
 
-  // Pagination logic
   const totalPages = Math.ceil(filteredLeads.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const currentLeads = filteredLeads.slice(startIndex, endIndex);
 
-  // Pagination functions
   const goToPage = (page: number) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
@@ -329,19 +314,17 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
 
   const handleItemsPerPageChange = (newItemsPerPage: number) => {
     setItemsPerPage(newItemsPerPage);
-    setCurrentPage(1); // Reset to first page
+    setCurrentPage(1); 
   };
 
-  // Search function -> apply the input values to the applied filters
   const handleSearch = () => {
     setAppliedAgentName(agentNameFilter);
     setAppliedTeam(teamFilter);
     setAppliedDateFrom(dateFrom);
     setAppliedDateTo(dateTo);
-    setCurrentPage(1); // Reset to first page when searching
+    setCurrentPage(1); 
   };
 
-  // Clear filters function -> clear both input and applied filters
   const handleClearFilters = () => {
     setAgentNameFilter('');
     setTeamFilter('');
@@ -943,11 +926,10 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
         initialFilters={{
           agentName: agentNameFilter,
           team: teamFilter,
-          district: dateFrom, // modal uses `district` / `region` for date placeholders
+          district: dateFrom, 
           region: dateTo
         }}
         onApply={(filters) => {
-          // Apply immediately: copy to inputs and applied filters, then refresh table
           setAgentNameFilter(filters.agentName || '');
           setTeamFilter(filters.team || '');
           setDateFrom(filters.district || '');

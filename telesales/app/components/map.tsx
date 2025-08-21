@@ -1,11 +1,8 @@
-/*Since the map was loaded on client side,
-we need to make this component client rendered as well*/
 "use client";
 
 import { GoogleMap, Marker, InfoWindow } from "@react-google-maps/api";
 import { useState } from "react";
 
-// Custom map styles for beautiful appearance
 const mapStyles = [
   {
     featureType: "all",
@@ -187,7 +184,7 @@ const mapContainerStyle = {
   overflow: "hidden",
 };
 
-// Bangkok coordinates (Grand Palace area)
+
 const bangkokCenter = {
   lat: 13.7563,
   lng: 100.5018,
@@ -243,7 +240,6 @@ const MapComponent = () => {
     setSelectedMarker(false);
   };
 
-  // Function to open location in Google Maps
   const openInGoogleMaps = () => {
     const { lat, lng } = bangkokMarker.position;
     const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}&query_place_id=${bangkokMarker.title}`;

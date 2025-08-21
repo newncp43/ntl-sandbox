@@ -20,8 +20,8 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
     <div className={`bg-white border-b border-gray-200 px-6 py-3 ${className}`}>
       <div className="flex items-center justify-between">
         {/* Left Side - Logo */}
-        <div className="flex items-center pd-1">
-        <h1 className="text-3xl font-bold tracking-wide">
+        <div className="flex items-center p-1">
+          <h1 className="text-3xl font-bold tracking-wide">
             <span className="text-blue-600">T</span>
             <span className="text-black">ELESALES</span>
           </h1>
@@ -40,7 +40,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
                 onChange={(e) => setVoiceEnabled(e.target.checked)}
               />
               <div 
-                className={`w-10 h-6 rounded-full shadow-inner cursor-pointer transition-colors duration-200 ${
+                className={`relative w-10 h-6 rounded-full shadow-inner cursor-pointer transition-colors duration-200 ${
                   voiceEnabled ? 'bg-green-400' : 'bg-gray-300'
                 }`}
                 onClick={() => setVoiceEnabled(!voiceEnabled)}
@@ -65,7 +65,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
                 onChange={(e) => setNonVoiceEnabled(e.target.checked)}
               />
               <div 
-                className={`w-10 h-6 rounded-full shadow-inner cursor-pointer transition-colors duration-200 ${
+                className={`relative w-10 h-6 rounded-full shadow-inner cursor-pointer transition-colors duration-200 ${
                   nonVoiceEnabled ? 'bg-green-400' : 'bg-gray-300'
                 }`}
                 onClick={() => setNonVoiceEnabled(!nonVoiceEnabled)}
@@ -79,9 +79,9 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
             </div>
           </div>
 
-          {/* User Info */}
-          <div className="flex items-center space-x-2">
-            <span className="text-sm font-medium">Marisa Sannarong</span>
+          {/* User Info (stacked in one column) */}
+          <div className="flex flex-col items-end">
+            <span className="text-sm font-medium">พงษ์ธเนศ นามสวัสดิ์</span>
             <span className="text-xs text-gray-500">ก 123/250</span>
           </div>
 

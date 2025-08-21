@@ -29,10 +29,8 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
   dateRange = '01/04/2568- 30/04/2568',
   quarterlyDateRange = '01/04/2568 - 31/06/2568'
 }) => {
-  // Calculate progress percentage
   const progressPercentage = (actualAmount / targetAmount) * 100;
-  
-  // Format number with commas
+
   const formatNumber = (num: number) => {
     return num.toLocaleString('th-TH', {
       minimumFractionDigits: 0,
@@ -40,17 +38,15 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
     });
   };
 
-  // Prepare chart data
   const chartData = quarterlyData.labels.map((label, index) => ({
     name: label,
     เป้าหมาย: (quarterlyData.targets && quarterlyData.targets[index]) ? quarterlyData.targets[index] / 1000000 : 0,
-    ยอดที่ทำได้จริง: quarterlyData.amounts[index] / 1000000, // Convert to millions
+    ยอดที่ทำได้จริง: quarterlyData.amounts[index] / 1000000, 
     ค่าคอมมิชชั่น: quarterlyData.intensive[index],
     originalAmount: quarterlyData.amounts[index],
     originalTarget: (quarterlyData.targets && quarterlyData.targets[index]) ? quarterlyData.targets[index] : 0
   }));
 
-  // Custom tooltip
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
@@ -67,7 +63,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto bg-gray-50 font-sans">
+    <div className="max-w-4xl mx-auto bg-gray-50">
       {/* Monthly Summary Section */}
       <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
         <div className="flex justify-between items-center mb-4">

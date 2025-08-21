@@ -10,7 +10,6 @@ const LoanCalculator: React.FC<LoanCalculatorProps> = ({ className = '' }) => {
   const [loanAmount, setLoanAmount] = useState<string>('800,000');
   const [selectedTerm, setSelectedTerm] = useState<number>(24);
   
-  // Loan terms with their corresponding monthly payments
   const loanTerms = [
     { months: 12, payment: 9500.00 },
     { months: 24, payment: 4750.00 },
@@ -19,7 +18,6 @@ const LoanCalculator: React.FC<LoanCalculatorProps> = ({ className = '' }) => {
     { months: 60, payment: 1900.00 }
   ];
 
-  // Format number with commas
   const formatNumber = (num: number): string => {
     return num.toLocaleString('th-TH', { 
       minimumFractionDigits: 2, 
@@ -35,13 +33,11 @@ const LoanCalculator: React.FC<LoanCalculatorProps> = ({ className = '' }) => {
     }
   };
 
-  // Calculate loan with selected parameters
   const calculateLoan = () => {
     const amount = parseFloat(loanAmount.replace(/,/g, ''));
     const selectedTermData = loanTerms.find(term => term.months === selectedTerm);
     
     if (amount && selectedTermData) {
-      // This is a simplified calculation - in reality, you'd use proper loan calculation formulas
       console.log(`Calculating loan: ${amount} บาท for ${selectedTerm} months`);
       console.log(`Monthly payment: ${selectedTermData.payment} บาท`);
     }

@@ -81,8 +81,8 @@ const EmployeeModal_CF: React.FC<EmployeeModalCFProps> = ({ isOpen, onClose, onC
 
           <button
             onClick={() => {
-              onConfirm();   // เรียกฟังก์ชันโอนงาน
-              setSuccessOpen(true); // เปิด Success Modal
+              onConfirm();   
+              setSuccessOpen(true); 
             }}
             disabled={!employee}
             className={`px-5 py-2 rounded-lg text-white ${employee ? 'bg-blue-600 hover:bg-blue-700' : 'bg-blue-300 cursor-not-allowed'}`}

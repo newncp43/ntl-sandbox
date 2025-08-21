@@ -2,7 +2,7 @@ import React from 'react';
 
 interface StatusComponentProps {
   isReady?: boolean;
-  progress?: number; // 0-100
+  progress?: number; 
   time?: string; // format: "HH:MM:SS"
 }
 

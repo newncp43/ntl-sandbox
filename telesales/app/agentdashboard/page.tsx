@@ -17,8 +17,10 @@ import {
 import GraphDashboard from "../components/GraphDashboard";
 import LeadDashboard from "../components/LeadDashboard ";
 import CallDashboard from "../components/CallDashboard";
+import Image from "next/image";
+import sign from "../../public/sign.png";
 
-const AgentWorkspace = () => {
+const AgentDashboard = () => {
   const [selectedTab, setSelectedTab] = useState("งานวันนี้");
 
   const chartData = [
@@ -58,21 +60,6 @@ const AgentWorkspace = () => {
       bgColor: "bg-green-50",
       iconColor: "text-green-600",
     },
-    // {
-    //   type: 'Inbound Lead',
-    //   subtitle: '',
-    //   icon: <MessageCircle className="w-5 h-5" />,
-    //   total: 80,
-    //   processed: 80,
-    //   remaining: 80,
-    //   leadSla: 0,
-    //   followRefer: 1,
-    //   followReferRemaining: 0,
-    //   followSla: 10,
-    //   referReturnSla: 3,
-    //   bgColor: 'bg-purple-50',
-    //   iconColor: 'text-purple-600'
-    // }
   ];
 
   const performanceData = [
@@ -90,13 +77,11 @@ const AgentWorkspace = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 p-4">
       {/* Header */}
-
-      <div className="bg-white rounded-lg shadow-sm p-6">
-        {/* Lead Cards */}
-        <div className="grid grid-cols-1 ">
-          <div className="flex justify-between items-center mb-6">
+      <div className="bg-white rounded-lg shadow-sm p-4">
+        <div className="grid grid-cols-1">
+          <div className="flex justify-between items-center mb-4">
             <h1 className="text-2xl font-bold text-gray-800">
               งานของวันนี้และงานที่ทำไม่เสร็จ
             </h1>
@@ -106,7 +91,7 @@ const AgentWorkspace = () => {
                 className={`px-4 py-2 rounded-lg font-medium ${
                   selectedTab === "งานวันนี้"
                     ? "bg-blue-600 text-white"
-                    : "bg-white text-black border"
+                    : "bg-white text-[#404954] border"
                 }`}
               >
                 งานวันนี้
@@ -116,7 +101,7 @@ const AgentWorkspace = () => {
                 className={`px-4 py-2 rounded-lg font-medium ${
                   selectedTab === "งานพรุ่งนี้"
                     ? "bg-blue-600 text-white"
-                    : "bg-white text-black border"
+                    : "bg-white text-[#404954] border"
                 }`}
               >
                 งานพรุ่งนี้
@@ -124,397 +109,357 @@ const AgentWorkspace = () => {
             </div>
           </div>
         </div>
-        <div className="flex gap-4">
-          {/* Component 1 - 40% */}
-          <div className="flex-[3] bg-white rounded-lg shadow-sm p-6">
-            <h2 className="text-lg font-bold text-blue-800 mb-4 text-center flex items-center justify-center gap-2">
-              {/* ใช้ Badge icon จาก Lucide React */}
-              <div className="relative bg-blue-600 rounded-full p-1">
-                <Star className="w-6 h-6 text-white" />
-                <span className="absolute inset-0 flex items-center justify-center text-white text-xs font-bold">
-                  {/* NEW */}
-                </span>
-              </div>
+
+        <div className="flex gap-4 items-stretch">
+          {/* Component 1 - งานใหม่ที่ได้รับวันนี้ */}
+          <div className="flex-[3] flex flex-col bg-white rounded-lg shadow-sm p-4 bor">
+            <h2 className="text-lg font-bold text-[#4F79F6] mb-5 text-center flex items-center justify-center gap-2">
+              {/* <div className="relative bg-blue-600 rounded-full p-1">
+                <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              </div> */}
               งานใหม่ที่ได้รับวันนี้
             </h2>
-            
-            <div className="rounded-lg">
-              {/* Header Section */}
-              <div className="flex bg-blue-50 rounded-2xl">
-                {/* Left Side - Icon and Title */}
-                <div className="flex justify-center items-center px-4 py-4 w-42">
-                  <div className="flex flex-col items-center gap-3 p-4 ">
-                    <div className="bg-blue-100 p-2 rounded-full">
-                      <Flame className="w-6 h-6 text-blue-600" />
+
+            <div className="rounded-lg flex-1 flex flex-col gap-2">
+              {/* Hot Lead Block */}
+              <div className="flex bg-[#F6F9FE] rounded-2xl">
+                <div className="flex justify-center items-center px-4 py-4 w-44">
+                  <div className="flex flex-col items-center gap-3 p-4">
+                    <div className="rounded-full">
+                      <Flame className="w-6 h-6 text-[#4F79F6]" />
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-800 text-sm">Hot Lead</h3>
+                    <div className="text-center">
+                      <h3 className="font-bold text-gray-800 text-sm whitespace-nowrap">Hot Lead</h3>
                     </div>
                   </div>
                 </div>
 
-                {/* Right Side - Data Columns */}
-                <div className="flex flex-1 p-3 gap-2">
-                  {/* งานที่ต้องทำ - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ต้องทำ</div>
+                <div className="flex flex-1 p-3 gap-2 items-stretch">
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden border-2 border-[#e8edf3]">
+                    <div className="p-1 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ได้รับ</div>
                     </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">25</div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">80</div>
                     </div>
                   </div>
 
-                  {/* งานที่ทำแล้ว - แบ่งสีพื้นหลัง */}
                   <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ทำแล้ว</div>
+                    <div className="p-1 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ทำแล้ว</div>
                     </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">24</div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">80</div>
                     </div>
                   </div>
 
-                  {/* Lead ใส (เกิน SLA) - แบ่งสีพื้นหลัง */}
                   <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-red-100 text-center">
-                      <div className="text-sm text-red-600">Lead ไหล</div>
+                    <div className="p-1 bg-red-100 text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#EF3A4D] text-center">
+                        <div>Lead ไหล</div>
+                        <div>(เกิน SLA)</div>
+                      </div>
                     </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-red-800">1</div>
-                    </div>
-                  </div>
-              </div>
-
-              </div>
-              {/* Header Section */}
-              <div className="flex bg-blue-50 mt-2 rounded-2xl">
-                {/* Left Side - Icon and Title */}
-                <div className="flex justify-center items-center px-4 py-4 w-42">
-                  <div className="flex flex-col items-center gap-3 p-4 ">
-                    <div className="bg-blue-100 p-2 rounded-full">
-                      <ArrowUpRight className="w-6 h-6 text-blue-600" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-800 text-sm">Outbound Lead</h3>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Side - Data Columns */}
-                <div className="flex flex-1 p-3 gap-2 ">
-                  {/* งานที่ต้องทำ - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ต้องทำ</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">25</div>
-                    </div>
-                  </div>
-
-                  {/* งานที่ทำแล้ว - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ทำแล้ว</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">24</div>
-                    </div>
-                  </div>
-
-                  {/* Lead ใส (เกิน SLA) - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-red-100 text-center">
-                      <div className="text-sm text-red-600">งานที่ถูกดึง</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-red-800">1</div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#EF3A4D] text-xl">2</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Header Section */}
-              <div className="flex bg-blue-50 mt-2 rounded-2xl">
-                {/* Left Side - Icon and Title */}
-                <div className="flex justify-center items-center px-4 py-4 w-42">
-                  <div className="flex flex-col items-center gap-3 p-4 ">
-                    <div className="bg-blue-100 p-2 rounded-full">
-                      <ArrowDownLeft className="w-6 h-6 text-blue-600" />
+              {/* Outbound Lead Block */}
+              <div className="flex bg-[#F6F9FE] rounded-2xl">
+                <div className="flex justify-center items-center px-4 py-4 w-44">
+                  <div className="flex flex-col items-center gap-3 p-4">
+                    <div className="rounded-full bg-[#4F79F6]">
+                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                      </svg>
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-800 text-sm">Inbound Lead</h3>
+                    <div className="text-center">
+                      <h3 className="font-bold text-gray-800 text-sm whitespace-nowrap">Outbound Lead</h3>
                     </div>
                   </div>
                 </div>
 
-
-                {/* Right Side - Data Columns */}
-                <div className="flex flex-1 p-3 gap-2">
-                  {/* งานที่ต้องทำ - แบ่งสีพื้นหลัง */}
+                <div className="flex flex-1 p-3 gap-2 items-stretch">
                   <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ต้องทำ</div>
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ได้รับ</div>
                     </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">25</div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">80</div>
                     </div>
                   </div>
 
-                  {/* งานที่ทำแล้ว - แบ่งสีพื้นหลัง */}
                   <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ทำแล้ว</div>
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ทำแล้ว</div>
                     </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">24</div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">80</div>
                     </div>
                   </div>
 
-                  {/* Lead ใส (เกิน SLA) - แบ่งสีพื้นหลัง */}
                   <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-red-100 text-center">
-                      <div className="text-sm text-red-600">งานที่ถูกดึง</div>
+                    <div className="p-3 bg-[#FEEBED] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#EF3A4D]">งานถูกดึง</div>
                     </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-red-800">1</div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#EF3A4D] text-xl">0</div>
                     </div>
                   </div>
                 </div>
               </div>
-                      
-                    </div>
-                  </div>
 
-          {/* Component 2 - 40% */}
-          <div className="flex-[3] bg-white rounded-lg shadow-sm p-6">
-            <h2 className="text-lg font-bold text-blue-800 mb-4 text-center">
-              งาน Follow/Refer/Return ที่ต้องทำ
-            </h2>
-            
-            <div className="rounded-lg">
-              {/* Header Section */}
-              <div className="flex bg-blue-50 rounded-2xl">
-
-
-                {/* Right Side - Data Columns */}
-                <div className="flex flex-1 p-3 gap-2">
-                <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ต้องทำ</div>
+              {/* Inbound Lead Block */}
+              <div className="flex bg-[#F6F9FE] rounded-2xl">
+                <div className="flex justify-center items-center px-4 py-4 w-44">
+                  <div className="flex flex-col items-center gap-3 p-4">
+                    <div className="rounded-full bg-[#4F79F6]">
+                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 13l-5 5m0 0l-5-5m5 5V6" />
+                      </svg>
                     </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">25</div>
+                    <div className="text-center">
+                      <h3 className="font-bold text-gray-800 text-sm whitespace-nowrap">Inbound Lead</h3>
                     </div>
-                  </div>
-                  {/* งานที่ต้องทำ - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ต้องทำ</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">25</div>
-                    </div>
-                  </div>
-
-                  {/* งานที่ทำแล้ว - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-red-100 text-center">
-                      <div className="text-sm text-red-800">งาน Follow</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-red-800">24</div>
-                    </div>
-                  </div>
-
-                  {/* Lead ใส (เกิน SLA) - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-red-100 text-center">
-                      <div className="text-sm text-red-600">งาน Refer</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-red-800">1</div>
-                    </div>
-                  </div>
-              </div>
-              </div>
-
-              {/* Header Section */}
-              <div className="flex bg-blue-50 mt-2 rounded-2xl">
-                {/* Left Side - Icon and Title */}
-                
-
-                {/* Right Side - Data Columns */}
-                <div className="flex flex-1 p-3 gap-2">
-                <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ต้องทำ</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">25</div>
-                    </div>
-                  </div>
-                  {/* งานที่ต้องทำ - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ต้องทำ</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">25</div>
-                    </div>
-                  </div>
-
-                  {/* งานที่ทำแล้ว - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-red-100 text-center">
-                      <div className="text-sm text-red-800">งาน Follow</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-red-800">24</div>
-                    </div>
-                  </div>
-
-                  {/* Lead ใส (เกิน SLA) - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-red-100 text-center">
-                      <div className="text-sm text-red-600">Lead ใส</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-red-800">1</div>
-                    </div>
-                  </div>
-              </div>
-              </div>
-
-              {/* Header Section */}
-              <div className="flex bg-blue-50 mt-2 rounded-2xl">
-                {/* Left Side - Icon and Title */}
-
-
-                {/* Right Side - Data Columns */}
-                <div className="flex flex-1 p-3 gap-2">
-                <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ต้องทำ</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">25</div>
-                    </div>
-                  </div>
-                  {/* งานที่ต้องทำ - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-blue-100 text-center">
-                      <div className="text-sm text-black">งานที่ต้องทำ</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-blue-800">25</div>
-                    </div>
-                  </div>
-
-                  {/* งานที่ทำแล้ว - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-red-100 text-center">
-                      <div className="text-sm text-red-800">งาน Follow</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-red-800">24</div>
-                    </div>
-                  </div>
-
-                  {/* Lead ใส (เกิน SLA) - แบ่งสีพื้นหลัง */}
-                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
-                    {/* ส่วนหัวเรื่อง */}
-                    <div className="p-4 bg-red-100 text-center">
-                      <div className="text-sm text-red-600">Lead ใส</div>
-                    </div>
-                    {/* ส่วนตัวเลข */}
-                    <div className="p-4 bg-white text-center flex-1 flex items-center justify-center">
-                      <div className="text-3xl font-bold text-red-800">1</div>
-                    </div>
-                  </div>
-              </div>
-              </div>
-                    </div>
-                  </div>
-
-
-          {/* Component 3 - 20% */}
-            <div className="flex-[1] bg-white rounded-lg shadow-sm p-6">
-              <h2 className="text-xl font-bold text-gray-800 mb-4">
-                งานทั้งหมดที่ทำวันนี้
-              </h2>
-              <div className="flex flex-col gap-6">
-                {/* กล่องที่ 1 */}
-                <div className="shadow-sm rounded-2xl p-4 h-33">
-                  <div className="bg-white rounded-2xl p-6 text-center h-full flex items-center justify-center">
-                    <div className="text-3xl font-bold text-blue-800">25</div>
                   </div>
                 </div>
-                
-                {/* กล่องที่ 2 */}
-                <div className="shadow-sm rounded-2xl p-4 h-33">
-                <div className="bg-white rounded-2xl p-6 text-center h-full flex items-center justify-center">
-                    <div className="text-3xl font-bold text-blue-800">42</div>
+
+                <div className="flex flex-1 p-3 gap-2 items-stretch">
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ได้รับ</div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">15</div>
+                    </div>
                   </div>
-                </div>
-                
-                {/* กล่องที่ 3 */}
-                <div className="shadow-sm rounded-2xl p-4 h-33">
-                <div className="bg-white rounded-2xl p-6 text-center h-full flex items-center justify-center">
-                    <div className="text-3xl font-bold text-blue-800">18</div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ทำแล้ว</div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">12</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-red-100 text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#EF3A4D]">งานถูกดึง</div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#EF3A4D] text-xl">3</div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Component 2 - งานที่ต้อง Follow */}
+          <div className="flex-[3] flex flex-col bg-white rounded-lg shadow-sm p-4">
+            <h2 className="text-lg font-bold text-[#4F79F6] mb-5 text-center flex items-center justify-center gap-2">
+              <div className="relative rounded-full p-1">
+                {/* <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12,6 12,12 16,14"></polyline>
+                </svg> */}
+              </div>
+              งาน Follow/Refer/Return ที่ต้องทำ
+            </h2>
+
+            <div className="rounded-lg flex-1 flex flex-col gap-2">
+              {/* Follow Up Hot Leads */}
+              <div className="flex bg-[#F6F9FE] rounded-2xl">
+
+                <div className="flex flex-1 p-3 gap-2 items-stretch">
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ต้องทำ</div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">15</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ทำแล้ว</div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">15</div>
+                    </div>
+                  </div>
+
+                   <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-red-100 text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#EF3A4D] text-center">
+                        <div>งาน Follow</div>
+                        <div>(เกิน SLA)</div>
+                      </div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#EF3A4D] text-xl">2</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-red-100 text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#EF3A4D] text-center">
+                        <div>งาน Refer/Return</div>
+                        <div>(เกิน SLA)</div>
+                      </div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#EF3A4D] text-xl">2</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Refer Return */}
+              <div className="flex bg-[#F6F9FE] rounded-2xl">
+                <div className="flex flex-1 p-3 gap-2 items-stretch">
+                   <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ต้องทำ</div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">8</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ทำ</div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">8</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-red-100 text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#EF3A4D] text-center">
+                        <div>งาน Follow</div>
+                        <div>(เกิน SLA)</div>
+                      </div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#EF3A4D] text-xl">1</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-red-100 text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-red-600 text-center">
+                        <div>งาน Refer/Return</div>
+                        <div>(เกิน SLA)</div>
+                      </div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#EF3A4D] text-xl">2</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quality Check */}
+              <div className="flex bg-[#F6F9FE] rounded-2xl">
+                <div className="flex flex-1 p-3 gap-2 items-stretch">
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ต้องทำ</div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">5</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#404954]">งานที่ทำแล้ว</div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#4F79F6] text-xl">5</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-red-100 text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#EF3A4D] text-center">
+                        <div>งาน Follow</div>
+                        <div>(เกิน SLA)</div>
+                      </div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#EF3A4D] text-xl">1</div>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-0 flex flex-col rounded-2xl overflow-hidden">
+                    <div className="p-3 bg-red-100 text-center h-16 flex items-center justify-center">
+                      <div className="text-sm text-[#EF3A4D] text-center">
+                        <div>งาน Refer/Return</div>
+                        <div>(เกิน SLA)</div>
+                      </div>
+                    </div>
+                    <div className="bg-white text-center flex-1 flex items-center justify-center min-h-[60px]">
+                      <div className="font-bold text-[#EF3A4D] text-xl">2</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+                    {/* Component 3 - สรุปงานทั้งหมด */}
+          <div className="flex-[1] flex flex-col bg-white rounded-lg shadow-sm p-4">
+            <h2 className="text-lg font-bold text-[#4F79F6] mb-5 text-center">
+              งานทั้งหมดที่ทำวันนี้
+            </h2>
+            
+            <div className="rounded-lg flex-1 flex flex-col gap-2">
+              {/* งานใหม่ */}
+              <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3]">
+                <div className="flex flex-col justify-center items-center p-4 w-full">
+                  <div className="text-center">
+                    <div className="font-bold text-[#4F79F6] text-2xl">175</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* งาน Follow */}
+              <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3]">
+                <div className="flex flex-col justify-center items-center p-4 w-full">
+                  <div className="text-center">
+                    <div className="font-bold text-[#4F79F6] text-2xl">28</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* งานรวม */}
+              <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3]">
+                <div className="flex flex-col justify-center items-center p-4 w-full">
+                  <div className="text-center">
+                    <div className="font-bold text-[#4F79F6] text-2xl">203</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      {/* Bottom Dashboard */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
         {/* Revenue Progress */}
         <div className="bg-white rounded-lg ">
-            <GraphDashboard />
+          <GraphDashboard />
         </div>
 
         {/* Revenue Chart */}
@@ -522,13 +467,12 @@ const AgentWorkspace = () => {
           <LeadDashboard />
         </div>
 
-          {/* Activity Summary */}
-          <div className="bg-white  shadow-sm rounded-lg">
+        {/* Activity Summary */}
+        <div className="bg-white  shadow-sm rounded-lg">
           <CallDashboard />
-          </div>    
+        </div>
       </div>
     </div>
   );
 };
-
-export default AgentWorkspace;
+export default AgentDashboard;

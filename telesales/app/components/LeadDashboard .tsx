@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import ThaiDatePicker from '../components/ThaiDatePicker';
 
-// ใช้ DateRange แบบเดียวกับ ThaiDatePicker
 interface DateRange {
   start: Date | null;
   end: Date | null;
@@ -84,11 +83,10 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
 
   const handleSearch = () => {
     console.log('Searching from:', startDate, 'to:', endDate);
-    // Add your search logic here
   };
 
   return (
-    <div className="max-w-6xl mx-auto bg-white font-sans rounded-lg shadow-md">
+    <div className="max-w-6xl mx-auto bg-white rounded-lg shadow-md">
       {/* Header */}
       <div className="flex flex-col items-start gap-4 p-6 w-full">
         <div className="text-blue-600 text-lg font-medium ">

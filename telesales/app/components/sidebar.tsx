@@ -22,9 +22,9 @@ const router = useRouter();
 
 const menuItems = [
  { icon: ListBulletIcon, label: '', active: false },
- { icon: DocumentTextIcon, label: 'หน้าหลัก', active: false, href: '/' },
- { icon: HomeIcon, label: 'leadlist', active: false, href: '/leadlist' },
- { icon: UserGroupIcon, label: 'แดชบอร์ด', active: false, href: '/agentdashboard' },
+ { icon: DocumentTextIcon, label: 'Home', active: false, href: '/' },
+ { icon: HomeIcon, label: 'Lead List', active: false, href: '/leadlist' },
+ { icon: UserGroupIcon, label: 'Dashboard', active: false, href: '/agentdashboard' },
  { icon: UserIcon, label: 'User Access', active: false, href: '/user-access' },
  { icon: CogIcon, label: 'Agent Profile', active: false, href: '/agent-profile' },
  { icon: DocumentTextIcon, label: 'Admin Script', active: false, href: '/admin-script' },
@@ -40,7 +40,7 @@ const handleNavigation = (href?: string) => {
 };
 
 return (
- <div className={`w-28 bg-white border-r border-gray-200 flex flex-col py-4 ${className}`}>
+ <div className={`w-18 bg-white border-r border-gray-200 flex flex-col py-4 ${className}`}>
   {/* Logo */}
   {/* <div className="mb-8 px-4">
    <div className="flex items-center space-x-3">
