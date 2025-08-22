@@ -88,7 +88,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
           {/* User Info (stacked in one column) */}
           <div className="flex flex-col items-end">
             <span className="text-sm font-medium">พงษ์ธเนศ นามสวัสดิ์</span>
-            <span className="text-xs text-gray-500">ก 123/250</span>
+            <span className="text-xs text-gray-500">ที่ 123/250</span>
           </div>
 
           {/* Action Buttons */}

@@ -1,4 +1,3 @@
-
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
 import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -279,7 +278,7 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
     return (
       <div className="flex-1">
         {/* Header */}
-        <div className="flex items-center justify-between p-3 border-b">
+        <div className="flex items-center justify-between p-3 border-b border-[#e8edf3]">
           <button
             onClick={() => navigateMonth('prev', isLeft)}
             className="p-1 hover:bg-gray-100 rounded"
@@ -394,9 +393,17 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
       {isOpen && (
         <div className="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 w-full min-w-[900px]">
           <div className="flex">
-            {/* Left Panel - Quick Select */}
-            <div className="w-48 border-r border-gray-200 p-4">
-              <h4 className="font-semibold text-sm mb-3 text-gray-700">เลือกช่วงเวลา</h4>
+            {/* Left Panel - Dual Calendar */}
+            <div className="flex-1">
+              <div className="flex">
+                {renderCalendar(leftMonth, true)}
+                <div className="w-px bg-gray-200"></div>
+                {renderCalendar(rightMonth, false)}
+              </div>
+            </div>
+
+            {/* Right Panel - Quick Select */}
+            <div className="w-48 border-l border-gray-200 p-4">
               <div className="space-y-2">
                 <button
                   onClick={() => setPresetRange('today')}
@@ -425,7 +432,7 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
               </div>
               
               {/* Selection Info */}
-              <div className="mt-4 pt-4 border-t border-gray-200">
+              {/* <div className="mt-4 pt-4 border-t border-gray-200">
                 <div className="text-xs text-gray-600 mb-2">ช่วงที่เลือก:</div>
                 {selectedRange.start && selectedRange.end ? (
                   <div className="text-xs bg-green-50 text-green-700 p-2 rounded">
@@ -444,34 +451,25 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
                     ยังไม่ได้เลือกช่วงเวลา
                   </div>
                 )}
-              </div>
+              </div> */}
             </div>
+          </div>
 
-            {/* Right Panel - Dual Calendar */}
-            <div className="flex-1">
-              <div className="flex">
-                {renderCalendar(leftMonth, true)}
-                <div className="w-px bg-gray-200"></div>
-                {renderCalendar(rightMonth, false)}
-              </div>
-
-              {/* Footer buttons */}
-              <div className="flex justify-end gap-2 p-3 border-t bg-white">
-                <button
-                  onClick={cancelSelection}
-                  className="px-4 py-2 text-sm text-gray-600 border border-gray-300 rounded hover:bg-gray-100 transition-colors"
-                >
-                  ยกเลิก
-                </button>
-                <button
-                  onClick={confirmSelection}
-                  disabled={!selectedRange.start || !selectedRange.end}
-                  className="px-4 py-2 text-sm bg-blue-500 text-white rounded hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
-                >
-                  ยืนยัน
-                </button>
-              </div>
-            </div>
+          {/* Footer buttons */}
+          <div className="flex justify-end gap-2 p-3 border-t border-[#e8edf3] bg-white">
+            <button
+              onClick={cancelSelection}
+              className="px-4 py-2 text-sm text-gray-600 border border-gray-300 rounded hover:bg-gray-100 transition-colors"
+            >
+              ยกเลิก
+            </button>
+            <button
+              onClick={confirmSelection}
+              disabled={!selectedRange.start || !selectedRange.end}
+              className="px-4 py-2 text-sm bg-blue-500 text-white rounded hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+            >
+              ยืนยัน
+            </button>
           </div>
         </div>
       )}
