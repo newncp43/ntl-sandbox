@@ -947,7 +947,4 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
     </div>
   );
 };
-
-export default function LeadListPage() {
-  return <LeadList />;
-}
+export default LeadList;
