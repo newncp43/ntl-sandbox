@@ -1,4 +1,4 @@
-// File: /Users/mintel/Desktop/ntl-teleapp/telesales/app/leadlist/page.tsx
+// File: /Users/mintel/Documents/ntl-teleapp/telesales/app/leadlist/page.tsx
 import * as entry from '../../../../app/leadlist/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
