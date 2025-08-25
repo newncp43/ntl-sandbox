@@ -68,7 +68,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       <div className="bg-[#F6F9FE] rounded-lg  p-3 mb-4">
         <div className="flex justify-between items-center mb-1">
           <h2 className="text-lg font-bold text-[#4F79F6]">ยอดของฉัน ณ เดือนนี้</h2>
-          <span className="text-[#00BC4E] font-bold">{dateRange}</span>
+          <span className="text-[#00BC4E] font-bold bg-[#E5F5ED] rounded-full p-1">{dateRange}</span>
         </div>
         <hr className='border-[#e8edf3]'/>
         {/* Progress Bar */}
@@ -117,7 +117,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       <div className="bg-[#F6F9FE] rounded-lg  p-3 mb-4">
         <div className="flex justify-between items-center">
           <h2 className="text-lg font-bold text-[#4F79F6]">รายได้ของฉัน ณ เดือนนี้</h2>
-          <span className="text-[#00BC4E] font-bold bg-red-100 rounded-2xl">{dateRange}</span>
+          <span className="text-[#00BC4E] font-bold bg-[#E5F5ED] rounded-full p-1">{dateRange}</span>
         </div>
         <hr className='border-[#e8edf3]'/>
         <div className="text-center mb-4 mt-3">
@@ -134,7 +134,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       <div className="bg-[#F6F9FE] rounded-lg  p-3">
         <div className="flex justify-between items-center">
           <h2 className="text-lg font-bold text-[#4F79F6]">รายได้ของฉัน 3 เดือนย้อนหลัง</h2>
-          <span className="text-[#00BC4E] font-bold">{quarterlyDateRange}</span>
+          <span className="text-[#00BC4E] font-bold bg-[#E5F5ED] rounded-full p-1">{quarterlyDateRange}</span>
         </div>
           <hr className='border-[#e8edf3]'/>
         <div className=" border-2 border-[#4F79F6] rounded-lg p-6 mt-3">

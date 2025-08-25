@@ -36,7 +36,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
         {/* Right Side - User Controls */}
         <div className="flex items-center space-x-4">
           {/* Voice Toggle */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 bg-[#F3F6F9] px-3 py-1 rounded-full">
             <span className="text-sm">Voice</span>
             <div className="relative">
               <input 
@@ -61,7 +61,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
           </div>
 
           {/* Non-Voice Toggle */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-2 bg-[#F3F6F9] px-3 py-1 rounded-full">
             <span className="text-sm">Non-Voice</span>
             <div className="relative">
               <input 
@@ -93,13 +93,13 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
 
           {/* Action Buttons */}
           <div className="flex items-center space-x-2">
-            <button className="p-2 text-gray-400 hover:text-gray-600">
+            <button className="p-2 text-[#404954] hover:text-gray-600 bg-[#F3F6F9] rounded-md">
               <Cog6ToothIcon className="w-5 h-5" />
             </button>
-            <button className="p-2 text-gray-400 hover:text-gray-600">
+            <button className="p-2 text-[#404954] hover:text-gray-600 bg-[#F3F6F9] rounded-md">
               <BellIcon className="w-5 h-5" />
             </button>
-            <button className="p-2 text-gray-400 hover:text-gray-600">
+            <button className="p-2 text-[#404954] hover:text-gray-600 bg-[#F3F6F9] rounded-md">
               <LogOut className="w-5 h-5" />
             </button>
           </div>

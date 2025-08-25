@@ -89,7 +89,7 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
     <div className="max-w-6xl mx-auto bg-white rounded-lg">
       {/* Header */}
       <div className="flex flex-col items-start gap-4 p-5 w-full">
-        <div className="flex justify-between items-center w-full text-lg font-medium text-[#4F79F6]">
+        <div className="flex justify-between items-center w-full text-lg font-medium text-[#4F79F6] mt-2">
           <span className='font-bold'>งานของฉันที่ได้รับ</span>
           <span className='font-bold'>: {formatNumber(totalItems)} รายการ</span>
         </div>

@@ -159,7 +159,7 @@ const AgentDashboard = () => {
 
         <div className="flex gap-4 items-stretch">
           {/* Component 1 - งานใหม่ที่ได้รับวันนี้ */}
-          <div className="flex-[3] flex flex-col bg-white rounded-lg ">
+          <div className="flex-[3] flex flex-col bg-white border-r border-[#e8edf3] pr-4">
             <h2 className="text-xl font-bold text-[#4F79F6] mb-5 text-center flex items-center justify-center gap-2">
                 <Image
                   src="/sign (1).png"
@@ -310,7 +310,7 @@ const AgentDashboard = () => {
           </div>
 
           {/* Component 2 - งานที่ต้อง Follow */}
-          <div className="flex-[3] flex flex-col bg-white rounded-lg ">
+          <div className="flex-[3] flex flex-col bg-white border-r border-[#e8edf3] pr-4">
             <h2 className="text-xl font-bold text-[#4F79F6] mb-5 text-center flex items-center justify-center gap-2">
               <div className="relative rounded-full p-1">
                 {/* <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -468,17 +468,17 @@ const AgentDashboard = () => {
           </div>
 
           {/* Component 3 - สรุปงานทั้งหมด */}
-          <div className="flex-[1] flex flex-col bg-white rounded-lg  p-4">
+          <div className="flex-[1] flex flex-col bg-white rounded-lg">
             <h2 className="text-xl font-bold text-[#4F79F6] mb-5 text-center">
               งานทั้งหมดที่ทำวันนี้
             </h2>
             
             <div className="rounded-lg flex-1 flex flex-col gap-7">
               {/* งานใหม่ */}
-              <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3]">
+              <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3] mt-2">
                 <div className="flex flex-col justify-center items-center p-4 w-full">
-                  <div className="text-center">
-                    <div className="font-bold text-[#4F79F6] text-2xl">{currentData.totalNew}</div>
+                  <div className="text-center ">
+                    <div className="font-bold text-[#4F79F6] text-2xl ">{currentData.totalNew}</div>
                   </div>
                 </div>
               </div>
