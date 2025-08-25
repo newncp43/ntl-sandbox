@@ -1,5 +1,10 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/agentworkspace/page": "app/agentworkspace/page.js",
   "/agentdashboard/page": "app/agentdashboard/page.js",
-  "/leadlist/page": "app/leadlist/page.js"
+  "/leadlist/page": "app/leadlist/page.js",
+  "/login/page": "app/login/page.js",
+  "/testcomponent/page": "app/testcomponent/page.js",
+  "/page": "app/page.js"
 }

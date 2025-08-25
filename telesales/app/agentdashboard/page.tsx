@@ -1,18 +1,9 @@
 "use client";
 import React, { useState } from "react";
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from "recharts";
 import {
   Users,
   Phone,
-  MessageCircle,
-  Clock,
-  Target,
-  TrendingUp,
-  Badge,
-  Star,
   Flame,
-  ArrowUpRight,
-  ArrowDownLeft,
 } from "lucide-react";
 import GraphDashboard from "../components/GraphDashboard";
 import LeadDashboard from "../components/LeadDashboard ";
