@@ -75,7 +75,7 @@ const GreetingsScript: React.FC<CustomerInfo> = ({ customer }) => {
       {/* Main Container */}
       <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="bg-blue-50 px-4 py-3 flex items-center justify-between">
+        <div className="bg-slate-50 px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex items-center justify-center w-6 h-4">
               <ChevronDown 

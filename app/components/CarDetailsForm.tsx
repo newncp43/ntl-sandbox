@@ -111,7 +111,7 @@ const VehicleDataForm: React.FC = () => {
       {/* Main Container */}
       <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="bg-blue-50 px-4 py-3 flex items-center justify-between">
+        <div className="bg-slate-50 px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex items-center justify-center w-6 h-4">
               <ChevronDown 
@@ -344,17 +344,13 @@ const VehicleDataForm: React.FC = () => {
 						</div>
 
 						{/* Get Ratebook Button */}
-						<div className="grid grid-cols-3">
-							<div className="cols-1"></div>
-							<div className="cols-2"></div>
-							<div className="cols-3">
-								<button
-									onClick={handleGetRatebook}
-									className="w-full py-3 text-white bg-blue-500 rounded-lg hover:bg-blue-600 transition-colors  font-medium"
-								>
-									Get Ratebook
-								</button>
-							</div>
+						<div className="flex justify-end">
+              <button
+                onClick={handleGetRatebook}
+                className="bg-blue-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+              >
+                Get Ratebook
+              </button>
 						</div>
           </div>
         )}

@@ -1,13 +1,14 @@
 import React from 'react';
 import { Car, Section } from 'lucide-react';
 import Stepper, { StepperStep } from '../components/stepper';
-import SectionStep, { sectionStep } from '../components/Section';
+import SectionStep, { StepSection } from '../components/Section';
 import CustomerInfoCard, { CustomerData } from '../components/customer-info-card';
 import Breadcrumb from '../components/breadcrumb';
 import GreetingForm from '../components/GreetingForm';
 import CarDetailsForm from '../components/CarDetailsForm';
 import LoanCalculator from '../components/LoanCalculator';
 import CustomerForm from '../components/CustomerForm';
+import LocationShop from '../components/Location';
 import AgentWorkFooter from '../components/agentWorkFooter';
 
 type BreadcrumbItem = {
@@ -34,9 +35,9 @@ export default function AgentworkspacePage() {
     { id: 7, label: 'สร้างสัญญาแล้ว', status: 'pending' }
   ];
 
-  const sections: sectionStep[] = [
-    { id: 1, label: 'Geeting', status: 'current' },
-    { id: 2, label: 'ข้อมูลหลักประกัน', status: 'guarantee' },
+  const sections: StepSection[] = [
+    { id: 1, label: 'Geeting', status: 'completed' },
+    { id: 2, label: 'ข้อมูลหลักประกัน', status: 'current' },
     { id: 3, label: 'คำนวณยอดจัด', status: 'calculate' },
     { id: 4, label: 'ข้อมูลลูกค้า', status: 'custInfo' },
     { id: 5, label: 'สาขาใกล้คุณ', status: 'branch' },
@@ -44,14 +45,16 @@ export default function AgentworkspacePage() {
   ];
 
   const customerData: CustomerData = {
-    leadId: 'L1234567890',
-    oppId: 'OPPID000001',
+    leadId: 'L1234567890L1234567890L1234567890L1234567890L1234567890',
+    oppId: 'OPP1234567890L1234567890L1234567890L1234567890L1234567890',
+    content: 'website|car|loan|t1(08:30 - 12:00)',
     name: 'ชยุตพงษ์ กาญจนา',
     type: 'Existing',
     prefix: 'แบม',
     phone: '090-777-8888',
     address: '88/888 ถนนราษฎาพฤกษ์ แขวงบุคคโล เขตธนบุรี กทม 10600',
-    occupation: 'พนักงานบริษัท',
+    occupation: 'พนักงานบริษัทเอกชน',
+    age: 35,
     facebook: 'Chayutpong Kanjana',
     line: 'chayut.k',
     bucket: '-',
@@ -87,13 +90,14 @@ export default function AgentworkspacePage() {
           <div className="lg:col-span-1">
             <CustomerInfoCard customer={customerData} />
           </div>
-          <div className="rounded-lg shadow-sm border border-gray-200 p-6 lg:col-span-2 space-y-6">
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 lg:col-span-2 space-y-6">
             {/* Greeting Form Step */}
             <SectionStep steps={sections} />
             <GreetingForm customer={customerData}/>
             <CarDetailsForm />
             <LoanCalculator />
-            <CustomerForm />
+            <CustomerForm customer={customerData}/>
+            <LocationShop />
             <AgentWorkFooter />
             {/* ปรับส่วนอื่น ๆ ตามขั้นตอนถัดไป */}
           </div>

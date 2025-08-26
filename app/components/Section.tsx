@@ -3,26 +3,26 @@ import { Check } from 'lucide-react';
 
 
 // Stepper Component
-interface StepperStep {
+interface StepSection {
   id: number;
   label: string;
   status: 'completed' | 'current' | 'pending';
 }
 
-interface StepperProps {
-  steps: StepperStep[];
+interface StepSection {
+  steps: StepSection[];
 }
 
-const Stepper: React.FC<StepperProps> = ({ steps }) => {
+const Stepper: React.FC<StepSection> = ({ steps }) => {
   return (
     <nav className="flex items-center w-full" aria-label="Progress">
       {steps.map((step, index) => (
         <React.Fragment key={step.id}>
           {/* Step */}
           
-            {/* Label */}
+          {/* Label */}
           <div className={
-              `py-2 px-3 rounded-lg border-2 bg-white flex
+              `py-2 px-3 rounded-lg border-2 flex
                 ${step.status === 'completed' 
                   ? 'bg-blue-600 border-blue-600 text-white' 
                   : step.status === 'current'
@@ -30,22 +30,27 @@ const Stepper: React.FC<StepperProps> = ({ steps }) => {
                   : 'bg-white border-gray-300 text-gray-400'
                 }
               `}>
-              <div
-                  className={`
-                    items-center justify-center w-4 h-4 rounded-full border-2 transition-all duration-100
-                    ${step.status === 'completed' 
-                      ? 'bg-blue-600 border-blue-600 text-white' 
+                {/* <div className="pr-2"> */}
+                  <button 
+                    className={`w-6 h-6 rounded-full border-2 transition-colors ${
+                      step.status === 'completed'
+                      ? 'bg-blue-600 border-blue-600'
                       : step.status === 'current'
-                      ? 'bg-white border-blue-600 text-blue-600'
-                      : 'bg-white border-gray-300 text-gray-400'
+                      ? 'bg-blue-600 border-blue-600'
+                      : 'bg-white border-gray-300 hover:border-blue-400'
+                    }`}
+                  >
+                    {step.status === 'current' && (
+                      <div className="w-2 h-2 bg-white rounded-full mx-auto"></div>
+                    )}
+                    {
+                    step.status === 'completed' && (
+                      <Check className="w-4 h-4" />
+                    )
                     }
-                  `}
-              >
-              </div>
-              <div className="text-sm">
+                  </button>
+                {/* </div> */}
                 {step.label}
-              </div>
-              
             </div>
             
 

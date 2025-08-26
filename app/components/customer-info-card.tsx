@@ -1,16 +1,21 @@
-import React from 'react';
+'use client';
+import React, { useState } from 'react';
 import { User, Edit, Phone, MessageCircle, ChevronDown } from 'lucide-react';
+import Image from "next/image";
+import { Value } from '@radix-ui/react-select';
 
 // Customer Info Card Component
 interface CustomerData {
   leadId: string;
   oppId: string;
+  content: string;
   name: string;
   type: string;
   prefix: string;
   phone: string;
   address: string;
   occupation: string;
+  age: number;
   facebook: string;
   line: string;
   bucket: string;
@@ -22,156 +27,227 @@ interface CustomerInfoCardProps {
 }
 
 const CustomerInfoCard: React.FC<CustomerInfoCardProps> = ({ customer }) => {
+  const [isCopied, setIsCopied] = useState<boolean>(false);
+  async function copyToClipboard (field: string, value: string){
+    try {
+      await navigator.clipboard.writeText(value);
+      setIsCopied(true); // Set state to indicate success
+      console.log('isCopied : ', isCopied)
+      setTimeout(() => { /*setIsCopied(false)*/ }, 2000); // Reset after 2 seconds
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
+  };
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div>
+      <div className='bg-white rounded-lg shadow-sm border border-gray-200 p-6'>
       {/* Header with Lead ID and OPP ID */}
-      <div className="flex gap-4 mb-6">
-        <div className="bg-blue-50 px-3 py-1 rounded-md">
-          <span className="text-blue-600 text-sm font-medium">
-            Lead ID : {customer.leadId}
-          </span>
+      <div className="grid grid-cols-1 mb-2">
+        <div className="col-1 inline-flex">
+            <span className="items-center ml-2 mr-2 px-2 py-1 text-blue-500 bg-indigo-50 rounded-full whitespace-nowrap" >Lead ID : {customer.leadId.length > 25 ? customer.leadId.substring(0, 25) + '...' : customer.leadId}</span>
+            <Image
+                src="/ic-copy.svg"
+                className={`${isCopied ? 'bg-linear-to-r' : null}`}
+                width={20}
+                height={20}
+                alt="copy"
+                onClick={(value) => copyToClipboard('leadId', customer.leadId)}
+            />
         </div>
-        <div className="bg-blue-50 px-3 py-1 rounded-md">
-          <span className="text-blue-600 text-sm font-medium">
-            OPP ID : {customer.oppId}
-          </span>
+      </div>
+      <div className="grid grid-cols-1 mb-2">
+        <div className="col-1 inline-flex">
+            <span className="items-center ml-2 mr-2 px-2 py-1 text-blue-500 bg-indigo-50 rounded-full whitespace-nowrap" >OPP ID : {customer.oppId.length  > 25 ? customer.oppId.substring(0, 25) + '...' : customer.oppId}</span>
+            <Image
+                src="/ic-copy.svg"
+                className={`${isCopied ? 'bg-linear-to-r' : null}`}
+                width={20}
+                height={20}
+                alt="copy"
+                onClick={(value) => copyToClipboard('oppId', customer.oppId)}
+            />
+        </div>
+      </div>
+     
+      <div className="grid grid-cols-1 mb-2">
+        <div className="col-1">
+            <span className="inline-flex items-center ml-2 mr-2 px-2 py-1 text-blue-500 bg-indigo-50 rounded-full whitespace-nowrap" >Content : {customer.content.length  > 25 ? customer.content.substring(0, 25) + '...' : customer.content}</span>
         </div>
       </div>
 
+      <hr className='mt-2 mb-2 border border-gray-200'></hr>
+
       {/* Customer Name Section */}
       <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-            <User className="w-5 h-5 text-blue-600" />
-          </div>
-          <h2 className="text-xl font-semibold text-gray-900">{customer.name}</h2>
+        <div className="flex items-center">
+          <Image src="/Avatar.svg" width={40} height={40} alt="user" />
+          <h2 className="text-xl pl-2 font-semibold text-gray-700">{customer.name}</h2>
         </div>
-        <button className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
-          <Edit className="w-5 h-5" />
-        </button>
+        
+        <Image src="/Frame.svg" width={35} height={35} alt="edit" />
       </div>
 
       {/* Customer Details */}
       <div className="space-y-4">
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">สิทธิ์ที่ได้รับ</span>
+          </div>
+          <div className="col-2 text-right">
+            <span className="items-center px-2 py-1 text-white bg-blue-500 rounded-full font-bold">Top up + Revolving</span>
+          </div>
+        </div>
         {/* Type */}
-        <div className="flex justify-between items-center">
-          <span className="text-gray-600">Type</span>
-          <span className="bg-orange-100 text-orange-600 px-2 py-1 rounded text-sm font-medium">
-            {customer.type}
-          </span>
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">Type</span>
+          </div>
+          <div className="col-2 text-right">
+            <span className="items-center px-2 py-1 bg-yellow-50 text-yellow-500 rounded-full font-bold">{customer.type}</span>
+          </div>
         </div>
 
         {/* Prefix */}
-        <div className="flex justify-between items-center">
-          <span className="text-gray-600">ชื่อเล่น</span>
-          <span className="text-gray-900 font-medium">{customer.prefix}</span>
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">ชื่อเล่น</span>
+          </div>
+          <div className="col-2 text-right">
+            <span className="text-gray-700 font-bold">{customer.prefix}</span>
+          </div>
         </div>
 
         {/* Phone */}
         <div className="flex justify-between items-center">
-          <span className="text-gray-600">เบอร์ติดต่อ</span>
+          <span className="text-gray-500">เบอร์ติดต่อ</span>
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center">
-              <Phone className="w-3 h-3 text-white" />
+              <Image src="/Phone.svg" width={30} height={30} alt="phone" />
             </div>
-            <span className="text-blue-600 font-medium">{customer.phone}</span>
+            <span className="text-gray-700 font-bold">{customer.phone}</span>
           </div>
         </div>
 
         {/* Address */}
-        <div className="flex justify-between items-start">
-          <span className="text-gray-600">ที่อยู่</span>
-          <div className="text-right max-w-xs">
-            <span className="text-gray-900 ml-1">{customer.address}</span>
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">ที่อยู่</span>
+          </div>
+          <div className="col-2 text-right">
+            <span className="text-gray-700 font-bold">{customer.address}</span>
           </div>
         </div>
 
         {/* Occupation */}
-        <div className="flex justify-between items-center">
-          <span className="text-gray-600">อาชีพ</span>
-          <span className="text-gray-900 font-medium">{customer.occupation}</span>
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">อาชีพ</span>
+          </div>
+          <div className="col-2 text-right">
+            <span className="text-gray-700 font-bold">{customer.occupation}</span>
+          </div>
         </div>
 
         {/* Facebook */}
-        <div className="flex justify-between items-center">
-          <span className="text-gray-600">Facebook</span>
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center">
-              <MessageCircle className="w-3 h-3 text-white" />
-            </div>
-            <span className="text-blue-600 font-medium">{customer.facebook}</span>
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">Facebook</span>
+          </div>
+          <div className="col-2 text-right">
+            <span className="text-gray-700 font-bold">{customer.facebook}</span>
           </div>
         </div>
 
         {/* Line */}
-        <div className="flex justify-between items-center">
-          <span className="text-gray-600">Line</span>
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
-              <MessageCircle className="w-3 h-3 text-white" />
-            </div>
-            <span className="text-green-600 font-medium">{customer.line}</span>
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">Line</span>
+          </div>
+          <div className="col-2 text-right">
+            <span className="text-gray-700 font-bold">{customer.line}</span>
           </div>
         </div>
 
         {/* Bucket */}
-        <div className="flex justify-between items-center">
-          <span className="text-gray-600">Bucket ที่แย่ที่สุด</span>
-          <span className="text-gray-900">{customer.bucket}</span>
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">Bucket dpd</span>
+          </div>
+          <div className="col-2 text-right">
+            <span className="text-gray-700 font-bold">{customer.bucket}</span>
+          </div>
+        </div>
+
+        {/* B score */}
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">B score</span>
+          </div>
+          <div className="col-2 text-right">
+            <span className="text-gray-700 font-bold">{customer.bucket}</span>
+          </div>
         </div>
 
         {/* PDPA Consent */}
-        <div className="flex justify-between items-center">
-          <span className="text-gray-600">นโยบายความเป็นส่วนตัว</span>
-          {customer.pdpaConsent ? (
-            <span className="text-green-600 bg-green-50 px-2 py-1 rounded text-sm font-medium">
-              ผ่านขั้นตอน PDPA แล้ว
-            </span>
-          ) : (
-            <span className="text-red-600 bg-red-50 px-2 py-1 rounded text-sm font-medium">
-              ยังไม่ผ่าน PDPA
-            </span>
-          )}
+        <div className="grid grid-cols-2">
+          <div className="col-1">
+            <span className="text-gray-500">นโยบายความเป็นส่วนตัว</span>
+          </div>
+          <div className="col-2 text-right">
+            {customer.pdpaConsent ? (
+              <span className="text-green-600 bg-green-100 px-2 py-1 rounded-full font-bold">
+                ผ่านขั้นตอน PDPA แล้ว
+              </span>
+            ) : (
+              <span className="text-red-600 bg-red-100 px-2 py-1 rounded-full font-bold">
+                ยังไม่ผ่าน PDPA
+              </span>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Action Buttons */}
-      <div className="mt-6 space-y-3">
-        <button className="w-full bg-blue-50 text-blue-600 border border-blue-200 rounded-lg py-3 font-medium hover:bg-blue-100 transition-colors">
-          Privacy Notice
-        </button>
-        
-        <div className="grid grid-cols-2 gap-3">
-          <button className="bg-blue-50 text-blue-600 border border-blue-200 rounded-lg py-3 font-medium hover:bg-blue-100 transition-colors">
-            เลือก OPP ID
-          </button>
-          <button className="bg-blue-50 text-blue-600 border border-blue-200 rounded-lg py-3 font-medium hover:bg-blue-100 transition-colors">
-            ดูประวัติติดตาม
-          </button>
-        </div>
+      
       </div>
 
-      {/* Notes Section */}
-      <div className="mt-6 border-t pt-4">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <Edit className="w-4 h-4 text-blue-600" />
-            <span className="text-gray-900 font-medium">หมายเหตุ</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button className="p-1 text-gray-400 hover:text-gray-600">
-              <Edit className="w-4 h-4" />
+      <div className=''>
+        {/* Action Buttons */}
+        <div className="mt-6 space-y-3">
+          <button className="w-full text-blue-500 border border-blue-500 rounded-lg py-3 hover:bg-blue-100 transition-colors font-bold">
+            Privacy Notice
+          </button>
+          
+          <div className="grid grid-cols-2 gap-3">
+            <button className="w-full text-blue-500 border border-blue-500 rounded-lg py-3 hover:bg-blue-100 transition-colors font-bold">
+              เลือก OPP ID
             </button>
-            <button className="p-1 text-gray-400 hover:text-gray-600">
-              <ChevronDown className="w-4 h-4" />
+            <button className="w-full text-blue-500 border border-blue-500 rounded-lg py-3 hover:bg-blue-100 transition-colors font-bold">
+              ดูประวัติติดตาม
             </button>
           </div>
         </div>
-        <p className="text-gray-600 text-sm">
-          ลูกค้าต้องการยอดขั้นตั้น
-        </p>
+        {/* Notes Section */}
+        <div className="mt-6 p-4 bg-indigo-50">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <Image src="/Icon front.svg" width={25} height={25} alt="front" />
+              <span className="text-gray-700 font-bold">หมายเหตุ</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Image src="/Icon Frame.svg" width={25} height={25} alt="front" />
+              <button className="p-1 text-blue-500 hover:text-gray-600">
+                <ChevronDown className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+          <p className="text-neutral-800">
+            ลูกค้าต้องการยอดขั้นตั้น
+          </p>
+        </div>
       </div>
+      
     </div>
+    
   );
 };
 
