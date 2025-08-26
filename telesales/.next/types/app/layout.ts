@@ -1,4 +1,4 @@
-// File: /Users/mintel/Documents/ntl-teleapp/telesales/app/layout.tsx
+// File: /Users/mintel/Documents/ntl-teleapp/telesales/ntl-teleapp/telesales/app/layout.tsx
 import * as entry from '../../../app/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

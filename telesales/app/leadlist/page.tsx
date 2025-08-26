@@ -558,13 +558,13 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
           </span>
         </div>
         <div className="flex items-center space-x-2">
-          <button 
+          {/* <button 
             onClick={handleAddLead}
             className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
           >
             <PlusIcon className="w-4 h-4 mr-2" />
             เพิ่ม Lead
-          </button>
+          </button> */}
           <button 
             onClick={handleOpenLeadModal}
             className="p-2 text-blue-600 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors"
@@ -578,7 +578,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
       <div className="relative">
         {/* scroll controls */}
         <div className="absolute right-2 top-1/2 transform -translate-y-1/2 z-20 flex space-x-2">
-          <button
+          {/* <button
             aria-label="Scroll left"
             onClick={() => scrollTableLeft(300)}
             className="p-1 bg-white border rounded shadow hover:bg-gray-50"
@@ -591,7 +591,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
             className="p-1 bg-white border rounded shadow hover:bg-gray-50"
           >
             <ChevronRightIcon className="w-5 h-5" />
-          </button>
+          </button> */}
         </div>
 
         <div className="overflow-x-auto" ref={tableWrapperRef}>

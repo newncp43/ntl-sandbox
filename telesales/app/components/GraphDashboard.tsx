@@ -151,7 +151,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
           </div>
           
           {/* Chart */}
-          <div className="h-70">
+          <div className="h-69">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={chartData}

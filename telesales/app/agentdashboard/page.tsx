@@ -167,7 +167,14 @@ const AgentDashboard = () => {
                 <div className="flex justify-center items-center px-4 py-4 w-44">
                   <div className="flex flex-col items-center gap-3 p-4">
                     <div className="rounded-full">
-                      <Flame className="w-6 h-6 text-[#4F79F6]" />
+                      {/* <Flame className="w-6 h-6 text-[#4F79F6]" /> */}
+                      <Image
+                        src="/flame.svg"
+                        width={20}
+                        height={20}
+                        alt="flame icon"
+                        className="text-[#4F79F6]"
+                      />
                     </div>
                     <div className="text-center">
                       <h3 className="font-bold text-gray-800 text-sm whitespace-nowrap">Hot Lead</h3>
@@ -212,10 +219,14 @@ const AgentDashboard = () => {
               <div className="flex bg-[#F6F9FE] rounded-2xl">
                 <div className="flex justify-center items-center px-4 py-4 w-44">
                   <div className="flex flex-col items-center gap-3 p-4">
-                    <div className="rounded-full bg-[#4F79F6]">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11l5-5m0 0l5 5m-5-5v12" />
-                      </svg>
+                    <div className="rounded-full">
+                      <Image
+                        src="/inbound.svg"
+                        width={22}
+                        height={22}
+                        alt="inbound icon"
+                        className="text-white"
+                      />
                     </div>
                     <div className="text-center">
                       <h3 className="font-bold text-gray-800 text-sm whitespace-nowrap">Outbound Lead</h3>
@@ -257,10 +268,14 @@ const AgentDashboard = () => {
               <div className="flex bg-[#F6F9FE] rounded-2xl">
                 <div className="flex justify-center items-center px-4 py-4 w-44">
                   <div className="flex flex-col items-center gap-3 p-4">
-                    <div className="rounded-full bg-[#4F79F6]">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 13l-5 5m0 0l-5-5m5 5V6" />
-                      </svg>
+                      <div className="rounded-full">
+                      <Image
+                        src="/outbound.svg"
+                        width={22}
+                        height={22}
+                        alt="outbound icon"
+                        className="text-white"
+                      />
                     </div>
                     <div className="text-center">
                       <h3 className="font-bold text-gray-800 text-sm whitespace-nowrap">Inbound Lead</h3>
@@ -495,19 +510,29 @@ const AgentDashboard = () => {
           </div>
         </div>
       </div>
+      
+      {/* Combined Graph and Lead Dashboard in one container */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
-        {/* Revenue Progress */}
-        <div className="bg-white rounded-lg p-5 h-228 border-1 border-[#e8edf3] mb-4">
-          <GraphDashboard />
+        {/* Combined Container for GraphDashboard and LeadDashboard */}
+        <div className="bg-white rounded-lg p-5 h-229 border-1 border-[#e8edf3] mb-4 lg:col-span-2">
+          <div className="flex flex-col lg:flex-row gap-4 h-full">
+            {/* Left side - GraphDashboard */}
+            <div className="flex-1">
+              <GraphDashboard />
+            </div>
+            
+            {/* Vertical divider */}
+            <div className="hidden lg:block w-px bg-gray-200 self-stretch ml-2"></div>
+            
+            {/* Right side - LeadDashboard */}
+            <div className="flex-1">
+              <LeadDashboard />
+            </div>
+          </div>
         </div>
 
-        {/* Revenue Chart */}
-        <div className="bg-white rounded-lg h-228 border-1 border-[#e8edf3] mb-4">
-          <LeadDashboard />
-        </div>
-
-        {/* Activity Summary */}
-        <div className="bg-white rounded-lg h-228 border-1 border-[#e8edf3] mb-4">
+        {/* CallDashboard remains separate - smaller width */}
+        <div className="bg-white rounded-lg h-229 border-1 border-[#e8edf3] mb-4 lg:col-span-1">
           <CallDashboard />
         </div>
       </div>
