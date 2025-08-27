@@ -282,7 +282,7 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
             />
           </div>
 
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-4  gap-4">
             <InputField
               placeholder="Lead ID"
               field="customerName"

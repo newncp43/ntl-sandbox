@@ -1,4 +1,5 @@
 {
   "/agentdashboard/page": "app/agentdashboard/page.js",
-  "/leadlist/page": "app/leadlist/page.js"
+  "/leadlist/page": "app/leadlist/page.js",
+  "/agentworkspace/page": "app/agentworkspace/page.js"
 }
