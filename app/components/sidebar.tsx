@@ -40,7 +40,7 @@ const handleNavigation = (href?: string) => {
 };
 
 return (
- <div className={`w-18 bg-white border-r border-gray-200 flex flex-col py-4 ${className}`}>
+ <div className={`w-17 bg-white border-r border-gray-200 flex flex-col py-4 ${className}`}>
   {/* Logo */}
   {/* <div className="mb-8 px-4">
    <div className="flex items-center space-x-3">
@@ -67,7 +67,7 @@ return (
       onClick={() => handleNavigation(item.href)}
      >
       <Icon className="w-6 h-6 mb-1" />
-      <span className="text-xs font-medium text-center leading-tight">{item.label}</span>
+      <span className="text-[10px] font-medium text-center leading-tight">{item.label}</span>
      </div>
     );
    })}

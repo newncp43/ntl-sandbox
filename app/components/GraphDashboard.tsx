@@ -88,10 +88,10 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       {/* Monthly Summary Section */}
       <div className="bg-[#F6F9FE] rounded-lg  p-3 mb-4">
         <div className="flex justify-between items-center mb-1">
-          <h2 className="text-lg font-bold text-[#4F79F6]">
+          <h2 className="text-[16px] font-bold text-[#4F79F6]">
             ยอดของฉัน ณ เดือนนี้
           </h2>
-          <span className="text-[#00BC4E] font-bold bg-[#E5F5ED] rounded-full p-1">
+          <span className="text-[#00BC4E] text-[14px] font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0">
             {dateRange}
           </span>
         </div>
@@ -101,13 +101,13 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
           <div className="flex justify-between items-center mb-2">
             <div className="text-left">
               <span className="text-[#404954] font-bold">ยอดที่ทำได้จริง</span>
-              <div className="text-lg font-bold text-[#404954]">
+              <div className="text-[14px] font-bold text-[#404954]">
                 {formatNumber(actualAmount)}
               </div>
             </div>
             <div className="text-right">
               <span className="text-[#00BC4E] font-bold">เป้าหมาย</span>
-              <div className="text-lg font-bold text-[#00BC4E]">
+              <div className="text-[16px] font-bold text-[#00BC4E]">
                 {formatNumber(targetAmount)}
               </div>
             </div>
@@ -141,10 +141,10 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       {/* Monthly Expense Section */}
       <div className="bg-[#F6F9FE] rounded-lg  p-3 mb-4">
         <div className="flex justify-between items-center">
-          <h2 className="text-lg font-bold text-[#4F79F6]">
+          <h2 className="text-[16px] font-bold text-[#4F79F6]">
             รายได้ของฉัน ณ เดือนนี้
           </h2>
-          <span className="text-[#00BC4E] font-bold bg-[#E5F5ED] rounded-full p-1">
+          <span className="text-[#00BC4E] text-[14px]  font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0">
             {dateRange}
           </span>
         </div>
@@ -162,10 +162,10 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       {/* Quarterly Chart Section */}
       <div className="bg-[#F6F9FE] rounded-lg  p-3">
         <div className="flex justify-between items-center">
-          <h2 className="text-lg font-bold text-[#4F79F6]">
+          <h2 className="text-[16px] font-bold text-[#4F79F6]">
             รายได้ของฉัน 3 เดือนย้อนหลัง
           </h2>
-          <span className="text-[#00BC4E] font-bold bg-[#E5F5ED] rounded-full p-1">
+          <span className="text-[#00BC4E] text-[14px] font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0">
             {quarterlyDateRange}
           </span>
         </div>
