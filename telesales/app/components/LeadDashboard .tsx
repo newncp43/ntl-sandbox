@@ -209,7 +209,7 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.referPending}</div>
                 <div className="text-sm text-gray-500 mb-1">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
-                <div className="text-[12px] text-gray-400 mt-1">12,223,233 บาท</div>
+                <div className="text-xs text-gray-400 mt-1">0 บาท</div>
               </div>
             </div>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">

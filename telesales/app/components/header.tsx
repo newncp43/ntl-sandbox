@@ -37,7 +37,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
         <div className="flex items-center space-x-4">
           {/* Voice Toggle */}
           <div className="flex items-center space-x-2 bg-[#F3F6F9] px-3 py-1 rounded-full">
-            <span className="text-sm">Voice</span>
+            <span className="text-sm text-[#1B222B]">Voice</span>
             <div className="relative">
               <input 
                 type="checkbox" 
@@ -62,7 +62,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
 
           {/* Non-Voice Toggle */}
           <div className="flex items-center space-x-2 bg-[#F3F6F9] px-3 py-1 rounded-full">
-            <span className="text-sm">Non-Voice</span>
+            <span className="text-sm text-[#1B222B]">Non-Voice</span>
             <div className="relative">
               <input 
                 type="checkbox" 
@@ -87,7 +87,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
 
           {/* User Info (stacked in one column) */}
           <div className="flex flex-col items-end">
-            <span className="text-sm font-medium">พงษ์ธเนศ นามสวัสดิ์</span>
+            <span className="text-sm text-[#1B222B] font-bold">พงษ์ธเนศ นามสวัสดิ์</span>
             <span className="text-xs text-gray-500">ที่ 123/250</span>
           </div>
 

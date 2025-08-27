@@ -6,7 +6,6 @@ import {
   Line,
   XAxis,
   YAxis,
-  CartesianGrid,
   Tooltip,
   ResponsiveContainer,
   ReferenceLine,
@@ -217,14 +216,14 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
                   dataKey="name"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 14, fill: "#64748b" }}
+                  tick={{ fontSize: 14, fill: "#FD8800" , fontWeight: 'bold' }}
                 />
                 <YAxis
                   yAxisId="left"
                   orientation="left"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: "#64748b" }}
+                  tick={{ fontSize: 11, fill: "#1B222B" }}
                   domain={[0, 3500000]}
                   tickFormatter={(value) => value.toLocaleString("th-TH")}
                   ticks={[
@@ -237,7 +236,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
                   orientation="right"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: "#64748b" }}
+                  tick={{ fontSize: 11, fill: "#1B222B" }}
                   domain={[0, 70000]}
                   tickFormatter={(value) => value.toLocaleString("th-TH")}
                   ticks={[0, 10000, 20000, 30000, 40000, 50000, 60000, 70000]}
@@ -361,15 +360,15 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
           <div className="flex justify-center items-center mt-4 space-x-6 text-sm">
             <div className="flex items-center">
               <div className="w-4 h-4 bg-gradient-to-b from-[#E9EFFD] to-[#A2ADFA] rounded mr-2"></div>
-              <span>เป้าหมาย</span>
+              <span className="text-[#1B222B]">เป้าหมาย</span>
             </div>
             <div className="flex items-center">
               <div className="w-4 h-4 bg-blue-600 rounded mr-2"></div>
-              <span>ยอดที่ทำได้จริง</span>
+              <span className="text-[#1B222B]">ยอดที่ทำได้จริง</span>
             </div>
             <div className="flex items-center">
               <div className="w-4 h-4 bg-orange-500 rounded mr-2"></div>
-              <span>ค่าคอมมิชชั่น</span>
+              <span className="text-[#1B222B]">ค่าคอมมิชชั่น</span>
             </div>
           </div>
         </div>
