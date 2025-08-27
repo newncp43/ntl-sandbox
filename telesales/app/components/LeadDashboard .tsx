@@ -119,19 +119,19 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
           <div className="flex flex-col gap-2 h-full ">
             <h3 className="text-center font-medium text-gray-800 mb-2">&nbsp;</h3>
             <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center">New :</span>
+              <span className="font-medium text-sm text-center text-gray-800">New :</span>
             </div>
             <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center">Cancel/Delete<br/>(ไม่คำขอ) :</span>
+              <span className="font-medium text-sm text-center text-gray-800">Cancel/Delete<br/>(ไม่คำขอ) :</span>
             </div>
             <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center">Follow/<br/>Return :</span>
+              <span className="font-medium text-sm text-center text-gray-800">Follow/<br/>Return :</span>
             </div>
             <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center">Refer/<br/>Pending<br/>(CCS) :</span>
+              <span className="font-medium text-sm text-center text-gray-800">Refer/<br/>Pending<br/>(CCS) :</span>
             </div>
             <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center">Book/<br/>Completed :</span>
+              <span className="font-medium text-sm text-center text-gray-800">Book/<br/>Completed :</span>
             </div>
           </div>
 
@@ -140,24 +140,28 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
             <h3 className="text-center font-medium text-gray-800 mb-2">งานของฉัน</h3>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3] border border-[#e8edf3]">
               <div className="text-center">
+                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6]">{leadData.new}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">
               <div className="text-center">
+                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6] ">{leadData.cancelDelete}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">
               <div className="text-center">
+                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6] ">{leadData.followReturn}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">
               <div className="text-center">
+                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6] ">{leadData.referPending.count}</div>
                 <div className="text-sm text-gray-500 mb-1">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
@@ -166,6 +170,7 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
             </div>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">
               <div className="text-center">
+                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6] ">{leadData.bookCompleted.count}</div>
                 <div className="text-sm text-gray-500 mb-1">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
@@ -179,41 +184,41 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
             <h3 className="text-center font-medium text-gray-800 mb-2">ค่าเฉลี่ยทีม</h3>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">
               <div className="text-center">
-                <div className="text-sm text-gray-500 mb-1 bg-[#F5F5F5] rounded-full">JBJB</div>
+                 <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.new}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">
               <div className="text-center">
-                <div className="text-sm text-gray-500 mb-1 bg-[#F5F5F5] rounded-full">JBJB</div>
+                 <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.cancelDelete}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">
               <div className="text-center">
-                <div className="text-sm text-gray-500 mb-1 bg-[#F5F5F5] rounded-full">JBJB</div>
+                 <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.followReturn}</div>
                 <div className="text-sm text-gray-500">รายการ</div>
               </div>
             </div>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">
               <div className="text-center">
-                <div className="text-sm text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
+                 <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.referPending}</div>
                 <div className="text-sm text-gray-500 mb-1">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
-                <div className="text-xs text-gray-400 mt-1">0 บาท</div>
+                <div className="text-[12px] text-gray-400 mt-1">12,223,233 บาท</div>
               </div>
             </div>
             <div className="bg-white rounded-lg p-6 flex justify-center items-center h-31 resize border border-[#e8edf3]">
               <div className="text-center">
-                <div className="text-sm text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
+                <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
                 <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.bookCompleted}</div>
                 <div className="text-sm text-gray-500 mb-1">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
-                <div className="text-xs text-gray-400 mt-1">0 บาท</div>
+                <div className="text-[12px] text-gray-400 mt-1">12,223,233 บาท</div>
               </div>
             </div>
           </div>

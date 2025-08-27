@@ -58,12 +58,12 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
       {/* Header */}
       <div className="flex items-center gap-2 w-full mt-2">
         <span className="text-[#4F79F6] text-lg font-bold">เวลาทำงานของฉัน ณ วันที่</span>
-        <span className="text-green-500 text-sm font-bold rounded-full bg-[#E5F5ED] p-1">{date}</span>
-        <span className="text-gray-500 text-xs align-text-end">(ข้อมูลอัปเดต ณ เวลา 08:00) </span>
+        <span className="text-green-500 text-sm font-bold rounded-full bg-[#E5F5ED] px-2.5">{date}</span>
+        <span className="text-gray-500 text-xs ml-auto">(ข้อมูลอัปเดต ณ เวลา 08:00) </span>
       </div>
 
       {/* Top Status Cards */}
-      <div className="flex gap-4 w-full mt-4 mb-6">
+      <div className="flex gap-4 w-full mt-4 mb-3">
         <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-30 text-center overflow-hidden border border-[#e8edf3]">
           <div className="pt-4 pb-2 px-4 w-full bg-[#F5F5F5] rounded-t-lg">
             <span className="text-[#404954] font-semibold text-sm ">Not Ready</span>
@@ -80,7 +80,7 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
           <div className="w-full border-t border-[#F5F5F5]"></div>
           <div className="pt-2 pb-4 px-4 w-full space-y-1 bg-white">
             <span className="text-[#4F79F6] text-sm font-bold block bg-blue-100 rounded-lg mx-8">100%</span>
-            <span className="text-[#808A99] text-2xl font-bold block">{notReadyTime}</span>
+            <span className="text-[#808A99] text-2xl font-bold block">{handlingNewTime}</span>
           </div>
         </div>
          <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-30 text-center overflow-hidden border border-[#e8edf3]">
@@ -90,40 +90,40 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
           <div className="w-full border-t border-[#F5F5F5]"></div>
           <div className="pt-2 pb-4 px-4 w-full space-y-1 bg-white ">
             <span className="text-[#4F79F6] text-sm font-bold block bg-blue-100 rounded-lg mx-8">100%</span>
-            <span className="text-[#808A99] text-2xl font-bold block">{notReadyTime}</span>
+            <span className="text-[#808A99] text-2xl font-bold block">{handlingFollowTime}</span>
           </div>
         </div>
       </div>
       {/* Metrics Grid */}
-      <div className="flex flex-col w-full mt-6">
+      <div className="flex flex-col w-full">
         {metrics.map((metric, index) => (
-          <div key={index} className="flex items-center gap-4 w-full bg-[#F6F9FE] p-4 rounded-lg mb-4">
+          <div key={index} className="flex items-center gap-4 w-full bg-[#F6F9FE] p-4 rounded-lg mb-3">
             {/* Label */}
             <div className="w-13 text-[#404954] font-medium text-right">
               {metric.label} :
             </div>
             {/* New Column */}
-            <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-30 text-center overflow-hidden">
-          <div className="p-2 w-full bg-[#F5F5F5] rounded-t-lg border border-b-0 border-[#e8edf3]">
-            <span className="text-[#404954] font-semibold text-sm ">Talk New</span>
-          </div>
-          <div className="w-full border-t border-[#F5F5F5]"></div>
-          <div className="p-2 w-full space-y-1 bg-white rounded-b-lg border border-[#e8edf3]">
-            <span className="text-[#4F79F6] text-sm font-bold block bg-blue-100 rounded-lg mx-14">100%</span>
-            <span className="text-[#808A99] text-2xl font-bold block">{notReadyTime}</span>
-          </div>
-        </div>
+            <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-32 text-center overflow-hidden">
+              <div className="p-2 w-full bg-[#F5F5F5] rounded-t-lg border border-b-0 border-[#e8edf3]">
+                <span className="text-[#404954] font-semibold text-sm ">{metric.label} New</span>
+              </div>
+              <div className="w-full border-t border-[#F5F5F5]"></div>
+              <div className="p-2 w-full space-y-1 bg-white rounded-b-lg border border-[#e8edf3]">
+                <span className="text-[#4F79F6] text-sm font-bold block bg-blue-100 rounded-lg mx-14">{metric.newPercentage}%</span>
+                <span className="text-[#808A99] text-2xl font-bold block">{metric.newTime}</span>
+              </div>
+            </div>
             {/* Follow Column */}
             <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-30 text-center overflow-hidden">
-          <div className="p-2 w-full bg-[#F5F5F5] rounded-t-lg border border-b-0 border-[#e8edf3]">
-            <span className="text-[#404954] font-semibold text-sm ">Not Ready</span>
-          </div>
-          <div className="w-full border-t border-[#F5F5F5]"></div>
-          <div className="p-2 w-full space-y-1 bg-white rounded-b-lg border border-[#e8edf3]">
-            <span className="text-[#4F79F6] text-sm font-bold block bg-blue-100 rounded-lg mx-14">100%</span>
-            <span className="text-[#808A99] text-2xl font-bold block">{notReadyTime}</span>
-          </div>
-        </div>
+              <div className="p-2 w-full bg-[#F5F5F5] rounded-t-lg border border-b-0 border-[#e8edf3]">
+                <span className="text-[#404954] font-semibold text-sm ">{metric.label} Follow</span>
+              </div>
+              <div className="w-full border-t border-[#F5F5F5]"></div>
+              <div className="p-2 w-full space-y-1 bg-white rounded-b-lg border border-[#e8edf3]">
+                <span className="text-[#4F79F6] text-sm font-bold block bg-blue-100 rounded-lg mx-14">{metric.followPercentage}%</span>
+                <span className="text-[#808A99] text-2xl font-bold block">{metric.followTime}</span>
+              </div>
+            </div>
           </div>
         ))}
       </div>

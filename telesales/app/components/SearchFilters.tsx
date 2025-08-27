@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
 import { X as XIcon } from 'lucide-react';
-
+import Image from "next/image";
 export interface FilterData {
   status: string;
   region: string;
@@ -85,7 +85,7 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
       <select
         value={filters[field]}
         onChange={(e) => handleInputChange(field, e.target.value)}
-        className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md bg-white text-gray-700 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 appearance-none bg-dropdown-arrow bg-no-repeat bg-right pr-8"
+        className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md bg-white text-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 appearance-none bg-dropdown-arrow bg-no-repeat bg-right pr-8"
         style={{
           backgroundImage: `url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e")`,
           backgroundSize: '20px',
@@ -140,7 +140,7 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
   }) => (
     <div className="flex-1 min-w-0 relative">
       {icon && (
-        <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+        <div className="absolute left-3 top-1/2 transform text-black">
           {icon}
         </div>
       )}
@@ -149,7 +149,7 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
         placeholder={placeholder}
         value={filters[field]}
         onChange={(e) => handleInputChange(field, e.target.value)}
-        className={`w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 ${
+        className={`w-full px-3 py-2 text-sm border border-gray-300 text-gray-400 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 ${
           icon ? 'pl-10' : ''
         }`}
       />
@@ -165,51 +165,81 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
 
 
       {/* panel */}
-      <div className="relative z-10 w-full max-w-6xl bg-white rounded-2xl shadow-xl overflow-auto max-h-[90vh]">
+      <div className="relative z-10 w-full max-w-6xl bg-white rounded-lg border overflow-auto max-h-[90vh]">
         {/* header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b">
-          <h3 className="text-lg font-semibold">ฟิลเตอร์ขั้นสูง</h3>
-          <button
-            aria-label="Close advanced filters"
-            onClick={onClose}
-            className="p-2 rounded hover:bg-gray-100"
-          >
-            <XIcon size={18} />
-          </button>
+        <div className="flex items-center justify-between px-6 py-4 ">
+          <h3 className="text-lg font-semibold text-black">ตัวกรอง</h3>
+          <button className="btn btn-outline btn-accent px-8"> <Image
+            src="/clear.svg"
+            alt="Clear"
+            width={16}
+            height={16}
+          />เคลียร์</button>
         </div>
-
+  
         {/* body */}
         <div className="p-6 space-y-4">
-          {/* Row 1 */}
+          {/* Row 1 - Full width components */}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="w-full">
+              <DatePickerField
+                placeholder="ตำบล"
+                field="district"
+                icon={<Calendar size={16} />}
+              />
+            </div>
+
+            <div className="w-full">
+              <DatePickerField
+                placeholder="คิง"
+                field="region"
+                icon={<Calendar size={16} />}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="select-floating w-full bg-white border-[#e8edf3]">
+              <select className="select bg-white " aria-label="Select floating label" id="selectFloating">
+                <option>มาริษา ครับผม</option>
+                <option>The Shawshank Redemption</option>
+                <option>Pulp Fiction</option>
+                <option>The Dark Knight</option>
+                <option>List</option>
+              </select>
+              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectFloating">Agent name</label>
+            </div>
+
+            <div className="select-floating w-full bg-white">
+              <select className="select bg-white" aria-label="Select floating label" id="selectFloating">
+                <option>JBJB</option>
+                <option>The Shawshank Redemption</option>
+                <option>Pulp Fiction</option>
+                <option>The Dark Knight</option>
+                <option>List</option>
+              </select>
+              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectFloating">Team</label>
+            </div>
+          </div>
+
+          {/* Row 2 - Other components in flex layout */}
           <div className="flex flex-wrap gap-4">
             <DropdownField
-              label="สถานะ Opportunity"
-              field="status"
-              options={["New", "In Progress", "Qualified", "Closed Won", "Closed Lost"]}
-            />
-
-            <DatePickerField
-              placeholder="ตำบล"
-              field="district"
-              icon={<Calendar size={16} />}
-            />
-
-            <DatePickerField
-              placeholder="คิง"
-              field="region"
-              icon={<Calendar size={16} />}
-            />
-
-            <DropdownField
-              label="ช่องทาง"
+              label="สถานะ"
               field="province"
               options={["Online", "Walk-in", "Referral", "Telemarketing", "Event"]}
             />
 
             <DropdownField
-              label="ประเภทหลักประกัน"
+              label="ช่องทาง"
               field="subdistrict"
               options={["ประกันชีวิต", "ประกันวินาศภัย", "ประกันสุขภาพ", "ประกันอุบัติเหตุ"]}
+            />
+
+            <DropdownField
+              label="ประเภทหลักประกัน"
+              field="leadGroup"
+              options={["Group A", "Group B", "Group C", "VIP"]}
             />
 
             <DropdownField
@@ -219,45 +249,9 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
             />
           </div>
 
-          {/* Row 2 */}
-          <div className="flex flex-wrap gap-4">
-            <DropdownField
-              label="Hot Lead"
-              field="hotLead"
-              options={["Yes", "No"]}
-            />
-            <InputField
-              placeholder="Lead ID"
-              field="leadId"
-            />
-            <InputField
-              placeholder="OPP ID"
-              field="oppId"
-            />
-            <DropdownField
-              label="PIN"
-              field="pin"
-              options={["Active", "Inactive", "Pending"]}
-            />
-            <DropdownField
-              label="Agent name"
-              field="agentName"
-              options={["Agent 1", "Agent 2", "Agent 3", "Agent 4"]}
-            />
-            <DropdownField
-              label="Team"
-              field="team"
-              options={["Team A", "Team B", "Team C", "Team D"]}
-            />
-          </div>
-
           {/* Row 3 */}
           <div className="flex flex-wrap gap-4">
-            <InputField
-              placeholder="เลขบัตรประชาชน/เลขนิติบุคคล"
-              field="customerPhone"
-            />
-            <InputField
+           <InputField
               placeholder="ชื่อ"
               field="customerName"
             />
@@ -265,28 +259,53 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
               placeholder="นามสกุล"
               field="customerEmail"
             />
-            <InputField
+          </div>
+
+          {/* Row 4 */}
+          <div className="flex flex-wrap gap-4">
+             <InputField
               placeholder="ทะเบียนรถ/เลขที่โฉนด"
               field="productType"
             />
             <InputField
-              placeholder="ทะเบียนรถ/เลขที่โฉนด"
-              field="productCategory"
+              placeholder="หมวดอักษร"
+              field="customerName"
             />
+            <InputField
+              placeholder="เลขทะเบียนรถ/เลขที่โฉนด"
+              field="customerEmail"
+            />
+             <DropdownField
+              label="จังหวัด"
+              field="province"
+              options={["Group A", "Group B", "Group C", "VIP"]}
+            />
+          </div>
+
+          <div className="grid grid-cols-4 gap-4">
+            <InputField
+              placeholder="Lead ID"
+              field="customerName"
+            />
+            <InputField
+              placeholder="OPP ID"
+              field="customerEmail"
+            />
+            <DropdownField
+              label="Hot Lead"
+              field="hotLead"
+              options={["ใช่", "ไม่ใช่"]}
+            />
+            <div></div>
           </div>
         </div>
 
         {/* footer */}
-        <div className="flex items-center justify-end px-6 py-4 border-t space-x-3">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 border rounded-md text-sm"
-          >
-            ยกเลิก
-          </button>
+        <div className="flex items-center justify-center px-6 py-4 space-x-3">
+          <button className="btn btn-outline btn-accent px-8" onClick={onClose}>ยกเลิก</button>
           <button
             onClick={() => onApply(filters)}
-            className="px-4 py-2 bg-blue-600 text-white rounded-md text-sm"
+            className="btn btn-accent text-white px-10"
           >
             ยืนยัน
           </button>

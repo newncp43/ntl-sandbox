@@ -1,5 +1,4 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
   "/leadlist/page": "app/leadlist/page.js",
   "/agentdashboard/page": "app/agentdashboard/page.js"
 }

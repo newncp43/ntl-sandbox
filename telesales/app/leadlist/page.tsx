@@ -599,7 +599,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <div className="flex items-center cursor-pointer" onClick={() => handleSort('slaTimer')}>
+                  <div className="flex items-center cursor-pointer justify-center" onClick={() => handleSort('slaTimer')}>
                     เวลา คงเหลือ
                     {renderSortIcon('slaTimer')}
                   </div>
