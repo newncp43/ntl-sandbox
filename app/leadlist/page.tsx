@@ -571,9 +571,9 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
 
         {/* Filters Section (inputs bind to input states, not applied filters) */}
         <div className="px-6 py-4 border-gray-200">
-          <div className="grid grid-cols-12 gap-4 mb-4 items-stretch"> {/* <-- items-stretch */}
+          <div className="grid grid-cols-12 mb-4 items-stretch"> {/* <-- items-stretch */}
             {/* RangePicker column with vertical border (md and up) */}
-            <div className="col-span-12 md:col-span-6 flex items-center min-w-0 bg-white border-[#e8edf3] rounded px-2 py-0 md:pr-6 md:border-r md:border-gray-200 h-full">
+            <div className="col-span-12 md:col-span-6 flex items-center min-w-0 bg-white border-[#e8edf3] rounded px-2 py-0 md:pr-4 md:border-r md:border-gray-200 h-full">
               <span className="block text-sm font-medium text-gray-700 whitespace-nowrap truncate mr-2">
                 Opportunity ของวันที่ที่ Assign :
               </span>
@@ -626,7 +626,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
 
       {/* Actions Bar */}
       <div className="px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center">
           <h2 className="text-lg font-semibold">รายการค้นหา</h2>
           <span className="text-sm text-gray-600">
             ผลการค้นหา{" "}
