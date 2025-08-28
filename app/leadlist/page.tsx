@@ -1,7 +1,7 @@
-'use client';
-import React, { useState, useMemo, useRef } from 'react';
-import { 
-  FunnelIcon, 
+"use client";
+import React, { useState, useMemo, useRef } from "react";
+import {
+  FunnelIcon,
   PlusIcon,
   ArrowUpIcon,
   ArrowDownIcon,
@@ -10,29 +10,34 @@ import {
   UserIcon,
   EyeIcon,
   ChevronLeftIcon,
-  ChevronRightIcon
-} from '@heroicons/react/24/outline';
-import LeadModal from '../components/LeadModal';
-import EmployeeModal from '../components/EmployeeModal';
-import SearchFiltersModal from '../components/SearchFilters';
-import Link from 'next/link';
+  ChevronRightIcon,
+} from "@heroicons/react/24/outline";
+import LeadModal from "../components/LeadModal";
+import EmployeeModal from "../components/EmployeeModal";
+import SearchFiltersModal from "../components/SearchFilters";
+import Link from "next/link";
+import Breadcrumb from "../components/breadcrumb";
+import { DatePicker, Space, TimePicker, TimeRangePickerProps } from "antd";
+import dayjs, { Dayjs } from "dayjs";
+import dayTh from "dayjs/locale/th";
+import th from "antd/es/date-picker/locale/th_TH";
 
 interface Lead {
   id: string;
   slaTimer: string;
-  slaStatus: 'hot' | 'normal' | 'cold';
+  slaStatus: "hot" | "normal" | "cold";
   status: string;
   oppId: string;
   leadId: string;
   campaign: string;
   leadGroup: string;
-  rating: number; 
+  rating: number;
   customerName: string;
   province: string;
   channel: string;
   assignedDate: string;
   followUpDate: string;
-  ageFromModify: string; 
+  ageFromModify: string;
   leadExpiredDate: string;
   hotLead: boolean;
   agentName: string;
@@ -55,212 +60,269 @@ interface LeadListProps {
   className?: string;
 }
 
-const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
-  const [sortField, setSortField] = useState<string>('');
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+type BreadcrumbItem = {
+  label: string;
+  href?: string;
+  isActive?: boolean;
+};
+
+const breadcrumbItems: BreadcrumbItem[] = [
+  { label: "หน้าหลัก", href: "/" },
+  { label: "Dashboard", href: "/agentdashboard" },
+];
+
+const { RangePicker } = DatePicker;
+
+const buddhistLocale: typeof th = {
+  ...th,
+  lang: {
+    ...th.lang,
+    fieldDateFormat: "BBBB-MM-DD",
+    fieldDateTimeFormat: "BBBB-MM-DD HH:mm:ss",
+    yearFormat: "BBBB",
+    cellYearFormat: "BBBB",
+  },
+};
+
+const handleRangeChange = (
+  dates: null | (Dayjs | null)[],
+  dateStrings: string[]
+) => {
+  if (dates) {
+    console.log("Range from:", dates[0], "to:", dates[1]);
+    console.log("Range strings:", dateStrings);
+  } else {
+    console.log("Range cleared");
+  }
+};
+
+const rangePresets: TimeRangePickerProps["presets"] = [
+  { label: "Last 7 Days", value: [dayjs().add(-7, "d"), dayjs()] },
+  { label: "Last 14 Days", value: [dayjs().add(-14, "d"), dayjs()] },
+  { label: "Last 30 Days", value: [dayjs().add(-30, "d"), dayjs()] },
+  { label: "Last 90 Days", value: [dayjs().add(-90, "d"), dayjs()] },
+];
+
+const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
+  const [sortField, setSortField] = useState<string>("");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
   const [showModal, setShowModal] = useState(false);
   const [showLeadModal, setShowLeadModal] = useState(false);
   const [showEmployeeModal, setShowEmployeeModal] = useState(false);
 
   // --- input states (what user types / visible inputs) ---
-  const [dateFrom, setDateFrom] = useState<string>('');
-  const [dateTo, setDateTo] = useState<string>('');
-  const [agentNameFilter, setAgentNameFilter] = useState<string>('');
-  const [teamFilter, setTeamFilter] = useState<string>('');
+  const [dateFrom, setDateFrom] = useState<string>("");
+  const [dateTo, setDateTo] = useState<string>("");
+  const [agentNameFilter, setAgentNameFilter] = useState<string>("");
+  const [teamFilter, setTeamFilter] = useState<string>("");
 
   // --- applied filters (used by the table) ---
-  const [appliedDateFrom, setAppliedDateFrom] = useState<string>('');
-  const [appliedDateTo, setAppliedDateTo] = useState<string>('');
-  const [appliedAgentName, setAppliedAgentName] = useState<string>('');
-  const [appliedTeam, setAppliedTeam] = useState<string>('');
+  const [appliedDateFrom, setAppliedDateFrom] = useState<string>("");
+  const [appliedDateTo, setAppliedDateTo] = useState<string>("");
+  const [appliedAgentName, setAppliedAgentName] = useState<string>("");
+  const [appliedTeam, setAppliedTeam] = useState<string>("");
 
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [selectedLeads, setSelectedLeads] = useState<LeadResult[]>([]);
-  
+
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(10);
   const tableWrapperRef = useRef<HTMLDivElement | null>(null);
 
   const baseLeads: Lead[] = [
     {
-      id: '1',
-      slaTimer: '00:01',
-      slaStatus: 'hot',
-      status: 'ใหม่',
-      oppId: 'OPPID1234567890123456',
-      leadId: 'LID-0001',
-      campaign: 'Campaign A',
-      leadGroup: 'Hot',
+      id: "1",
+      slaTimer: "00:01",
+      slaStatus: "hot",
+      status: "ใหม่",
+      oppId: "OPPID1234567890123456",
+      leadId: "LID-0001",
+      campaign: "Campaign A",
+      leadGroup: "Hot",
       rating: 5,
-      customerName: 'นายสมพร แสงสี',
-      province: 'กรุงเทพ',
-      channel: 'Digital',
-      assignedDate: '03/02/2025 14:30',
-      followUpDate: '18/03/2568 10:00',
-      ageFromModify: '20 วัน',
-      leadExpiredDate: '18/04/2568',
+      customerName: "นายสมพร แสงสี",
+      province: "กรุงเทพ",
+      channel: "Digital",
+      assignedDate: "03/02/2025 14:30",
+      followUpDate: "18/03/2568 10:00",
+      ageFromModify: "20 วัน",
+      leadExpiredDate: "18/04/2568",
       hotLead: true,
-      agentName: 'ศุภกิจ ประสานงาน',
-      team: 'GL เลขานุการ (แนบ)'
+      agentName: "ศุภกิจ ประสานงาน",
+      team: "GL เลขานุการ (แนบ)",
     },
     {
-      id: '2',
-      slaTimer: '',
-      slaStatus: 'normal',
-      status: 'ติดต่อ',
-      oppId: 'OPPID1234567890123457',
-      leadId: 'LID-0002',
-      campaign: 'Campaign B',
-      leadGroup: 'Warm',
+      id: "2",
+      slaTimer: "",
+      slaStatus: "normal",
+      status: "ติดต่อ",
+      oppId: "OPPID1234567890123457",
+      leadId: "LID-0002",
+      campaign: "Campaign B",
+      leadGroup: "Warm",
       rating: 4,
-      customerName: 'นางสาวสมใจ ดีใจ',
-      province: 'ชลบุรี',
-      channel: 'Partner',
-      assignedDate: '03/02/2025 14:30',
-      followUpDate: '18/03/2568 10:00',
-      ageFromModify: '20 วัน',
-      leadExpiredDate: '25/04/2568',
+      customerName: "นางสาวสมใจ ดีใจ",
+      province: "ชลบุรี",
+      channel: "Partner",
+      assignedDate: "03/02/2025 14:30",
+      followUpDate: "18/03/2568 10:00",
+      ageFromModify: "20 วัน",
+      leadExpiredDate: "25/04/2568",
       hotLead: false,
-      agentName: 'วิไล สุขสันต์',
-      team: 'GL เลขานุการ (แนบ)'
+      agentName: "วิไล สุขสันต์",
+      team: "GL เลขานุการ (แนบ)",
     },
     {
-      id: '3',
-      slaTimer: '',
-      slaStatus: 'cold',
-      status: 'ยกเลิก',
-      oppId: 'OPPID1234567890123458',
-      leadId: 'LID-0003',
-      campaign: 'Campaign C',
-      leadGroup: 'Cold',
+      id: "3",
+      slaTimer: "",
+      slaStatus: "cold",
+      status: "ยกเลิก",
+      oppId: "OPPID1234567890123458",
+      leadId: "LID-0003",
+      campaign: "Campaign C",
+      leadGroup: "Cold",
       rating: 2,
-      customerName: 'นายธนา ร่วมสุข',
-      province: 'เชียงใหม่',
-      channel: 'Digital',
-      assignedDate: '05/02/2025 14:30',
-      followUpDate: '15/03/2568 10:00',
-      ageFromModify: '60 วัน',
-      leadExpiredDate: '15/04/2568',
+      customerName: "นายธนา ร่วมสุข",
+      province: "เชียงใหม่",
+      channel: "Digital",
+      assignedDate: "05/02/2025 14:30",
+      followUpDate: "15/03/2568 10:00",
+      ageFromModify: "60 วัน",
+      leadExpiredDate: "15/04/2568",
       hotLead: false,
-      agentName: 'สมชาย วิจิตร',
-      team: 'Sales Team A'
+      agentName: "สมชาย วิจิตร",
+      team: "Sales Team A",
     },
     {
-      id: '4',
-      slaTimer: '20:00',
-      slaStatus: 'normal',
-      status: 'ใหม่',
-      oppId: 'OPPID1234567890123459',
-      leadId: 'LID-0004',
-      campaign: 'Campaign A',
-      leadGroup: 'Warm',
+      id: "4",
+      slaTimer: "20:00",
+      slaStatus: "normal",
+      status: "ใหม่",
+      oppId: "OPPID1234567890123459",
+      leadId: "LID-0004",
+      campaign: "Campaign A",
+      leadGroup: "Warm",
       rating: 3,
-      customerName: 'นางสาวบุษร ประหยัดดวง',
-      province: 'ภูเก็ต',
-      channel: 'BAY',
-      assignedDate: '07/02/2025 14:30',
-      followUpDate: '22/03/2568 10:00',
-      ageFromModify: '60 วัน',
-      leadExpiredDate: '22/04/2568',
+      customerName: "นางสาวบุษร ประหยัดดวง",
+      province: "ภูเก็ต",
+      channel: "BAY",
+      assignedDate: "07/02/2025 14:30",
+      followUpDate: "22/03/2568 10:00",
+      ageFromModify: "60 วัน",
+      leadExpiredDate: "22/04/2568",
       hotLead: true,
-      agentName: 'ศุภกิจ ประสานงาน',
-      team: 'Sales Team B'
+      agentName: "ศุภกิจ ประสานงาน",
+      team: "Sales Team B",
     },
     {
-      id: '5',
-      slaTimer: '20:01',
-      slaStatus: 'normal',
-      status: 'ระหว่างดำเนินการ',
-      oppId: 'OPPID1234567890123460',
-      leadId: 'LID-0005',
-      campaign: 'Campaign D',
-      leadGroup: 'Hot',
+      id: "5",
+      slaTimer: "20:01",
+      slaStatus: "normal",
+      status: "ระหว่างดำเนินการ",
+      oppId: "OPPID1234567890123460",
+      leadId: "LID-0005",
+      campaign: "Campaign D",
+      leadGroup: "Hot",
       rating: 5,
-      customerName: 'นางสาวธรรม สมบูรณ์',
-      province: 'นครราชสีมา',
-      channel: 'Internal',
-      assignedDate: '12/02/2025 14:30',
-      followUpDate: '25/03/2568 10:00',
-      ageFromModify: '60 วัน',
-      leadExpiredDate: '30/04/2568',
+      customerName: "นางสาวธรรม สมบูรณ์",
+      province: "นครราชสีมา",
+      channel: "Internal",
+      assignedDate: "12/02/2025 14:30",
+      followUpDate: "25/03/2568 10:00",
+      ageFromModify: "60 วัน",
+      leadExpiredDate: "30/04/2568",
       hotLead: true,
-      agentName: 'วิไล สุขสันต์',
-      team: 'GL เลขานุการ (แนบ)'
+      agentName: "วิไล สุขสันต์",
+      team: "GL เลขานุการ (แนบ)",
     },
     {
-      id: '6',
-      slaTimer: '30:00',
-      slaStatus: 'hot',
-      status: 'สร้างรายงานแล้ว',
-      oppId: 'OPPID1234567890123461',
-      leadId: 'LID-0006',
-      campaign: 'Campaign B',
-      leadGroup: 'Hot',
+      id: "6",
+      slaTimer: "30:00",
+      slaStatus: "hot",
+      status: "สร้างรายงานแล้ว",
+      oppId: "OPPID1234567890123461",
+      leadId: "LID-0006",
+      campaign: "Campaign B",
+      leadGroup: "Hot",
       rating: 4,
-      customerName: 'นายอนันต์ สุขดี',
-      province: 'กรุงเทพ',
-      channel: 'TOPUP',
-      assignedDate: '14/02/2025 14:30',
-      followUpDate: '26/03/2568 10:00',
-      ageFromModify: '60 วัน',
-      leadExpiredDate: '01/05/2568',
+      customerName: "นายอนันต์ สุขดี",
+      province: "กรุงเทพ",
+      channel: "TOPUP",
+      assignedDate: "14/02/2025 14:30",
+      followUpDate: "26/03/2568 10:00",
+      ageFromModify: "60 วัน",
+      leadExpiredDate: "01/05/2568",
       hotLead: true,
-      agentName: 'สมชาย วิจิตร',
-      team: 'Sales Team A'
+      agentName: "สมชาย วิจิตร",
+      team: "Sales Team A",
     },
     {
-      id: '7',
-      slaTimer: '00:00',
-      slaStatus: 'hot',
-      status: 'หมดอายุ',
-      oppId: 'OPPID1234567890123462',
-      leadId: 'LID-0007',
-      campaign: 'Campaign C',
-      leadGroup: 'Cold',
+      id: "7",
+      slaTimer: "00:00",
+      slaStatus: "hot",
+      status: "หมดอายุ",
+      oppId: "OPPID1234567890123462",
+      leadId: "LID-0007",
+      campaign: "Campaign C",
+      leadGroup: "Cold",
       rating: 1,
-      customerName: 'นางสาววิมาน สุวรรณ',
-      province: 'สงขลา',
-      channel: 'Partner',
-      assignedDate: '17/02/2025 14:30',
-      followUpDate: '28/03/2568 10:00',
-      ageFromModify: '60 วัน',
-      leadExpiredDate: '28/04/2568',
+      customerName: "นางสาววิมาน สุวรรณ",
+      province: "สงขลา",
+      channel: "Partner",
+      assignedDate: "17/02/2025 14:30",
+      followUpDate: "28/03/2568 10:00",
+      ageFromModify: "60 วัน",
+      leadExpiredDate: "28/04/2568",
       hotLead: false,
-      agentName: 'มานะ ทำดี',
-      team: 'Sales Team B'
-    }
+      agentName: "มานะ ทำดี",
+      team: "Sales Team B",
+    },
   ];
 
   const extra = Array.from({ length: 50 }, (_, i) => ({
     id: `${i + 8}`,
-    slaTimer: i % 3 === 0 ? '15:00' : i % 3 === 1 ? '30:00' : '',
-    slaStatus: (i % 3 === 0 ? 'hot' : i % 3 === 1 ? 'normal' : 'cold') as 'hot' | 'normal' | 'cold',
-    status: ['ใหม่', 'ติดต่อ', 'ยกเลิก'][i % 4],
+    slaTimer: i % 3 === 0 ? "15:00" : i % 3 === 1 ? "30:00" : "",
+    slaStatus: (i % 3 === 0 ? "hot" : i % 3 === 1 ? "normal" : "cold") as
+      | "hot"
+      | "normal"
+      | "cold",
+    status: ["ใหม่", "ติดต่อ", "ยกเลิก"][i % 4],
     oppId: `OPPID123456789012${(3463 + i).toString()}`,
-    leadId: `LID-${(i + 8).toString().padStart(4, '0')}`,
-    campaign: ['Campaign A','Campaign B','Campaign C','Campaign D'][i % 4],
-    leadGroup: ['Hot','Warm','Cold'][i % 3],
+    leadId: `LID-${(i + 8).toString().padStart(4, "0")}`,
+    campaign: ["Campaign A", "Campaign B", "Campaign C", "Campaign D"][i % 4],
+    leadGroup: ["Hot", "Warm", "Cold"][i % 3],
     rating: (i % 5) + 1,
     customerName: `ลูกค้า${i + 8} ทดสอบ`,
-    province: ['กรุงเทพ', 'ชลบุรี', 'เชียงใหม่', 'ภูเก็ต'][i % 4],
-    channel: ['Digital', 'Partner', 'BAY', 'Internal'][i % 4],
-    assignedDate: '20/02/2025 14:30',
-    followUpDate: '25/03/2568 10:00',
+    province: ["กรุงเทพ", "ชลบุรี", "เชียงใหม่", "ภูเก็ต"][i % 4],
+    channel: ["Digital", "Partner", "BAY", "Internal"][i % 4],
+    assignedDate: "20/02/2025 14:30",
+    followUpDate: "25/03/2568 10:00",
     ageFromModify: `${20 + (i % 50)} วัน`,
     leadExpiredDate: `0${(i % 30) + 1}/04/2568`,
     hotLead: i % 4 === 0,
-    agentName: ['ศุภกิจ ประสานงาน', 'วิไล สุขสันต์', 'สมชาย วิจิตร', 'มานะ ทำดี'][i % 4],
-    team: ['GL เลขานุการ (แนบ)', 'Sales Team A', 'Sales Team B'][i % 3]
+    agentName: [
+      "ศุภกิจ ประสานงาน",
+      "วิไล สุขสันต์",
+      "สมชาย วิจิตร",
+      "มานะ ทำดี",
+    ][i % 4],
+    team: ["GL เลขานุการ (แนบ)", "Sales Team A", "Sales Team B"][i % 3],
   }));
 
   const allLeads: Lead[] = [...baseLeads, ...extra];
 
   const filteredLeads = useMemo(() => {
-    let result = allLeads.filter(lead => {
-      if (appliedAgentName && !lead.agentName.toLowerCase().includes(appliedAgentName.toLowerCase())) {
+    let result = allLeads.filter((lead) => {
+      if (
+        appliedAgentName &&
+        !lead.agentName.toLowerCase().includes(appliedAgentName.toLowerCase())
+      ) {
         return false;
       }
-      if (appliedTeam && !lead.team.toLowerCase().includes(appliedTeam.toLowerCase())) {
+      if (
+        appliedTeam &&
+        !lead.team.toLowerCase().includes(appliedTeam.toLowerCase())
+      ) {
         return false;
       }
       if (appliedDateFrom || appliedDateTo) {
@@ -275,23 +337,31 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
         const av = a[sortField];
         const bv = b[sortField];
         if (av == null && bv == null) return 0;
-        if (av == null) return sortDirection === 'asc' ? -1 : 1;
-        if (bv == null) return sortDirection === 'asc' ? 1 : -1;
+        if (av == null) return sortDirection === "asc" ? -1 : 1;
+        if (bv == null) return sortDirection === "asc" ? 1 : -1;
 
-        if (typeof av === 'number' && typeof bv === 'number') {
-          return sortDirection === 'asc' ? av - bv : bv - av;
+        if (typeof av === "number" && typeof bv === "number") {
+          return sortDirection === "asc" ? av - bv : bv - av;
         }
 
         const aStr = String(av).toLowerCase();
         const bStr = String(bv).toLowerCase();
-        if (aStr < bStr) return sortDirection === 'asc' ? -1 : 1;
-        if (aStr > bStr) return sortDirection === 'asc' ? 1 : -1;
+        if (aStr < bStr) return sortDirection === "asc" ? -1 : 1;
+        if (aStr > bStr) return sortDirection === "asc" ? 1 : -1;
         return 0;
       });
     }
 
     return result;
-  }, [appliedAgentName, appliedTeam, appliedDateFrom, appliedDateTo, allLeads, sortField, sortDirection]);
+  }, [
+    appliedAgentName,
+    appliedTeam,
+    appliedDateFrom,
+    appliedDateTo,
+    allLeads,
+    sortField,
+    sortDirection,
+  ]);
 
   const totalPages = Math.ceil(filteredLeads.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -314,7 +384,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
 
   const handleItemsPerPageChange = (newItemsPerPage: number) => {
     setItemsPerPage(newItemsPerPage);
-    setCurrentPage(1); 
+    setCurrentPage(1);
   };
 
   const handleSearch = () => {
@@ -322,28 +392,28 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
     setAppliedTeam(teamFilter);
     setAppliedDateFrom(dateFrom);
     setAppliedDateTo(dateTo);
-    setCurrentPage(1); 
+    setCurrentPage(1);
   };
 
   const handleClearFilters = () => {
-    setAgentNameFilter('');
-    setTeamFilter('');
-    setDateFrom('');
-    setDateTo('');
-    setAppliedAgentName('');
-    setAppliedTeam('');
-    setAppliedDateFrom('');
-    setAppliedDateTo('');
+    setAgentNameFilter("");
+    setTeamFilter("");
+    setDateFrom("");
+    setDateTo("");
+    setAppliedAgentName("");
+    setAppliedTeam("");
+    setAppliedDateFrom("");
+    setAppliedDateTo("");
     setCurrentPage(1);
   };
 
   const getSLAIcon = (slaStatus: string, slaTimer: string) => {
     if (!slaTimer) return <NoSymbolIcon className="w-4 h-4 text-gray-400" />;
-    
+
     switch (slaStatus) {
-      case 'hot':
+      case "hot":
         return <FireIcon className="w-4 h-4 text-red-500" />;
-      case 'cold':
+      case "cold":
         return <NoSymbolIcon className="w-4 h-4 text-red-500" />;
       default:
         return <FireIcon className="w-4 h-4 text-orange-500" />;
@@ -351,47 +421,53 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
   };
 
   const getHotLeadIcon = (hot: boolean) => {
-    return hot ? <FireIcon className="w-4 h-4 text-red-500" /> : <NoSymbolIcon className="w-4 h-4 text-gray-400" />;
+    return hot ? (
+      <FireIcon className="w-4 h-4 text-red-500" />
+    ) : (
+      <NoSymbolIcon className="w-4 h-4 text-gray-400" />
+    );
   };
 
   const getSLATimerColor = (slaStatus: string) => {
     switch (slaStatus) {
-      case 'hot':
-        return 'text-red-500';
-      case 'cold':
-        return 'text-red-500';
+      case "hot":
+        return "text-red-500";
+      case "cold":
+        return "text-red-500";
       default:
-        return 'text-green-500';
+        return "text-green-500";
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'ใหม่':
-        return 'text-green-500';
-      case 'ติดต่อ':
-        return 'text-orange-500';
-      case 'ยกเลิก':
-        return 'text-red-500';
+      case "ใหม่":
+        return "text-green-500";
+      case "ติดต่อ":
+        return "text-orange-500";
+      case "ยกเลิก":
+        return "text-red-500";
       default:
-        return 'text-gray-700';
+        return "text-gray-700";
     }
   };
 
   const handleSort = (field: string) => {
     if (sortField === field) {
-      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+      setSortDirection(sortDirection === "asc" ? "desc" : "asc");
     } else {
       setSortField(field);
-      setSortDirection('asc');
+      setSortDirection("asc");
     }
   };
 
   const renderSortIcon = (field: string) => {
     if (sortField !== field) return null;
-    return sortDirection === 'asc' ? 
-      <ArrowUpIcon className="w-4 h-4 ml-1" /> : 
-      <ArrowDownIcon className="w-4 h-4 ml-1" />;
+    return sortDirection === "asc" ? (
+      <ArrowUpIcon className="w-4 h-4 ml-1" />
+    ) : (
+      <ArrowDownIcon className="w-4 h-4 ml-1" />
+    );
   };
 
   const handleAddLead = () => {
@@ -414,147 +490,150 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
     setSelectedLeads(leads);
     setShowLeadModal(false);
     setShowEmployeeModal(true);
-    console.log('LeadModal -> selected leads:', leads);
+    console.log("LeadModal -> selected leads:", leads);
   };
 
-  const handleTransfer = (employee: { id: string; firstName?: string; lastName?: string } | null) => {
+  const handleTransfer = (
+    employee: { id: string; firstName?: string; lastName?: string } | null
+  ) => {
     if (!employee) return;
-    console.log('Transfer leads:', selectedLeads, 'to employee:', employee);
+    console.log("Transfer leads:", selectedLeads, "to employee:", employee);
     setShowEmployeeModal(false);
   };
 
   const handleLeadModalSubmit = (data: LeadData) => {
-    console.log('Lead search data:', data);
+    console.log("Lead search data:", data);
     setShowLeadModal(false);
   };
 
   const handleViewDetail = () => {
-    console.log('View detail clicked');
+    console.log("View detail clicked");
     setShowModal(false);
   };
 
   // horizontal scroll helpers
   const scrollTableLeft = (distance = 300) => {
     if (!tableWrapperRef.current) return;
-    tableWrapperRef.current.scrollBy({ left: -distance, behavior: 'smooth' });
+    tableWrapperRef.current.scrollBy({ left: -distance, behavior: "smooth" });
   };
 
   const scrollTableRight = (distance = 300) => {
     if (!tableWrapperRef.current) return;
-    tableWrapperRef.current.scrollBy({ left: distance, behavior: 'smooth' });
+    tableWrapperRef.current.scrollBy({ left: distance, behavior: "smooth" });
   };
 
   return (
-    <div className={`bg-white ${className}`}>
+    <div className="min-h-screen bg-gray-50 p-4">
       {/* Breadcrumb */}
-      <div className="px-6 py-4 border-b border-gray-200">
-        <div className="flex items-center space-x-2 text-sm text-gray-600">
-          <Link href='agentdashboard' >หน้าแรก</Link>
-          <span>{'>'}</span>
-          <span>Lead List</span>
+      <div className="bg-gray-50 mb-4">
+        <div className="ml-2">
+          <Breadcrumb items={breadcrumbItems} />
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="px-6 border-b border-gray-200">
-        <div className="flex items-center justify-between">
-          <div className="flex space-x-8">
-            <button className="py-4 px-1 border-b-2 border-blue-500 text-blue-600 font-medium">
-              ค้นหาข้อมูลปัจจุบัน
-            </button>
-            <button className="py-4 px-1 text-gray-500 hover:text-gray-700">
-              ค้นหาข้อมูลย้อนหลัง
-            </button>
+      <div className="bg-white rounded-lg">
+        <div className="px-6 border-gray-200">
+          <div className="flex items-center justify-between">
+            <div className="flex space-x-8">
+              <button className="py-4 px-1 border-b-2 border-blue-500 text-blue-600 font-medium">
+                ค้นหาข้อมูลปัจจุบัน
+              </button>
+              <button className="py-4 px-1 text-gray-500 hover:text-gray-700">
+                ค้นหาข้อมูลย้อนหลัง
+              </button>
+            </div>
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={() => setShowAdvancedFilters(true)}
+                className="flex items-center px-4 py-2 border-none rounded-md hover:bg-gray-50 bg-[#E9EFFD] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              >
+                <FunnelIcon className="w-6 h-6 mr-2 text-blue-500" />
+                <span className="text-sm font-medium text-gray-700">
+                  ฟิลเตอร์
+                </span>
+              </button>
+              <button
+                onClick={handleClearFilters}
+                className="flex items-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50"
+              >
+                เคลียร์
+              </button>
+              <button
+                onClick={handleSearch}
+                className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+              >
+                ค้นหา
+              </button>
+            </div>
           </div>
-          <div className="flex items-center space-x-2">
-             <button 
-              onClick={() => setShowAdvancedFilters(true)}
-              className="flex items-center px-4 py-2 border-none rounded-md hover:bg-gray-50 bg-[#E9EFFD] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-            >
-              <FunnelIcon className="w-6 h-6 mr-2 text-blue-500" />
-              <span className="text-sm font-medium text-gray-700">
-                ฟิลเตอร์
+        </div>
+
+        {/* Filters Section (inputs bind to input states, not applied filters) */}
+        <div className="px-6 py-4 border-gray-200">
+          <div className="grid grid-cols-12 gap-4 mb-4 items-stretch"> {/* <-- items-stretch */}
+            {/* RangePicker column with vertical border (md and up) */}
+            <div className="col-span-12 md:col-span-6 flex items-center min-w-0 bg-white border-[#e8edf3] rounded px-2 py-0 md:pr-6 md:border-r md:border-gray-200 h-full">
+              <span className="block text-sm font-medium text-gray-700 whitespace-nowrap truncate mr-2">
+                Opportunity ของวันที่ที่ Assign :
               </span>
-            </button>
-            <button 
-              onClick={handleClearFilters}
-              className="flex items-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50"
-            >
-              เคลียร์
-            </button>
-            <button 
-              onClick={handleSearch}
-              className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-            >
-              ค้นหา
-            </button>
+              <div className="flex-1 min-w-0">
+                <RangePicker
+                  className="custom-rangepicker"
+                  presets={rangePresets}
+                  locale={buddhistLocale}
+                  onChange={handleRangeChange}
+                  format="BBBB-MM-DD"
+                  style={{ width: "100%" }}
+                  size="large"
+                />
+              </div>
+            </div>
+
+            {/* Agent select — add left padding so it doesn't touch the border */}
+            <div className="col-span-12 md:col-span-3 select-floating bg-white border-[#e8edf3] rounded md:pl-4">
+              <select
+                className="select bg-white w-full text-sm px-2 h-10"
+                aria-label="Agent name"
+                id="selectAgent"
+              >
+                <option>มาริษา ครับผม</option>
+                <option>The Shawshank Redemption</option>
+              </select>
+              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectAgent">
+                Agent name
+              </label>
+            </div>
+
+            {/* Team select */}
+            <div className="col-span-12 md:col-span-3 select-floating bg-white rounded md:pl-4">
+              <select
+                className="select bg-white w-full text-sm px-2 h-10"
+                aria-label="Team"
+                id="selectTeam"
+              >
+                <option>JBJB</option>
+                <option>The Shawshank Redemption</option>
+              </select>
+              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectTeam">
+                Team
+              </label>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Filters Section (inputs bind to input states, not applied filters) */}
-      <div className="px-6 py-4 border-b border-gray-200">
-        <div className="grid grid-cols-4 gap-4 mb-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Opportunity ของวันที่ที่ Assign :
-            </label>
-            <input
-              type="date"
-              value={dateFrom}
-              onChange={(e) => setDateFrom(e.target.value)}
-              max={new Date().toISOString().split('T')[0]}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-          <div className="flex items-end">
-            <div className="w-full">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                ถึง
-              </label>
-              <input
-                type="date"
-                value={dateTo}
-                onChange={(e) => setDateTo(e.target.value)}
-                min={dateFrom || undefined}
-                max={new Date().toISOString().split('T')[0]}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Agent name
-            </label>
-            <input
-              type="text"
-              placeholder="ศุภกิจ ประสานงาน"
-              value={agentNameFilter}
-              onChange={(e) => setAgentNameFilter(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Team
-            </label>
-            <input
-              type="text"
-              placeholder="GL เลขานุการ (แนบ)"
-              value={teamFilter}
-              onChange={(e) => setTeamFilter(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-        </div>      
-      </div>
 
       {/* Actions Bar */}
       <div className="px-6 py-4 flex items-center justify-between">
         <div className="flex items-center space-x-4">
           <h2 className="text-lg font-semibold">รายการค้นหา</h2>
           <span className="text-sm text-gray-600">
-            ผลการค้นหา <span className="font-semibold text-blue-600">{filteredLeads.length}</span> รายการ
+            ผลการค้นหา{" "}
+            <span className="font-semibold text-blue-600">
+              {filteredLeads.length}
+            </span>{" "}
+            รายการ
           </span>
         </div>
         <div className="flex items-center space-x-2">
@@ -565,7 +644,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
             <PlusIcon className="w-4 h-4 mr-2" />
             เพิ่ม Lead
           </button> */}
-          <button 
+          <button
             onClick={handleOpenLeadModal}
             className="p-2 text-blue-600 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors"
           >
@@ -599,23 +678,32 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <div className="flex items-center cursor-pointer justify-center" onClick={() => handleSort('slaTimer')}>
+                  <div
+                    className="flex items-center cursor-pointer justify-center"
+                    onClick={() => handleSort("slaTimer")}
+                  >
                     เวลา คงเหลือ
-                    {renderSortIcon('slaTimer')}
+                    {renderSortIcon("slaTimer")}
                   </div>
                 </th>
 
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <div className="flex items-center cursor-pointer" onClick={() => handleSort('status')}>
+                  <div
+                    className="flex items-center cursor-pointer"
+                    onClick={() => handleSort("status")}
+                  >
                     สถานะ
-                    {renderSortIcon('status')}
+                    {renderSortIcon("status")}
                   </div>
                 </th>
 
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <div className="flex items-center cursor-pointer" onClick={() => handleSort('oppId')}>
+                  <div
+                    className="flex items-center cursor-pointer"
+                    onClick={() => handleSort("oppId")}
+                  >
                     OPP ID
-                    {renderSortIcon('oppId')}
+                    {renderSortIcon("oppId")}
                   </div>
                 </th>
 
@@ -649,7 +737,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
 
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   ชื่อ-นามสกุล
-                  {renderSortIcon('customerName')}
+                  {renderSortIcon("customerName")}
                 </th>
 
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -686,8 +774,12 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
                 <tr key={lead.id} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <span className={`text-sm font-medium ${getSLATimerColor(lead.slaStatus)}`}>
-                        {lead.slaTimer || '-'}
+                      <span
+                        className={`text-sm font-medium ${getSLATimerColor(
+                          lead.slaStatus
+                        )}`}
+                      >
+                        {lead.slaTimer || "-"}
                       </span>
                       <div className="ml-2">
                         {getSLAIcon(lead.slaStatus, lead.slaTimer)}
@@ -696,13 +788,20 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
                   </td>
 
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className={`text-sm font-medium ${getStatusColor(lead.status)}`}>
+                    <span
+                      className={`text-sm font-medium ${getStatusColor(
+                        lead.status
+                      )}`}
+                    >
                       {lead.status}
                     </span>
                   </td>
 
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <a href="#" className="text-sm text-blue-600 hover:text-blue-800 underline">
+                    <a
+                      href="#"
+                      className="text-sm text-blue-600 hover:text-blue-800 underline"
+                    >
                       {lead.oppId}
                     </a>
                   </td>
@@ -712,7 +811,12 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
                   </td>
 
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    <div className="flex items-center">{getHotLeadIcon(lead.hotLead)}<span className="ml-2 text-sm">{lead.hotLead ? 'Hot' : '-'}</span></div>
+                    <div className="flex items-center">
+                      {getHotLeadIcon(lead.hotLead)}
+                      <span className="ml-2 text-sm">
+                        {lead.hotLead ? "Hot" : "-"}
+                      </span>
+                    </div>
                   </td>
 
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
@@ -733,10 +837,15 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
 
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     {/* render stars */}
-                    <div title={`${lead.rating} / 5`} className="flex items-center">
-                      <span className="text-sm font-medium mr-2">{lead.rating}</span>
+                    <div
+                      title={`${lead.rating} / 5`}
+                      className="flex items-center"
+                    >
+                      <span className="text-sm font-medium mr-2">
+                        {lead.rating}
+                      </span>
                       <span className="text-xs">
-                        {'★'.repeat(lead.rating) + '☆'.repeat(5 - lead.rating)}
+                        {"★".repeat(lead.rating) + "☆".repeat(5 - lead.rating)}
                       </span>
                     </div>
                   </td>
@@ -785,7 +894,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
       <div className="px-6 py-4 flex items-center justify-between border-t border-gray-200">
         <div className="flex items-center space-x-2">
           <span className="text-sm text-gray-700">แสดงผล</span>
-          <select 
+          <select
             value={itemsPerPage}
             onChange={(e) => handleItemsPerPageChange(Number(e.target.value))}
             className="border border-gray-300 rounded px-2 py-1 text-sm"
@@ -798,32 +907,32 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
           <span className="text-sm text-gray-700">รายการ / หน้า</span>
         </div>
         <div className="flex items-center space-x-2">
-          <button 
+          <button
             onClick={goToPreviousPage}
             disabled={currentPage === 1}
             className={`px-3 py-1 border border-gray-300 rounded text-sm ${
-              currentPage === 1 
-                ? 'text-gray-400 cursor-not-allowed' 
-                : 'hover:bg-gray-50 text-gray-700'
+              currentPage === 1
+                ? "text-gray-400 cursor-not-allowed"
+                : "hover:bg-gray-50 text-gray-700"
             }`}
           >
-            {'<'}
+            {"<"}
           </button>
           <button className="px-3 py-1 bg-blue-600 text-white rounded text-sm">
             {currentPage}
           </button>
           <span className="text-sm text-gray-700">จาก</span>
           <span className="text-sm font-semibold">{totalPages}</span>
-          <button 
+          <button
             onClick={goToNextPage}
             disabled={currentPage === totalPages}
             className={`px-3 py-1 border border-gray-300 rounded text-sm ${
-              currentPage === totalPages 
-                ? 'text-gray-400 cursor-not-allowed' 
-                : 'hover:bg-gray-50 text-gray-700'
+              currentPage === totalPages
+                ? "text-gray-400 cursor-not-allowed"
+                : "hover:bg-gray-50 text-gray-700"
             }`}
           >
-            {'>'}
+            {">"}
           </button>
         </div>
       </div>
@@ -835,11 +944,23 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
             {/* Modal Header */}
             <div className="flex flex-col items-center p-8 pb-4">
               <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-4">
-                <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                <svg
+                  className="w-8 h-8 text-blue-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 4v16m8-8H4"
+                  />
                 </svg>
               </div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-2">คุณได้รับ Lead ใหม่</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-2">
+                คุณได้รับ Lead ใหม่
+              </h2>
               <p className="text-sm text-gray-500 text-center">
                 ไฟพบเบอร์โทรศัพท์ในระบบ กรุณากรอก Lead ใหม่
               </p>
@@ -850,13 +971,15 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
               <div className="space-y-4">
                 {/* Row: ประเภท และ เบอร์โทรศัพท์ */}
                 <div className="flex space-x-4">
-                <div className="flex-1 relative">
-                  <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white">
-                    <option>บุคคลธรรมดา</option>
-                    <option>นิติบุคคล</option>
-                  </select>
-                  <label className="absolute top-0 left-3 -translate-y-1/2 px-1 bg-white text-sm text-gray-600">ประเภท</label>
-                </div>
+                  <div className="flex-1 relative">
+                    <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white">
+                      <option>บุคคลธรรมดา</option>
+                      <option>นิติบุคคล</option>
+                    </select>
+                    <label className="absolute top-0 left-3 -translate-y-1/2 px-1 bg-white text-sm text-gray-600">
+                      ประเภท
+                    </label>
+                  </div>
                   <div className="flex-1">
                     <input
                       type="text"
@@ -926,19 +1049,19 @@ const LeadList: React.FC<LeadListProps> = ({ className = '' }) => {
         initialFilters={{
           agentName: agentNameFilter,
           team: teamFilter,
-          district: dateFrom, 
-          region: dateTo
+          district: dateFrom,
+          region: dateTo,
         }}
         onApply={(filters) => {
-          setAgentNameFilter(filters.agentName || '');
-          setTeamFilter(filters.team || '');
-          setDateFrom(filters.district || '');
-          setDateTo(filters.region || '');
+          setAgentNameFilter(filters.agentName || "");
+          setTeamFilter(filters.team || "");
+          setDateFrom(filters.district || "");
+          setDateTo(filters.region || "");
 
-          setAppliedAgentName(filters.agentName || '');
-          setAppliedTeam(filters.team || '');
-          setAppliedDateFrom(filters.district || '');
-          setAppliedDateTo(filters.region || '');
+          setAppliedAgentName(filters.agentName || "");
+          setAppliedTeam(filters.team || "");
+          setAppliedDateFrom(filters.district || "");
+          setAppliedDateTo(filters.region || "");
 
           setCurrentPage(1);
           setShowAdvancedFilters(false);
