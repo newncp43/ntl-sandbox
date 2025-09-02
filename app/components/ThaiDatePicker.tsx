@@ -287,7 +287,7 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
           </button>
           
           <div className="text-center">
-            <div className="font-semibold text-sm">
+            <div className="font-semibold text-sm text-black">
               {thaiMonths[currentMonth.getMonth()]} {currentMonth.getFullYear() + 543}
             </div>
           </div>
@@ -328,7 +328,7 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
                 disabled={isDisabled}
                 className={`
                   relative h-7 text-xs rounded transition-colors
-                  ${!isCurrentMonth ? 'text-gray-300' : ''}
+                  ${!isCurrentMonth ? 'text-black' : 'text-black'}
                   ${isDisabled ? 'text-gray-300 cursor-not-allowed' : 'hover:bg-blue-100 cursor-pointer'}
                   ${isSelected ? 'bg-blue-500 text-white font-semibold' : ''}
                   ${isInRange && !isSelected ? 'bg-blue-100 text-blue-700' : ''}
@@ -358,11 +358,11 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
               placeholder={placeholder.start}
               readOnly
               onClick={() => setIsOpen(!isOpen)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md bg-white text-sm cursor-pointer hover:bg-gray-100 transition-colors"
+              className="w-full text-[#1B222B] px-3 py-2 border border-gray-300 rounded-md bg-white text-sm cursor-pointer hover:bg-gray-100 transition-colors"
             />
             <Calendar 
               size={16} 
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" 
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#1B222B] pointer-events-none" 
             />
           </div>
         </div>
@@ -379,11 +379,11 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
               placeholder={placeholder.end}
               readOnly
               onClick={() => setIsOpen(!isOpen)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md bg-white text-sm cursor-pointer hover:bg-gray-100 transition-colors"
+              className="w-full text-[#1B222B] px-3 py-2 border border-gray-300 rounded-md bg-white text-sm cursor-pointer hover:bg-gray-100 transition-colors"
             />
             <Calendar 
               size={16} 
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" 
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#1B222B] pointer-events-none" 
             />
           </div>
         </div>
@@ -391,7 +391,7 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
 
       {/* Calendar Popup */}
       {isOpen && (
-        <div className="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 w-full min-w-[900px]">
+        <div className="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 w-full min-w-[830px]">
           <div className="flex">
             {/* Left Panel - Dual Calendar */}
             <div className="flex-1">
@@ -407,25 +407,25 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
               <div className="space-y-2">
                 <button
                   onClick={() => setPresetRange('today')}
-                  className="w-full text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
                 >
                   วันนี้
                 </button>
                 <button
                   onClick={() => setPresetRange('1week')}
-                  className="w-full text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
                 >
                   1 สัปดาห์ย้อนหลัง
                 </button>
                 <button
                   onClick={() => setPresetRange('1month')}
-                  className="w-full text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
                 >
                   1 เดือนย้อนหลัง
                 </button>
                 <button
                   onClick={() => setPresetRange('4months')}
-                  className="w-full text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
                 >
                   4 เดือนย้อนหลัง
                 </button>
@@ -444,7 +444,7 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
                   <div className="text-xs bg-blue-50 text-blue-700 p-2 rounded">
                     เริ่มต้น: {formatThaiDate(selectedRange.start)}
                     <br />
-                    <span className="text-gray-500">กรุณาเลือกวันสิ้นสุด</span>
+                    <span className="text-[#1B222B]">กรุณาเลือกวันสิ้นสุด</span>
                   </div>
                 ) : (
                   <div className="text-xs text-gray-400 p-2">
@@ -459,14 +459,14 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
           <div className="flex justify-end gap-2 p-3 border-t border-[#e8edf3] bg-white">
             <button
               onClick={cancelSelection}
-              className="px-4 py-2 text-sm text-gray-600 border border-gray-300 rounded hover:bg-gray-100 transition-colors"
+              className="px-6 py-1.5 text-sm font-bold rounded-lg text-[#4F79F6] border border-[#4F79F6] transition-colors"
             >
               ยกเลิก
             </button>
             <button
               onClick={confirmSelection}
               disabled={!selectedRange.start || !selectedRange.end}
-              className="px-4 py-2 text-sm bg-blue-500 text-white rounded hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+              className="px-6 py-1.5 font-bold rounded-lg text-sm bg-[#4F79F6] text-white disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
             >
               ยืนยัน
             </button>

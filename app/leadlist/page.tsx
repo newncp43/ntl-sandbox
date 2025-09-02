@@ -626,7 +626,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
 
       {/* Actions Bar */}
       <div className="px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center">
+        <div className="flex items-cente">
           <h2 className="text-lg font-semibold">รายการค้นหา</h2>
           <span className="text-sm text-gray-600">
             ผลการค้นหา{" "}

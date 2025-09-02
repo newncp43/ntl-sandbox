@@ -11,6 +11,7 @@ import CallDashboard from "../components/CallDashboard";
 import Image from "next/image";
 import sign from "../../public/sign.png";
 import Breadcrumb from "../components/breadcrumb";
+import ChatMessage from "../components/ChatMessage";
 
 type BreadcrumbItem = {
   label: string;
@@ -34,13 +35,15 @@ const AgentDashboard = () => {
 
   // Data for today's work
   const todayData = {
-    hotLead: { received: 50, completed: 80, overSla: 80 },
+    hotLead: { received: 123, completed: 80, overSla: 80 },
     outbound: { received: 80, completed: 80, pulled: 0 },
     inbound: { received: 15, completed: 12, pulled: 3 },
     totalNew: 175,
     totalFollow: 28,
     totalAll: 203
   };
+
+  const [expanded, setExpanded] = useState(false);
 
   // Data for tomorrow's work (all zeros for new work)
   const tomorrowData = {
@@ -112,10 +115,10 @@ const AgentDashboard = () => {
             />
         </div>
       </div>
-      <div className="bg-white rounded-lg  p-4 border border-[#e8edf3]">
+      <div className="bg-white rounded-lg  p-4 border border-[#e8edf3] ">
         <div className="grid grid-cols-1">
           <div className="flex justify-between items-center mb-4">
-            <h1 className="text-2xl font-bold text-gray-800">
+            <h1 className="text-[20px] font-bold text-gray-800">
               งานของฉันวันนี้และงานที่ทำไม่เสร็จ
             </h1>
             <div role="tablist" aria-label="งาน" className="inline-flex rounded-lg border border-[#4F79F6] overflow-hidden">
@@ -163,8 +166,8 @@ const AgentDashboard = () => {
 
             <div className="rounded-lg flex-1 flex flex-col gap-2">
               {/* Hot Lead Block */}
-              <div className="flex bg-[#F6F9FE] rounded-2xl h-30">
-                <div className="flex justify-center items-center px-4 py-4 w-44">
+              <div className="flex bg-[#F6F9FE] rounded-2xl h-[100px]">
+                <div className="flex justify-center items-center px-4 py-4 w-30">
                   <div className="flex flex-col items-center gap-3 p-4">
                     <div className="rounded-full">
                       {/* <Flame className="w-6 h-6 text-[#4F79F6]" /> */}
@@ -183,32 +186,32 @@ const AgentDashboard = () => {
                 </div>
 
                 <div className="flex flex-1 p-3 gap-2 items-stretch">
-                  <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                  <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3] h-[76px]">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-[40px] flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ได้รับ</div>
                     </div>
-                    <div className="bg-white text-center flex items-center justify-center h-full">
+                    <div className="bg-white text-center flex items-center justify-center h-[36px]">
                       <div className="font-bold text-[#4F79F6] text-[18px]">{currentData.hotLead.received}</div>
                     </div>
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-[40px] flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ทำแล้ว</div>
                     </div>
-                    <div className="bg-white text-center flex items-center justify-center h-full">
+                    <div className="bg-white text-center flex items-center justify-center h-[36px]">
                       <div className="font-bold text-[#4F79F6] text-[18px]">{currentData.hotLead.completed}</div>
                     </div>
                   </div>
 
-                  <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-1 bg-red-100 text-center h-18 flex items-center justify-center">
-                      <div className="text-[12px] text-[#EF3A4D] text-center font-semibold font-semibold">
+                  <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3] h-[76px]">
+                    <div className="p-1 bg-[#FEEBED] text-center flex items-center justify-center h-[40px]">
+                      <div className="text-[12px] text-[#EF3A4D] text-center font-semibold">
                         <div>Lead ไหล</div>
                         <div>(เกิน SLA)</div>
                       </div>
                     </div>
-                    <div className="bg-white text-center flex items-center justify-center h-full">
+                    <div className="bg-white text-center flex items-center justify-center h-[36px]">
                       <div className="font-bold text-[#EF3A4D] text-[18px]">{currentData.hotLead.overSla}</div>
                     </div>
                   </div>
@@ -216,8 +219,8 @@ const AgentDashboard = () => {
               </div>
 
               {/* Outbound Lead Block */}
-              <div className="flex bg-[#F6F9FE] rounded-2xl">
-                <div className="flex justify-center items-center px-4 py-4 w-44">
+              <div className="flex bg-[#F6F9FE] rounded-2xl h-[100px]">
+                <div className="flex justify-center items-center px-4 py-4 w-30">
                   <div className="flex flex-col items-center gap-3 p-4">
                     <div className="rounded-full">
                       <Image
@@ -236,7 +239,7 @@ const AgentDashboard = () => {
 
                 <div className="flex flex-1 p-3 gap-2 items-stretch">
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ได้รับ</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -245,7 +248,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ทำแล้ว</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -254,7 +257,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#FEEBED] text-center h-18 flex items-center justify-center font-semibold">
+                    <div className="p-3 bg-[#FEEBED] text-center h-14 flex items-center justify-center font-semibold">
                       <div className="text-[12px] text-[#EF3A4D]">งานถูกดึง</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -265,8 +268,8 @@ const AgentDashboard = () => {
               </div>
 
               {/* Inbound Lead Block */}
-              <div className="flex bg-[#F6F9FE] rounded-2xl">
-                <div className="flex justify-center items-center px-4 py-4 w-44">
+              <div className="flex bg-[#F6F9FE] rounded-2xl h-[100px]">
+                <div className="flex justify-center items-center px-4 py-4 w-30">
                   <div className="flex flex-col items-center gap-3 p-4">
                       <div className="rounded-full">
                       <Image
@@ -285,7 +288,7 @@ const AgentDashboard = () => {
 
                 <div className="flex flex-1 p-3 gap-2 items-stretch">
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ได้รับ</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -294,7 +297,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ทำแล้ว</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -303,7 +306,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-red-100 text-center h-18 flex items-center justify-center font-semibold">
+                    <div className="p-3 bg-red-100 text-center h-14 flex items-center justify-center font-semibold">
                       <div className="text-[12px] text-[#EF3A4D]">งานถูกดึง</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -329,12 +332,12 @@ const AgentDashboard = () => {
 
             <div className="rounded-lg flex-1 flex flex-col gap-2 mt-2">
               {/* Follow Up Hot Leads */}
-              <div className="flex bg-[#F6F9FE] rounded-2xl h-30">
+              <div className="flex bg-[#F6F9FE] rounded-2xl h-[100px]">
 
                 <div className="flex flex-1 p-3 gap-2 items-stretch">
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ต้องทำ</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -343,7 +346,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ทำแล้ว</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -352,7 +355,7 @@ const AgentDashboard = () => {
                   </div>
 
                    <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-1 bg-red-100 text-center h-18 flex items-center justify-center">
+                    <div className="p-1 bg-[#FEEBED] text-center flex items-center justify-center h-[40px]">
                       <div className="text-[12px] text-[#EF3A4D] text-center font-semibold">
                         <div>งาน Follow</div>
                         <div>(เกิน SLA)</div>
@@ -364,7 +367,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-1 bg-red-100 text-center h-18 flex items-center justify-center">
+                    <div className="p-1 bg-[#FEEBED] text-center flex items-center justify-center h-[40px]">
                       <div className="text-[12px] text-[#EF3A4D] text-center font-semibold">
                         <div>งาน Refer/Return</div>
                         <div>(เกิน SLA)</div>
@@ -378,10 +381,10 @@ const AgentDashboard = () => {
               </div>
 
               {/* Refer Return */}
-              <div className="flex bg-[#F6F9FE] rounded-2xl">
+              <div className="flex bg-[#F6F9FE] rounded-2xl h-[100px]">
                 <div className="flex flex-1 p-3 gap-2 items-stretch">
                    <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ต้องทำ</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -390,7 +393,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ทำแล้ว</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -399,7 +402,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-1 bg-red-100 text-center h-18 flex items-center justify-center">
+                    <div className="p-1 bg-[#FEEBED] text-center flex items-center justify-center h-[40px]">
                       <div className="text-[12px] text-[#EF3A4D] text-center font-semibold">
                         <div>งาน Follow</div>
                         <div>(เกิน SLA)</div>
@@ -411,7 +414,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-1 bg-red-100 text-center h-18 flex items-center justify-center">
+                    <div className="p-1 bg-[#FEEBED] text-center flex items-center justify-center h-[40px]">
                       <div className="text-[12px] text-red-600 text-center font-semibold">
                         <div>งาน Refer/Return</div>
                         <div>(เกิน SLA)</div>
@@ -425,10 +428,10 @@ const AgentDashboard = () => {
               </div>
 
               {/* Quality Check */}
-              <div className="flex bg-[#F6F9FE] rounded-2xl">
+              <div className="flex bg-[#F6F9FE] rounded-2xl h-[100px]">
                 <div className="flex flex-1 p-3 gap-2 items-stretch">
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ต้องทำ</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -437,7 +440,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-3 bg-[#E9EFFD] text-center h-18 flex items-center justify-center">
+                    <div className="p-3 bg-[#E9EFFD] text-center h-14 flex items-center justify-center">
                       <div className="text-[12px] text-[#404954] font-semibold">งานที่ทำแล้ว</div>
                     </div>
                     <div className="bg-white text-center flex items-center justify-center h-full">
@@ -446,7 +449,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-1 bg-red-100 text-center h-18 flex items-center justify-center">
+                    <div className="p-1 bg-[#FEEBED] text-center flex items-center justify-center h-[40px]">
                       <div className="text-[12px] text-[#EF3A4D] text-center font-semibold">
                         <div>งาน Follow</div>
                         <div>(เกิน SLA)</div>
@@ -458,7 +461,7 @@ const AgentDashboard = () => {
                   </div>
 
                   <div className="flex-1 p-0 flex flex-col rounded-xl overflow-hidden border-1 border-[#e8edf3]">
-                    <div className="p-1 bg-red-100 text-center h-18 flex items-center justify-center">
+                    <div className="p-1 bg-[#FEEBED] text-center flex items-center justify-center h-[40px]">
                       <div className="text-[12px] text-[#EF3A4D] text-center font-semibold">
                         <div>งาน Refer/Return</div>
                         <div>(เกิน SLA)</div>
@@ -479,10 +482,10 @@ const AgentDashboard = () => {
               งานทั้งหมดที่ทำวันนี้
             </h2>
             
-            <div className="rounded-lg flex-1 flex flex-col gap-7">
+            <div className="rounded-lg flex-1 flex flex-col gap-8">
               {/* งานใหม่ */}
-              <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3] mt-2">
-                <div className="flex flex-col justify-center items-center p-4 w-full">
+              <div className="bg-white rounded-2xl border-1 border-[#e8edf3] mt-5 h-[76px]">
+                <div className="flex flex-col justify-center items-center p-4 h-[76px]">
                   <div className="text-center ">
                     <div className="font-bold text-[#4F79F6] text-2xl ">{currentData.totalNew}</div>
                   </div>
@@ -490,8 +493,8 @@ const AgentDashboard = () => {
               </div>
 
               {/* งาน Follow */}
-              <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3]">
-                <div className="flex flex-col justify-center items-center p-4 w-full">
+              <div className=" bg-white rounded-2xl border-1 border-[#e8edf3] h-[76px]">
+                <div className="flex flex-col justify-center items-center p-4 w-full h-[76px]">
                   <div className="text-center">
                     <div className="font-bold text-[#4F79F6] text-2xl">{currentData.totalFollow}</div>
                   </div>
@@ -499,8 +502,8 @@ const AgentDashboard = () => {
               </div>
 
               {/* งานรวม */}
-              <div className="flex bg-white rounded-2xl flex-1 border-1 border-[#e8edf3]">
-                <div className="flex flex-col justify-center items-center p-4 w-full">
+              <div className="bg-white rounded-2xl border-1 border-[#e8edf3] h-[76px]">
+                <div className="flex flex-col justify-center items-center p-4 w-full h-[76px]">
                   <div className="text-center">
                     <div className="font-bold text-[#4F79F6] text-2xl">{currentData.totalAll}</div>
                   </div>
@@ -514,28 +517,35 @@ const AgentDashboard = () => {
       {/* Combined Graph and Lead Dashboard in one container */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-3">
         {/* Combined Container for GraphDashboard and LeadDashboard */}
-        <div className="bg-white rounded-lg p-3 h-219 border-1 border-[#e8edf3] mb-4 lg:col-span-2">
+        <div className="bg-white rounded-lg p-3 h-[760px] border-1 border-[#e8edf3] mb-4 lg:col-span-2">
           <div className="flex flex-col lg:flex-row gap-4 h-full">
-            {/* Left side - GraphDashboard */}
-            <div className="flex-1">
+            {/* Left side - GraphDashboard with responsive width */}
+            <div className="flex-1 min-w-[300px] max-w-[600px] lg:max-w-none">
               <GraphDashboard />
             </div>
             
             {/* Vertical divider */}
             <div className="hidden lg:block w-px bg-gray-200 self-stretch"></div>
             
-            {/* Right side - LeadDashboard */}
-            <div className="flex-1">
+            {/* Right side - LeadDashboard with responsive width */}
+            <div className="flex-1 min-w-[250px] max-w-[500px] lg:max-w-none">
               <LeadDashboard />
             </div>
           </div>
         </div>
 
-        {/* CallDashboard remains separate - smaller width */}
-        <div className="bg-white rounded-lg h-219 border-1 border-[#e8edf3] mb-4 lg:col-span-1">
+        {/* CallDashboard with responsive width */}
+        <div className="bg-white rounded-lg h-[760px] border-1 border-[#e8edf3] mb-4 lg:col-span-1 min-w-[200px]">
           <CallDashboard />
         </div>
       </div>
+      <div></div>
+      <ChatMessage 
+        message="Chat center" 
+        isExpanded={expanded}
+        onExpand={() => setExpanded(!expanded)}
+        onMinimize={() => setExpanded(false)}
+      />
     </div>
   );
 };

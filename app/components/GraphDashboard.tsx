@@ -88,50 +88,54 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       {/* Monthly Summary Section */}
       <div className="bg-[#F6F9FE] rounded-lg  p-3 mb-4">
         <div className="flex justify-between items-center mb-1">
-          <h2 className="text-[16px] font-bold text-[#4F79F6]">
+          <h2 className="text-[14px] font-bold text-[#4F79F6]">
             ยอดของฉัน ณ เดือนนี้
           </h2>
-          <span className="text-[#00BC4E] text-[14px] font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0">
+          <span className="text-[#00BC4E] text-[14px] font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0 px-2">
             {dateRange}
           </span>
         </div>
-        <hr className="border-[#e8edf3]" />
+        <hr className="border-[#d5d9dd]" />
         {/* Progress Bar */}
-        <div className="mb-6 mt-2">
-          <div className="flex justify-between items-center mb-2">
-            <div className="text-left">
-              <span className="text-[#404954] font-bold">ยอดที่ทำได้จริง</span>
+        <div className="mt-2">
+          <div className="flex items-center justify-between">
+            {/* Left side - Actual amount */}
+            <div className="text-left flex-shrink-0">
+              <span className="text-[#404954] font-bold text-[14px]">ยอดที่ทำได้จริง</span>
               <div className="text-[14px] font-bold text-[#404954]">
                 {formatNumber(actualAmount)}
               </div>
             </div>
-            <div className="text-right">
-              <span className="text-[#00BC4E] font-bold">เป้าหมาย</span>
-              <div className="text-[16px] font-bold text-[#00BC4E]">
-                {formatNumber(targetAmount)}
-              </div>
-            </div>
-          </div>
 
-          <div className="relative mb-8">
-            <div className="w-full bg-gray-200 rounded-full h-3">
-              <div
-                className="bg-[#4F79F6] h-3 rounded-full relative"
-                style={{ width: `${Math.min(progressPercentage, 100)}%` }}
-              >
-                <div className="absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2">
-                  <div className="w-6 h-6 bg-white border-4 border-[#4F79F6] rounded-full"></div>
-                </div>
-                {/* Percentage Label pointing to progress end */}
-                <div className="absolute right-0 -top-12 transform translate-x-1/2">
-                  <div className="bg-[#4F79F6] text-white px-3 py-1 rounded-full text-sm font-medium relative">
-                    {progressPercentage.toFixed(1)}%
-                    {/* Arrow pointing down to progress bar */}
-                    <div className="absolute top-full left-1/2 transform -translate-x-1/2">
-                      <div className="w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-[#4F79F6]"></div>
+            {/* Center - Progress bar */}
+            <div className="flex-1 px-3 relative group">
+              <div className="w-full bg-gray-200 rounded-full h-3">
+                <div
+                  className="bg-[#4F79F6] h-3 rounded-full relative"
+                  style={{ width: `${Math.min(progressPercentage, 100)}%` }}
+                >
+                  <div className="absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2">
+                    <div className="w-6 h-6 bg-white border-4 border-[#4F79F6] rounded-full"></div>
+                  </div>
+                  {/* Percentage Label pointing to progress end - only show on hover */}
+                  <div className="absolute right-0 -top-12 transform translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    <div className="bg-[#4F79F6] text-white px-3 py-1 rounded-full text-sm font-medium relative">
+                      {Math.round(progressPercentage)}%
+                      {/* Arrow pointing down to progress bar */}
+                      <div className="absolute top-full left-1/2 transform -translate-x-1/2">
+                        <div className="w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-[#4F79F6]"></div>
+                      </div>
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Right side - Target amount */}
+            <div className="text-right flex-shrink-0">
+              <span className="text-[#00BC4E] font-bold text-[14px]">เป้าหมาย</span>
+              <div className="text-[14px] font-bold text-[#00BC4E]">
+                {formatNumber(targetAmount)}
               </div>
             </div>
           </div>
@@ -141,15 +145,15 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       {/* Monthly Expense Section */}
       <div className="bg-[#F6F9FE] rounded-lg  p-3 mb-4">
         <div className="flex justify-between items-center">
-          <h2 className="text-[16px] font-bold text-[#4F79F6]">
+          <h2 className="text-[14px] font-bold text-[#4F79F6]">
             รายได้ของฉัน ณ เดือนนี้
           </h2>
-          <span className="text-[#00BC4E] text-[14px]  font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0">
+          <span className="text-[#00BC4E] text-[14px]  font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0 px-2">
             {dateRange}
           </span>
         </div>
-        <hr className="border-[#e8edf3]" />
-        <div className="text-center mb-4 mt-3">
+        <hr className="border-[#d5d9dd] mt-1" />
+        <div className="text-center mt-3">
           <div className="text-2xl font-bold text-gray-800 mb-3">
             {formatNumber(monthlyExpense)}
           </div>
@@ -162,14 +166,14 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       {/* Quarterly Chart Section */}
       <div className="bg-[#F6F9FE] rounded-lg  p-3">
         <div className="flex justify-between items-center">
-          <h2 className="text-[16px] font-bold text-[#4F79F6]">
+          <h2 className="text-[14px] font-bold text-[#4F79F6]">
             รายได้ของฉัน 3 เดือนย้อนหลัง
           </h2>
-          <span className="text-[#00BC4E] text-[14px] font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0">
+          <span className="text-[#00BC4E] text-[14px] font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0 px-2">
             {quarterlyDateRange}
           </span>
         </div>
-        <hr className="border-[#e8edf3]" />
+        <hr className="border-[#d5d9dd] mt-1" />
         <div className=" border-2 border-[#4F79F6] rounded-lg p-6 mt-3">
           {/* Chart Legend */}
           <div className="flex justify-between items-center mb-4 text-sm text-gray-600">
@@ -184,7 +188,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
           </div>
 
           {/* Chart */}
-          <div className="h-69">
+          <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={chartData}
@@ -216,7 +220,29 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
                   dataKey="name"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 14, fill: "#FD8800" , fontWeight: 'bold' }}
+                  tick={(props) => (
+                    <g>
+                      <rect
+                        x={props.x - 16}
+                        y={props.y} // ขยับ bg ลงตาม text
+                        width={32}
+                        height={24}
+                        fill="#FFF7E6"
+                        rx={6}
+                      />
+                      <text
+                        x={props.x}
+                        y={props.y}
+                        textAnchor="middle"
+                        fontSize={14}
+                        fontWeight="bold"
+                        fill="#FD8800"
+                        dy={14}
+                      >
+                        {props.payload.value}
+                      </text>
+                    </g>
+                  )}
                 />
                 <YAxis
                   yAxisId="left"
@@ -360,15 +386,17 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
           <div className="flex justify-center items-center mt-4 space-x-6 text-sm">
             <div className="flex items-center">
               <div className="w-4 h-4 bg-gradient-to-b from-[#E9EFFD] to-[#A2ADFA] rounded mr-2"></div>
-              <span className="text-[#1B222B]">เป้าหมาย</span>
+              <span className="text-[#1B222B] text-[10px]">เป้าหมาย</span>
             </div>
             <div className="flex items-center">
               <div className="w-4 h-4 bg-blue-600 rounded mr-2"></div>
-              <span className="text-[#1B222B]">ยอดที่ทำได้จริง</span>
+              <span className="text-[#1B222B] text-[10px]">
+                ยอดที่ทำได้จริง
+              </span>
             </div>
             <div className="flex items-center">
               <div className="w-4 h-4 bg-orange-500 rounded mr-2"></div>
-              <span className="text-[#1B222B]">ค่าคอมมิชชั่น</span>
+              <span className="text-[#1B222B] text-[10px]">ค่าคอมมิชชั่น</span>
             </div>
           </div>
         </div>
