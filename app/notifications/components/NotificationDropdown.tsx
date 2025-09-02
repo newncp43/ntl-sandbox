@@ -188,7 +188,7 @@ const NotificationDropdown = () => {
             className={`overflow-y-auto notification-container max-h-96`}
             ref={notificationContainerRef}
           >
-            {filteredNotifications.map((item, index) => (
+            {filteredNotifications.map((item) => (
               <div key={item.id} className="border-b last:border-b-0 border-[#EAECEE]">
                 <a href="#" className={`flex px-2 py-2 items-start my-1 mx-2 rounded-sm ${!item.bRead && "bg-[#E9EFFD]"}`}>
                   <div className="flex-shrink-0 pt-1">
