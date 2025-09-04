@@ -26,8 +26,8 @@ interface GraphDashboardProps {
 }
 
 const GraphDashboard: React.FC<GraphDashboardProps> = ({
-  actualAmount = 1500000,
-  targetAmount = 2000000,
+  actualAmount = 1500000.00,
+  targetAmount = 2000000.00,
   monthlyExpense = 50000,
   quarterlyData = {
     labels: ["เม.ย", "พ.ค", "มิ.ย"],
@@ -92,7 +92,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
             ยอดของฉัน ณ เดือนนี้
           </h2>
           <span className="text-[#00BC4E] text-[14px] font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0 px-2">
-            {dateRange}
+            {quarterlyDateRange}
           </span>
         </div>
         <hr className="border-[#d5d9dd]" />
@@ -149,7 +149,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
             รายได้ของฉัน ณ เดือนนี้
           </h2>
           <span className="text-[#00BC4E] text-[14px]  font-bold bg-[#E5F5ED] rounded-full p-0.5 py-0 px-2">
-            {dateRange}
+            {quarterlyDateRange}
           </span>
         </div>
         <hr className="border-[#d5d9dd] mt-1" />

@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import MyWork from "./MyWork";
+import NewMessages from "./NewMessages"; // เพิ่ม import
 
 interface ChatMessageProps {
   message?: string;
@@ -66,8 +67,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   const [myWorkItems] = useState<MyWorkItem[]>(MOCK_MYWORK);
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 w-full z-50 flex justify-start pl-1 pb-1">
-      {/* Chat Container */}
+      <div className={`fixed bottom-0 left-0 right-0 w-full z-50 flex justify-start pl-1 pb-1 ${!isExpanded ? 'bg-white' : ''}`}>
       <div
         className={`${
           isExpanded ? "w-96 h-[570px]" : "w-96 h-10"
@@ -232,7 +232,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                         color: activeTab === "new" ? "#4F79F6" : "#9F9F9F",
                       }}
                     >
-                      New
+                      New (5)
                     </div>
                   </button>
                 </div>
@@ -259,7 +259,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                         color: activeTab === "mywork" ? "#4F79F6" : "#9F9F9F",
                       }}
                     >
-                      My Work({myWorkItems.length})
+                      My Work ({myWorkItems.length})
                     </div>
                   </button>
                 </div>
@@ -268,48 +268,26 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
 
             {/* Tab Content */}
             {activeTab === "new" ? (
-              // เดิม: Hint Panel
-              <div className="flex flex-col justify-center items-center p-0 w-96 h-[442px] bg-white rounded-lg flex-none order-2 self-stretch flex-grow">
-                {/* Hint Content */}
-                <div className="flex flex-col items-center p-0 gap-4 w-40 min-w-40 h-24 flex-none order-0">
-                  {/* Icon hint */}
-                  <div className="flex flex-row items-center p-0.5 gap-2.5 w-14 h-14 flex-none order-0">
-                    <Image
-                      src="/magnifyingglass.svg"
-                      alt="magnifyingglas"
-                      width={56}
-                      height={56}
-                    />
-                  </div>
-
-                  {/* Text message */}
-                  <div
-                    className="w-16.25 h-6 flex-none order-1 flex items-center justify-center"
-                    style={{
-                      fontFamily: "Noto Sans Thai, sans-serif",
-                      fontWeight: 600,
-                      fontSize: "16px",
-                      lineHeight: "24px",
-                      color: "#404954",
-                    }}
-                  >
-                    No chat
-                  </div>
-                </div>
+              // ใหม่: แสดง NewMessages component
+              <div className="flex flex-col p-0 w-96 h-[442px] bg-white rounded-lg flex-none order-2 self-stretch flex-grow">
+                <NewMessages 
+                  onMessageClick={(messageId) => {
+                    console.log('Message clicked:', messageId);
+                    // จัดการเมื่อคลิกข้อความ
+                  }}
+                />
               </div>
             ) : (
               <div className="flex flex-col p-3 w-96 h-[442px] bg-white rounded-lg flex-none order-2 self-stretch flex-grow">   
                 <div className="">
                   <MyWork
-                    title="New (3)"
+                    title="New (0)"
                     badgeImageSrc="line.svg" // เก็บไฟล์ภาพไว้ใน /public/images/
                     infos={[
                     { label: "Acc Name", value: "mhog" },
                     { label: "Last Msg", value: "Morning" },
                     { label: "Duration", value: "A12" },
                     ]}
-                    // onExpand={() => console.log("expand")}
-                    // isExpanded={false}
                 />
                 </div>
                 <div className="mt-3">
@@ -325,7 +303,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                     // isExpanded={false}
                 />
                 </div>
-                <div className="mt-3 border-t pt-3">
+                <div className="mt-3">
                   <MyWork
                     title="New (3)"
                     badgeImageSrc="line.svg" // เก็บไฟล์ภาพไว้ใน /public/images/

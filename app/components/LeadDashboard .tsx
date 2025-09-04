@@ -174,7 +174,7 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
                 <div className="text-2xl font-bold text-[#4F79F6] ">{leadData.bookCompleted.count}</div>
                 <div className="text-[9px] text-gray-500 ">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
-                <div className="text-[12px] text-gray-400 mt-1 mb-2 font-bold">{formatNumber(leadData.bookCompleted.amount)} บาท</div>
+                <div className="text-[12px] text-gray-400 mt-1 mb-2 font-bold">1,222,223,233 บาท</div>
               </div>
             </div>
           </div>
@@ -218,7 +218,7 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
                 <div className="text-2xl font-bold text-gray-500 ">{goalData.bookCompleted}</div>
                 <div className="text-[9px] text-gray-500 ">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
-                <div className="text-[12px] text-gray-400 mt-1 font-bold">12,223,233 บาท</div>
+                <div className="text-[12px] text-gray-400 mt-1 font-bold">1,222,223,233 บาท</div>
               </div>
             </div>
           </div>

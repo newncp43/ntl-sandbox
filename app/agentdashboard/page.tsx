@@ -541,7 +541,7 @@ const AgentDashboard = () => {
       </div>
       <div></div>
       <ChatMessage 
-        message="Chat center" 
+        message="Chat Center" 
         isExpanded={expanded}
         onExpand={() => setExpanded(!expanded)}
         onMinimize={() => setExpanded(false)}

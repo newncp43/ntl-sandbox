@@ -351,7 +351,7 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
       <div className="relative flex-1">
         <div className="flex flex-col gap-1">
           <span className="text-sm text-gray-600">{labels.start}</span>
-          <div className="relative">
+          <div className="input-floating max-w-sm">
             <input
               type="text"
               value={startValue}
