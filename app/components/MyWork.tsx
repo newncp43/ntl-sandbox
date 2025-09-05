@@ -205,6 +205,7 @@ export default function MyWork({
           </div>
         )}
       </div>
+       <hr className="border-[#d5d9dd] mt-3 m-0.5 mr-2.5" />
     </div>
   );
 }

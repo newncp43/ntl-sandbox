@@ -11,9 +11,10 @@
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "@heroui/date-picker": "^2.3.25",
-    "@heroui/react": "^2.8.2",
-    "@heroui/system": "^2.4.20",
-    "@heroui/theme": "^2.4.20",
+    "@heroui/react": "^2.8.3",
+    "@heroui/select": "^2.4.26",
+    "@heroui/system": "^2.4.21",
+    "@heroui/theme": "^2.4.21",
     "@internationalized/date": "^3.8.2",
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-popover": "^1.1.14",

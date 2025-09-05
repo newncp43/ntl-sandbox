@@ -69,7 +69,7 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
       </div>
 
       {/* Top Status Cards */}
-      <div className="flex gap-2 w-full mt-4 mb-3">
+      <div className="flex gap-2 w-full mt-4.5 mb-3">
         <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-30 text-center overflow-hidden border border-[#e8edf3]">
           <div className="pt-4 pb-2 px-3 w-full bg-[#F5F5F5] rounded-t-lg">
             <span className="text-[#404954] font-semibold text-[12px] ">

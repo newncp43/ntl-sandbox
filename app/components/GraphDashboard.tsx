@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import React from "react";
 import {
@@ -41,11 +42,11 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
   const progressPercentage = (actualAmount / targetAmount) * 100;
 
   const formatNumber = (num: number) => {
-    return num.toLocaleString("th-TH", {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    });
-  };
+  return num.toLocaleString("th-TH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+};
 
   const chartData = quarterlyData.labels.map((label, index) => ({
     name: label,
@@ -68,20 +69,24 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
       return (
         <div className="bg-white p-3 border border-gray-300 rounded shadow-lg">
           <p className="font-medium">{`เดือน: ${label}`}</p>
-          <p className="text-blue-300">{`เป้าหมาย: ${formatNumber(
-            payload[0].payload.originalTarget
-          )}`}</p>
-          <p className="text-[#4F79F6]">{`ยอดที่ทำได้จริง: ${formatNumber(
-            payload[0].payload.originalAmount
-          )}`}</p>
-          <p className="text-orange-500">{`ค่าคอมมิชชั่น: ${formatNumber(
-            payload[2].value
-          )}`}</p>
+          {payload.map((entry: any, index: number) => {
+            let color = "#000";
+            if (entry.dataKey === "เป้าหมาย") color = "#4F79F6";
+            if (entry.dataKey === "ยอดที่ทำได้จริง") color = "#2563eb";
+            if (entry.dataKey === "ค่าคอมมิชชั่น") color = "#f97316";
+
+            return (
+              <p key={index} style={{ color }}>
+                {`${entry.dataKey}: ${formatNumber(entry.value)}`}
+              </p>
+            );
+          })}
         </div>
       );
     }
-    return null;
-  };
+  return null;
+};
+
 
   return (
     <div className="max-w-4xl mx-auto bg-white ">
@@ -174,7 +179,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
           </span>
         </div>
         <hr className="border-[#d5d9dd] mt-1" />
-        <div className=" border-2 border-[#4F79F6] rounded-lg p-6 mt-3">
+        <div className=" border-2 border-[#4F79F6] rounded-lg p-3 mt-3">
           {/* Chart Legend */}
           <div className="flex justify-between items-center mb-4 text-sm text-gray-600">
             <div>
@@ -188,7 +193,7 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
           </div>
 
           {/* Chart */}
-          <div className="h-60">
+          <div className="h-66.5">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={chartData}
@@ -198,6 +203,8 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
                   left: 20,
                   bottom: 10,
                 }}
+                barCategoryGap="30%"
+                maxBarSize={40}
               >
                 <defs>
                   <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
@@ -361,14 +368,14 @@ const GraphDashboard: React.FC<GraphDashboardProps> = ({
                   dataKey="เป้าหมาย"
                   fill="url(#barGradient)"
                   radius={[4, 4, 0, 0]}
-                  barSize={30}
+                  barSize={25}
                 />
                 <Bar
                   yAxisId="left"
                   dataKey="ยอดที่ทำได้จริง"
                   fill="#4F79F6"
                   radius={[4, 4, 0, 0]}
-                  barSize={30}
+                  barSize={25}
                 />
                 <Line
                   yAxisId="right"

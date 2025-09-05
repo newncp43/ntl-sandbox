@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
 import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
-
+import Image from 'next/image';
 interface DateRange {
   start: Date | null;
   end: Date | null;
@@ -103,7 +103,6 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
 
   const isDateInRange = (date: Date): boolean => {
     if (!selectedRange.start || !selectedRange.end) {
-      // Show preview range while hovering
       if (selectedRange.start && hoveredDate && isSelectingRange) {
         const start = selectedRange.start;
         const end = hoveredDate;
@@ -212,7 +211,6 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
         } else {
           newMonth.setMonth(prev.getMonth() + 1);
         }
-        // Ensure left month is always before right month
         if (newMonth <= leftMonth) {
           const newLeft = new Date(newMonth);
           newLeft.setMonth(newMonth.getMonth() - 1);
@@ -360,9 +358,12 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
               onClick={() => setIsOpen(!isOpen)}
               className="w-full text-[#1B222B] px-3 py-2 border border-gray-300 rounded-md bg-white text-sm cursor-pointer hover:bg-gray-100 transition-colors"
             />
-            <Calendar 
-              size={16} 
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#1B222B] pointer-events-none" 
+            <Image
+              src="/datepicker.svg"
+              alt="Calendar"
+              width={16}
+              height={16}
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#1B222B] pointer-events-none"
             />
           </div>
         </div>
@@ -381,9 +382,12 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
               onClick={() => setIsOpen(!isOpen)}
               className="w-full text-[#1B222B] px-3 py-2 border border-gray-300 rounded-md bg-white text-sm cursor-pointer hover:bg-gray-100 transition-colors"
             />
-            <Calendar 
-              size={16} 
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#1B222B] pointer-events-none" 
+            <Image
+              src="/datepicker.svg"
+              alt="Calendar"
+              width={16}
+              height={16}
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#1B222B] pointer-events-none"
             />
           </div>
         </div>
@@ -407,27 +411,27 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
               <div className="space-y-2">
                 <button
                   onClick={() => setPresetRange('today')}
-                  className="w-full text-[#808A99] text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] font-semibold text-left px-3 py-2 text-sm rounded  hover:text-blue-600 transition-colors"
                 >
                   วันนี้
                 </button>
                 <button
                   onClick={() => setPresetRange('1week')}
-                  className="w-full text-[#808A99] text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] font-semibold text-left px-3 py-2 text-sm rounded  hover:text-blue-600 transition-colors"
                 >
-                  1 สัปดาห์ย้อนหลัง
+                  7 วันที่ผ่านมา
                 </button>
                 <button
                   onClick={() => setPresetRange('1month')}
-                  className="w-full text-[#808A99] text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] font-semibold text-left px-3 py-2 text-sm rounded  hover:text-blue-600 transition-colors"
                 >
-                  1 เดือนย้อนหลัง
+                  1 เดือนที่ผ่านมา
                 </button>
                 <button
                   onClick={() => setPresetRange('4months')}
-                  className="w-full text-[#808A99] text-left px-3 py-2 text-sm rounded hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] font-semibold text-left px-3 py-2 text-sm rounded  hover:text-blue-600 transition-colors"
                 >
-                  4 เดือนย้อนหลัง
+                  4 เดือนที่ผ่านมา
                 </button>
               </div>
               
