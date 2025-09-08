@@ -1,30 +1,116 @@
 'use client';
 import React, { useState } from 'react';
+import { Check, ChevronDown } from 'lucide-react';
+import * as Select from "@radix-ui/react-select"
 
 interface CustomerFormProps {
   className?: string;
 }
 
-const CustomerForm: React.FC<CustomerFormProps> = ({ className = '' }) => {
-  const [phoneConfirmed, setPhoneConfirmed] = useState<boolean | null>(null);
-  const [age, setAge] = useState<string>('');
-  const [occupation, setOccupation] = useState<string>('');
-  const [isExpanded, setIsExpanded] = useState<boolean>(true);
+interface CustomerData {
+  leadId: string;
+  oppId: string;
+  name: string;
+  type: string;
+  prefix: string;
+  phone: string;
+  phoneNumber: string;
+  phoneConfirmed: string;
+  age: number;
+  province: string;
+  address: string;
+  occupation: string;
+  facebook: string;
+  line: string;
+  bucket: string;
+  pdpaConsent: boolean;
+}
 
+interface CustomerInfo {
+  customer : CustomerData;
+}
+
+interface options {
+  label: string;
+  value?: string;
+}
+
+
+const CustomerForm: React.FC<CustomerInfo> = ({ customer }) => {
+  // const [phoneConfirmed, setPhoneConfirmed] = useState<boolean | null>(null);
+  // const [age, setAge] = useState<string>('');
+  // const [occupation, setOccupation] = useState<string>('');
+  const [isExpanded, setIsExpanded] = useState<boolean>(true);
+  const [formData, setFormData] = useState<CustomerData>(customer);
+  console.log('formData :: ', formData);
   const occupationOptions = [
-    'พนักงานบริษัทเอกชน',
-    'ข้าราชการ',
-    'พนักงานรัฐวิสาหกิจ',
-    'ธุรกิจส่วนตัว',
-    'เกษตรกร',
-    'นักเรียน/นักศึกษา',
-    'อื่นๆ'
+    {label: 'เลือกอาชีพ' },
+    {label: 'พนักงานบริษัทเอกชน', value: 'พนักงานบริษัทเอกชน'},
+    {label: 'ข้าราชการ', value: 'ข้าราชการ'},
+    {label: 'พนักงานรัฐวิสาหกิจ', value: 'พนักงานรัฐวิสาหกิจ'},
+    {label: 'ธุรกิจส่วนตัว', value: 'ธุรกิจส่วนตัว'},
+    {label: 'เกษตรกร', value: 'เกษตรกร'},
+    {label: 'นักเรียน/นักศึกษา', value: 'นักเรียน/นักศึกษา'},
+    {label: 'อื่นๆ', value: 'อื่นๆ'}
+  ];
+  const provinceOptions = [
+    { label: 'เลือกจังหวัด' },
+    { label: 'กรุงเทพมหานคร', value: 'กรุงเทพมหานคร' },
+    { label: 'ชลบุรี', value: 'ชลบุรี' },
+    { label: 'นนทบุรี', value: 'นนทบุรี' }
   ];
 
+  const handleSelectChange = (field: keyof CustomerData, value: string) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleInputChange = (field: keyof CustomerData, value: string, event) => {
+    let val = event.target.value;
+    setFormData(prev => ({
+      ...prev,
+      [field]: val
+    }));
+  };
+
+  const SelectCustom: React.FC<{
+		defaultValue: string;
+		value?: string;
+		options: options[];
+		onChange: (value: string) => void;
+		placeholder?: string;
+	}> = ({ defaultValue, value, options, onChange }) => (
+		<Select.Root defaultValue={value ? value : defaultValue} onValueChange={onChange}>
+      <Select.Trigger className={`inline-flex items-center justify-between rounded-md border border-gray-300 px-4 py-2 w-48 bg-white shadow-sm text-sm ${(value == 'nodata' || value == '') ?  'text-neutral-300' : 'text-black' }`} >
+        <Select.Value />
+        <ChevronDown className="h-4 w-4 opacity-50 z-0" />
+      </Select.Trigger>
+
+      <Select.Content className="rounded-md border border-gray-300 bg-white shadow-md">
+        <Select.Viewport className="p-1 z-40">
+          {options.map((opt) => (
+            <Select.Item
+              key={opt.label}
+              value={opt.value ?? 'nodata'}
+              className="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center text-sm"
+            >
+              <Select.ItemText>{opt.label}</Select.ItemText>
+              <Select.ItemIndicator>
+                <Check className="h-4 w-4 ml-2" />
+              </Select.ItemIndicator>
+            </Select.Item>
+          ))}
+        </Select.Viewport>
+      </Select.Content>
+    </Select.Root>
+	);
+  
   return (
-    <div className={`bg-white shadow-sm border border-gray-100 rounded-lg ${className}`}>
+    <div className="bg-white shadow-sm border border-gray-100 rounded-lg">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 bg-blue-50 rounded-t-lg">
+      <div className="flex items-center justify-between p-4 bg-slate-50 rounded-t-lg">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsExpanded(!isExpanded)}
@@ -53,101 +139,71 @@ const CustomerForm: React.FC<CustomerFormProps> = ({ className = '' }) => {
       {/* Content */}
       {isExpanded && (
         <div className="p-6 space-y-6">
-          {/* Question 22 - Name Confirmation */}
-          <div className="relative">
-            <div className="flex items-start gap-1">
-              <span className="text-red-500 text-sm">*</span>
-              <span className="text-gray-700 text-sm">22.</span>
-              <span className="text-gray-700 text-sm flex-1">
-                ขอทวนชื่อ-นามสกุลของลูกค้าค่ะ/ครับ ชื่อคุณ . . นะคะ/ครับ
-              </span>
+          {/* Question 21 - Name Confirmation */}
+          <div className="grid grid-cols-2">
+							<div className="cols-1">
+								<p className="text-gray-700 text-sm">
+									16. ขอทราบเบอร์โทรติดต่ออื่น ๆ/เบอร์สำรอง (ถ้ามี) ค่ะ/ครับ
+								</p>
+							</div>
+							<div className="col-2 text-right">
+                <input
+                  type="text"
+                  placeholder='เบอร์โทร'
+                  value={formData.phoneNumber}
+                  onChange={(event) =>  handleInputChange('phoneNumber', '', event)}
+                  className="px-4 py-2 w-48 bg-white shadow-sm text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+							</div>
             </div>
-            <div className="absolute top-0 right-0 bg-blue-100 text-blue-600 text-xs font-semibold px-2 py-1 rounded-full">
-              ชุดดข้อพง การตอบ
+
+          {/* Question 22 - Phone Number Confirmation */}
+          <div className="grid grid-cols-2">
+            <div className="col-1">
+              <p className="text-gray-700 text-sm">
+                17. ขอทราบอายุของลูกค้าค่ะ/ครับ
+              </p>
+            </div>
+            <div className="col-2 text-right">
+                <input
+                  type="text"
+                  placeholder='อายุ'
+                  value={formData.age}
+                  onChange={(event) =>  handleInputChange('age', '', event)}
+                  className="px-4 py-2 w-48 bg-white shadow-sm text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
             </div>
           </div>
 
-          {/* Question 23 - Phone Number Confirmation */}
-          <div className="relative">
-            <div className="flex items-start gap-1 mb-2">
-              <span className="text-red-500 text-sm">*</span>
-              <span className="text-gray-700 text-sm">23.</span>
-              <span className="text-gray-700 text-sm flex-1">
-                ขอทวนเบอร์โทรของลูกค้าว่าลงท้ายด้วย หรือไม่คะ/ครับ
-              </span>
+          <div className="grid grid-cols-2">
+            <div className="col-1">
+              <p className="text-gray-700 text-sm">
+                18. ลูกค้าประกอบอาชีพอะไรคะ/ครับ
+              </p>
             </div>
-            <div className="flex gap-2 ml-6">
-              <button
-                onClick={() => setPhoneConfirmed(true)}
-                className={`px-4 py-2 rounded-lg font-bold text-sm transition-colors ${
-                  phoneConfirmed === true
-                    ? 'bg-blue-600 text-white border border-blue-600'
-                    : 'bg-white text-blue-600 border border-blue-600 hover:bg-blue-50'
-                }`}
-              >
-                ใช่
-              </button>
-              <button
-                onClick={() => setPhoneConfirmed(false)}
-                className={`px-4 py-2 rounded-lg font-bold text-sm transition-colors ${
-                  phoneConfirmed === false
-                    ? 'bg-red-500 text-white border border-red-500'
-                    : 'bg-white text-red-500 border border-red-500 hover:bg-red-50'
-                }`}
-              >
-                ไม่
-              </button>
-            </div>
-            <div className="absolute top-0 right-0 bg-blue-100 text-blue-600 text-xs font-semibold px-2 py-1 rounded-full">
-              ข้อมูล
+            <div className="col-2 text-right">
+                <SelectCustom
+									defaultValue="nodata"
+                  value={formData.occupation}
+                  options={occupationOptions}
+                  onChange={(value) => handleSelectChange('occupation', value)}
+                />
             </div>
           </div>
 
-          {/* Question 24 - Age */}
-          <div className="flex items-start gap-1">
-            <span className="text-red-500 text-sm">*</span>
-            <span className="text-gray-700 text-sm">24.</span>
-            <span className="text-gray-700 text-sm flex-1">
-              ขอทราบอายุของลูกค้าค่ะ/ครับ
-            </span>
-            <div className="ml-auto">
-              <input
-                type="number"
-                value={age}
-                onChange={(e) => setAge(e.target.value)}
-                placeholder="27"
-                className="w-32 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                min="1"
-                max="120"
-              />
+          <div className="grid grid-cols-2">
+            <div className="col-1">
+              <p className="text-gray-700 text-sm">
+                19. ในทะเบียนบ้านของลูกค้า ระบุจังหวัดอะไร คะ/ ครับ
+              </p>
             </div>
-          </div>
-
-          {/* Question 25 - Occupation */}
-          <div className="flex items-start gap-1">
-            <span className="text-red-500 text-sm">*</span>
-            <span className="text-gray-700 text-sm">25.</span>
-            <span className="text-gray-700 text-sm flex-1">
-              อาชีพของลูกค้าคืออะไรคะ/ครับ
-            </span>
-            <div className="ml-auto">
-              <select
-                value={occupation}
-                onChange={(e) => setOccupation(e.target.value)}
-                className="w-52 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white"
-              >
-                <option value="">พนักงานบริษัทเอกชน</option>
-                {occupationOptions.map((option, index) => (
-                  <option key={index} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-              <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </div>
+            <div className="col-2 text-right">
+                <SelectCustom
+									defaultValue="nodata"
+                  value={formData.province}
+                  options={provinceOptions}
+                  onChange={(value) => handleSelectChange('province', value)}
+                />
             </div>
           </div>
         </div>

@@ -1,11 +1,13 @@
 'use client';
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
+import * as Select from "@radix-ui/react-select"
 
 interface VehicleFormData {
   productIntroduced: boolean;
   customerHasCar: 'yes' | 'no' | null;
   customerWantsToSell: 'yes' | 'no' | null;
+  carType: string;
   brand: string;
   model: string;
   type: string;
@@ -17,35 +19,79 @@ interface VehicleFormData {
   plateDigits: string;
   plateProvince: string;
 }
+interface options {
+  label: string;
+  value?: string;
+}
 
 const VehicleDataForm: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState(true);
   const [formData, setFormData] = useState<VehicleFormData>({
     productIntroduced: false,
     customerHasCar: null,
-    customerWantsToSell: null,
-    brand: 'Toyota',
-    model: 'Camry',
-    type: 'Sedan',
-    doors: '4 ประตู',
-    year: '2015',
-    gear: 'Auto',
-    submodel: 'SE Nightshade Hybrid',
-    plateNumber: 'กข',
-    plateDigits: '1234',
-    plateProvince: 'กกก'
+		customerWantsToSell: null,
+		carType: '',
+    brand: '',
+    model: '',
+    type: '',
+    doors: '',
+    year: '',
+    gear: '',
+    submodel: '',
+    plateNumber: '',
+    plateDigits: '',
+    plateProvince: ''
   });
 
-  const brandOptions = ['Toyota', 'Honda', 'Nissan', 'Mazda', 'BMW', 'Mercedes'];
-  const modelOptions = ['Camry', 'Corolla', 'Vios', 'Yaris', 'Prius'];
-  const typeOptions = ['Sedan', 'SUV', 'Hatchback', 'Pickup', 'Coupe'];
-  const doorOptions = ['2 ประตู', '4 ประตู', '5 ประตู'];
-  const yearOptions = Array.from({ length: 20 }, (_, i) => (2024 - i).toString());
-  const gearOptions = ['Auto', 'Manual', 'CVT'];
-  const submodelOptions = ['SE Nightshade Hybrid', 'LE', 'XLE', 'Limited', 'Platinum'];
-  const plateProvinceOptions = ['กกก', 'กทม', 'นบ', 'นท', 'ปท'];
+  const carTypeOption = [
+    {label: 'เลือกประเภท'},
+    {label: 'Car', value: 'Car'},
+    {label: 'Pick-up', value: 'Pick-up'},
+    {label: 'Motorcycle', value: 'Motorcycle' }
+  ];
+  const brandOptions = [
+    {label: 'เลือกยี่ห้อ (Brand)' },
+    {label: 'Toyota', value: 'Toyota'},
+    {label: 'Honda', value: 'Honda'},
+    {label: 'Nissan', value: 'Nissan'},
+    {label: 'Mazda', value: 'Mazda'},
+    {label: 'BMW', value: 'BMW'},
+    { label: 'Mercedes', value: 'Mercedes' }
+  ];
+  const modelOptions = [
+    {label: 'เลือกรุ่น (Model)' },
+    {label: 'Camry', value: 'Camry'},
+    {label: 'Corolla', value: 'Corolla'},
+    {label: 'Vios', value: 'Vios'},
+    {label: 'Yaris', value: 'Yaris'},
+    { label: 'Prius', value: 'Prius' }
+  ];
+  // const yearOptions = Array.from({ length: 20 }, (_, i) => (2024 - i).toString());
+  const yearOptions = [
+    {label: 'เลือกปี (Year)' },
+    {label: '2024', value: '2024'},
+    {label: '2025', value: '2025'},
+  ];
+  const gearOptions = [
+    { label: 'เลือกเกียร์ (Gear)' },
+    { label: 'Auto', value: 'Auto' },
+    { label: 'Manual', value: 'Manual' },
+    { label: 'CVT', value: 'CVT' }
+  ];
+  const ccOption = [
+    { label: 'เลือก CC เครื่องยนต์' },
+    { label: '1.2', value: '1.2' },
+    { label: '1.5', value: '1.5' },
+    { label: '2.0', value: '2.0' }
+  ];
+  const plateProvinceOptions = [
+    { label: 'เลือกจังหวัด' },
+    { label: 'กรุงเทพมหานคร', value: 'กรุงเทพมหานคร' },
+    { label: 'ชลบุรี', value: 'ชลบุรี' },
+    { label: 'นนทบุรี', value: 'นนทบุรี' }
+  ];
 
-  const handleRadioChange = (field: 'customerHasCar' | 'customerWantsToSell', value: 'yes' | 'no') => {
+  const handleRadioChange = (field: 'customerHasCar' | 'customerWantsToSell', value?: 'yes' | 'no') => {
     setFormData(prev => ({
       ...prev,
       [field]: value
@@ -59,10 +105,11 @@ const VehicleDataForm: React.FC = () => {
     }));
   };
 
-  const handleInputChange = (field: keyof VehicleFormData, value: string) => {
+  const handleInputChange = (field: keyof VehicleFormData, value: string, event) => {
+    let val = event.target.value;
     setFormData(prev => ({
       ...prev,
-      [field]: value
+      [field]: val
     }));
   };
 
@@ -70,65 +117,44 @@ const VehicleDataForm: React.FC = () => {
     console.log('Getting ratebook with data:', formData);
     // Handle ratebook logic here
   };
+	const SelectCustom: React.FC<{
+		defaultValue: string;
+		value?: string;
+		options: options[];
+		onChange: (value: string) => void;
+		placeholder?: string;
+	}> = ({ defaultValue, value, options, onChange }) => (
+		<Select.Root defaultValue={value ? value : defaultValue} onValueChange={onChange}>
+      <Select.Trigger className={`inline-flex items-center justify-between rounded-md border border-gray-300 px-4 py-2 w-48 bg-white shadow-sm text-sm ${(value == 'nodata' || value == '') ?  'text-neutral-300' : 'text-black' }`} >
+        <Select.Value />
+        <ChevronDown className="h-4 w-4 opacity-50 z-0" />
+      </Select.Trigger>
 
-  const CustomSelect: React.FC<{
-    value: string;
-    options: string[];
-    onChange: (value: string) => void;
-    placeholder?: string;
-  }> = ({ value, options, onChange, placeholder }) => (
-    <div className="relative">
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent "
-      >
-        {placeholder && <option value="">{placeholder}</option>}
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
-      <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
-    </div>
-  );
-
-  const RadioGroup: React.FC<{
-    name: string;
-    value: 'yes' | 'no' | null;
-    onChange: (value: 'yes' | 'no') => void;
-  }> = ({ name, value, onChange }) => (
-    <div className="flex items-center gap-4">
-      <label className="flex items-center gap-2 cursor-pointer">
-        <input
-          type="radio"
-          name={name}
-          checked={value === 'yes'}
-          onChange={() => onChange('yes')}
-          className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
-        />
-        <span className="text-sm ">ใช่</span>
-      </label>
-      <label className="flex items-center gap-2 cursor-pointer">
-        <input
-          type="radio"
-          name={name}
-          checked={value === 'no'}
-          onChange={() => onChange('no')}
-          className="w-4 h-4 text-gray-300 border-gray-300 focus:ring-gray-500"
-        />
-        <span className="text-sm ">ไม่ใช่</span>
-      </label>
-    </div>
-  );
+      <Select.Content className="rounded-md border border-gray-300 bg-white shadow-md">
+        <Select.Viewport className="p-1 z-40">
+          {options.map((opt) => (
+            <Select.Item
+              key={opt.label}
+              value={opt.value ?? 'nodata'}
+              className="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center text-sm"
+            >
+              <Select.ItemText>{opt.label}</Select.ItemText>
+              <Select.ItemIndicator>
+                <Check className="h-4 w-4 ml-2" />
+              </Select.ItemIndicator>
+            </Select.Item>
+          ))}
+        </Select.Viewport>
+      </Select.Content>
+    </Select.Root>
+	);
 
   return (
     <div className="max-w-[2000px] mx-auto">
       {/* Main Container */}
       <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="bg-blue-50 px-4 py-3 flex items-center justify-between">
+        <div className="bg-slate-50 px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex items-center justify-center w-6 h-4">
               <ChevronDown 
@@ -137,224 +163,195 @@ const VehicleDataForm: React.FC = () => {
               />
             </div>
             <h2 className="text-lg font-bold text-gray-700 ">
-              ข้อมูลรถ
+              หลักประกัน
             </h2>
           </div>
-        </div>
-
+				</div>
         {/* Form Content */}
         {isExpanded && (
-          <div className="px-6 py-4 space-y-4">
+          <div className="px-6 py-6 space-y-4">
             {/* Question 5 */}
-            <div className="flex items-start gap-1">
-              <span className="text-sm text-red-500  leading-5">*</span>
-              <span className="text-sm text-gray-700  leading-5">5.</span>
-              <span className="text-sm text-gray-700  leading-5 flex-1">
-                นำเข้าข้อมูล Product แล้วสิทธิ์สินเชื่อเพื่อคาดบริรท
-              </span>
+            <div className="grid grid-cols-2">
+							<div className="col-1">
+								<p className="text-gray-700 text-sm">
+									3. ประเภทหลักประกันของลูกค้าเป็นประเภทใดคะ/ครับ
+								</p>
+              </div>
+              <div className='col-2 text-right'>
+                <SelectCustom
+									defaultValue="nodata"
+                  value={formData.carType}
+                  options={carTypeOption}
+                  onChange={(value) => handleSelectChange('carType', value)}
+                />
+              </div>
             </div>
 
-            {/* Question 6 */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">6.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  ลูกค้ามีนับยอนจากที่ใช้ในขณะ/ครับ
-                </span>
-              </div>
-              <RadioGroup
-                name="customerHasCar"
-                value={formData.customerHasCar}
-                onChange={(value) => handleRadioChange('customerHasCar', value)}
-              />
+						{/* Question 6 */}
+						<div className="grid grid-cols-2">
+							<div className="col-1">
+								<p className="text-gray-700 text-sm">
+									4. หลักประกันผ่อนหมดหรือยังคะ/ครับ
+								</p>
+							</div>
+							<div className="col-2">
+                <div className='text-right'>
+									<button
+                    onClick={() => handleRadioChange('customerWantsToSell', formData.customerWantsToSell || undefined)}
+                    className={`px-4 py-2 font-bold text-sm border border-blue-500 rounded-lg hover:bg-blue-600 hover:text-white min-w-[84px] ${ (formData.customerWantsToSell === null || formData.customerWantsToSell === 'yes') ? 'text-blue-500 bg-white' : 'text-white bg-blue-500' }`}
+                  >
+                    หมดแล้ว
+                  </button>
+									<button
+                    onClick={() => handleRadioChange('customerWantsToSell', formData.customerWantsToSell || undefined)}
+                    className={`m-1 px-4 py-2 font-bold text-sm border border-red-500 rounded-lg hover:bg-red-500 hover:text-white min-w-[84px] ${ (formData.customerWantsToSell === null || formData.customerWantsToSell === 'yes') ? 'text-white bg-red-500' : 'text-red-500 bg-white' }`}
+                  >
+                    ยังไม่หมด
+                  </button>
+								</div>
+							</div>
             </div>
 
-            {/* Question 7 */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">7.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  ลูกค้ามีต้องหมดหรือขิยกข้าว/ครับ
-                </span>
-              </div>
-              <RadioGroup
-                name="customerWantsToSell"
-                value={formData.customerWantsToSell}
-                onChange={(value) => handleRadioChange('customerWantsToSell', value)}
-              />
-            </div>
-
-            {/* Question 8 - Brand */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">8.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  ม้าตรณของจากท้า (Brand) ละไรค่ะ/ครับ
-                </span>
-              </div>
-              <div className="w-48">
-                <CustomSelect
+						<div className="grid grid-cols-2">
+							<div className="col-1">
+								<p className="text-gray-700 text-sm">
+									5. ยี่ห้อรถของลูกค้า (Brand) อะไรคะ/ครับ
+								</p>
+							</div>
+              <div className="col-2 text-right">
+                <SelectCustom
+									defaultValue="nodata"
                   value={formData.brand}
                   options={brandOptions}
                   onChange={(value) => handleSelectChange('brand', value)}
                 />
-              </div>
+							</div>
             </div>
 
-            {/* Question 9 - Model */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">9.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  รุ่นรถของจากท้า (Model) ละไรค่ะ/ครับ
-                </span>
-              </div>
-              <div className="w-48">
-                <CustomSelect
+            <div className="grid grid-cols-2">
+							<div className="col-1">
+								<p className="text-gray-700 text-sm">
+									6. รุ่นรถของลูกค้า (Model) อะไรคะ/ครับ
+								</p>
+							</div>
+							<div className="col-2 text-right">
+                <SelectCustom
+									defaultValue="nodata"
                   value={formData.model}
                   options={modelOptions}
                   onChange={(value) => handleSelectChange('model', value)}
                 />
-              </div>
+							</div>
             </div>
-
-            {/* Question 10 - Type */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">10.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  ประเภทรถ (Type) ลูกค้าละไรค่ะ/ครับ
-                </span>
-              </div>
-              <div className="w-48">
-                <CustomSelect
-                  value={formData.type}
-                  options={typeOptions}
-                  onChange={(value) => handleSelectChange('type', value)}
-                />
-              </div>
-            </div>
-
-            {/* Question 11 - Doors */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">11.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  รถของลูกค้ากี่ประตู (Door) ค่ะ/ครับ
-                </span>
-              </div>
-              <div className="w-48">
-                <CustomSelect
-                  value={formData.doors}
-                  options={doorOptions}
-                  onChange={(value) => handleSelectChange('doors', value)}
-                />
-              </div>
-            </div>
-
-            {/* Question 12 - Year */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">12.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  รถของลูกค้าปีไหน (Year) ค่ะ
-                </span>
-              </div>
-              <div className="w-48">
-                <CustomSelect
+            
+            <div className="grid grid-cols-2">
+							<div className="col-1">
+								<p className="text-gray-700 text-sm">
+									7. รถของลูกค้ากี่ปี (Year) คะ
+								</p>
+							</div>
+							<div className="col-2 text-right">
+                <SelectCustom
+									defaultValue="nodata"
                   value={formData.year}
                   options={yearOptions}
                   onChange={(value) => handleSelectChange('year', value)}
                 />
-              </div>
-            </div>
+							</div>
+						</div>
 
-            {/* Question 13 - Gear */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">13.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  เกียร์รถของลูกค้า (Gear) เป็นแบบไหนค่ะ/ครับ
-                </span>
-              </div>
-              <div className="w-48">
-                <CustomSelect
+            <div className="grid grid-cols-2">
+							<div className="col-1">
+								<p className="text-gray-700 text-sm">
+									8. เกียร์รถของลูกค้า (Gear) เป็นแบบไหนคะ/ครับ
+								</p>
+							</div>
+							<div className="col-2 text-right">
+                <SelectCustom
+									defaultValue="nodata"
                   value={formData.gear}
                   options={gearOptions}
                   onChange={(value) => handleSelectChange('gear', value)}
                 />
-              </div>
+							</div>
             </div>
 
-            {/* Question 14 - Submodel */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">14.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  รูปย่อยของลูกค้า (Submodel) เป็นแบบไหนค่ะ/ครับ
-                </span>
-              </div>
-              <div className="w-48">
-                <CustomSelect
-                  value={formData.submodel}
-                  options={submodelOptions}
-                  onChange={(value) => handleSelectChange('submodel', value)}
+
+            <div className="grid grid-cols-2">
+							<div className="col-1">
+								<p className="text-gray-700 text-sm">
+									9. เครื่องยนต์ของลูกค้ากี่ CC คะ/ครับ
+								</p>
+							</div>
+							<div className="col-2 text-right">
+								<SelectCustom
+									defaultValue="nodata"
+                  value={formData.type}
+                  options={ccOption}
+                  onChange={(value) => handleSelectChange('type', value)}
                 />
-              </div>
+							</div>
             </div>
-
-            {/* Question 15 - License Plate */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-start gap-1">
-                <span className="text-sm text-red-500  leading-5">*</span>
-                <span className="text-sm text-gray-700  leading-5">15.</span>
-                <span className="text-sm text-gray-700  leading-5">
-                  ทะเบียนรถของลูกค้า :
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
+            
+            <div className="grid grid-cols-2">
+							<div className="cols-1">
+								<p className="text-gray-700 text-sm">
+									10. ขอทราบหมวดอักษรของทะเบียนรถของลูกค้าค่ะ/ครับ
+								</p>
+							</div>
+							<div className="col-2 text-right">
                 <input
                   type="text"
+                  placeholder='หมวดอักษร'
                   value={formData.plateNumber}
-                  onChange={(e) => handleInputChange('plateNumber', e.target.value)}
-                  className="w-12 px-2 py-2 text-sm text-center bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent "
-                  placeholder="กข"
+                  onChange={(event) =>  handleInputChange('plateNumber', '', event)}
+                  className="px-4 py-2 w-48 bg-white shadow-sm text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
+							</div>
+            </div>
+            
+            <div className="grid grid-cols-2">
+							<div className="cols-1">
+								<p className="text-gray-700 text-sm">
+									11. ขอทราบเลขทะเบียนรถของลูกค้าค่ะ/ครับ
+								</p>
+							</div>
+							<div className="col-2 text-right">
                 <input
                   type="text"
+                  placeholder='เลขทะเบียน'
                   value={formData.plateDigits}
-                  onChange={(e) => handleInputChange('plateDigits', e.target.value)}
-                  className="w-14 px-2 py-2 text-sm text-center bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent "
-                  placeholder="1234"
+                  onChange={(event) =>  handleInputChange('plateDigits', '', event)}
+                  className="px-4 py-2 w-48 bg-white shadow-sm text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
-                <div className="w-18">
-                  <CustomSelect
-                    value={formData.plateProvince}
-                    options={plateProvinceOptions}
-                    onChange={(value) => handleSelectChange('plateProvince', value)}
-                  />
-                </div>
-              </div>
+							</div>
             </div>
-
-            {/* Get Ratebook Button */}
-            <div className="pt-4">
+            
+            <div className="grid grid-cols-2">
+							<div className="cols-1">
+								<p className="text-gray-700 text-sm">
+									12. เขอทราบจังหวัดทะเบียนรถของลูกค้าค่ะ/ครับ
+								</p>
+							</div>
+							<div className="col-2 text-right">
+                <SelectCustom
+									defaultValue="nodata"
+                  value={formData.plateProvince}
+                  options={plateProvinceOptions}
+                  onChange={(value) => handleSelectChange('plateProvince', value)}
+                />
+							</div>
+            </div>
+            
+						{/* Get Ratebook Button */}
+						<div className="flex justify-end">
               <button
                 onClick={handleGetRatebook}
-                className="w-full py-3 text-white bg-blue-500 rounded-lg hover:bg-blue-600 transition-colors  font-medium"
+                className="bg-blue-600 w-48 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
               >
                 Get Ratebook
               </button>
-            </div>
+						</div>
           </div>
         )}
       </div>
