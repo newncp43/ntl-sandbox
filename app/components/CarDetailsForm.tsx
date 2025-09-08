@@ -105,8 +105,8 @@ const VehicleDataForm: React.FC = () => {
     }));
   };
 
-  const handleInputChange = (field: keyof VehicleFormData, value: string, event) => {
-    let val = event.target.value;
+  const handleInputChange = (field: keyof VehicleFormData, value: string, event: React.ChangeEvent<HTMLInputElement>) => {
+    const val = event.target.value;
     setFormData(prev => ({
       ...prev,
       [field]: val
