@@ -18,7 +18,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
   const [nonVoiceEnabled, setNonVoiceEnabled] = useState(true);
 
   return (
-    <div className={`bg-white border-b border-gray-200 px-6 py-3 ${className}`}>
+    <div className={`bg-white border-b border-gray-200 px-6 py-3 ${className} h-[64px]`}>
       <div className="flex items-center justify-between">
         {/* Left Side - Logo (ใช้รูปจาก public/TELESALES.svg) */}
         <div className="flex items-center p-1">
@@ -94,7 +94,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
           {/* Action Buttons */}
           <div className="flex items-center space-x-2">
             <button className="p-2 text-[#404954] hover:text-gray-600 bg-[#F3F6F9] rounded-md">
-              <Cog6ToothIcon className="w-5 h-5" />
+              <Image src="/people.svg" alt="User" width={20} height={20} />
             </button>
             <button className="p-2 text-[#404954] hover:text-gray-600 bg-[#F3F6F9] rounded-md">
               <BellIcon className="w-5 h-5" />

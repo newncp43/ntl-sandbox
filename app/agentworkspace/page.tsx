@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { Car } from 'lucide-react';
 import Stepper, { StepperStep } from '../components/stepper';
@@ -7,6 +8,7 @@ import GreetingForm from '../components/GreetingForm';
 import CarDetailsForm from '../components/CarDetailsForm';
 import LoanCalculator from '../components/LoanCalculator';
 import CustomerForm from '../components/CustomerForm';
+import Footer from '../components/Footer';
 
 type BreadcrumbItem = {
   label: string;
@@ -72,14 +74,23 @@ export default function AgentworkspacePage() {
           <div className="lg:col-span-1">
             <CustomerInfoCard customer={customerData} />
           </div>
-          <div className="lg:col-span-2 space-y-6">
+          <div id="rightColumn" className="lg:col-span-2 space-y-6">
             <GreetingForm />
             <CarDetailsForm />
             <LoanCalculator />
             <CustomerForm />
+            <div style={{ height: '64px', paddingBottom: 'env(safe-area-inset-bottom)' }} />
+              <Footer
+                parentId="rightColumn"
+                onHomeClick={() => console.log('Home clicked')}
+                onSearchClick={() => console.log('Search clicked')}
+                onFavoriteClick={() => console.log('Favorite clicked')}
+                onProfileClick={() => console.log('Profile clicked')}
+                onSettingsClick={() => console.log('Settings clicked')}
+              />
+            </div>
           </div>
         </div>
       </div>
-    </div>
   );
 }

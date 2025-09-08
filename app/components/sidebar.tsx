@@ -40,18 +40,18 @@ const handleNavigation = (href?: string) => {
 };
 
 return (
- <div className={`w-17 bg-white border-r border-gray-200 flex flex-col py-4 ${className}`}>
+ <div className={`w-[67px] bg-white border-r border-gray-200 flex flex-col py-4 ${className}`}>
   {/* Logo */}
   {/* <div className="mb-8 px-4">
    <div className="flex items-center space-x-3">
     <div className="w-8 h-8 text-gray-500 hover:text-gray-600 hover:bg-gray-50 rounded flex items-center justify-center">
-     <ListBulletIcon className="w-5 h-5" />
+     <ListBulletIcon className=w-5 h-5" />
     </div>
    </div>
   </div> */}
 
   {/* Menu Items */}
-  <nav className="flex flex-col space-y-2 px-4">
+  <nav className="flex flex-col px-2">
    {menuItems.map((item, index) => {
     const Icon = item.icon;
     return (
@@ -67,7 +67,7 @@ return (
       onClick={() => handleNavigation(item.href)}
      >
       <Icon className="w-6 h-6 mb-1" />
-      <span className="text-[10px] font-medium text-center leading-tight">{item.label}</span>
+      <span className="text-[8px] font-medium text-center leading-tight">{item.label}</span>
      </div>
     );
    })}

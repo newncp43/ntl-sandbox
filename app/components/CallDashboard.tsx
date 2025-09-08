@@ -56,8 +56,8 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
   return (
     <div className="max-w-4xl mx-auto bg-white rounded-lg p-3">
       {/* Header */}
-      <div className="flex items-center gap-2 w-full mt-2">
-        <span className="text-[#4F79F6] text-[16px] font-bold">
+      <div className="flex items-center gap-2 w-full mt-3">
+        <span className="text-[#4F79F6] text-[14px] font-bold">
           เวลาทำงานของฉัน ณ วันที่
         </span>
         <span className="text-green-500 text-[12px] font-bold rounded-full bg-[#E5F5ED] px-2.5">
@@ -69,7 +69,7 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
       </div>
 
       {/* Top Status Cards */}
-      <div className="flex gap-4 w-full mt-4 mb-3">
+      <div className="flex gap-2 w-full mt-4.5 mb-3">
         <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-30 text-center overflow-hidden border border-[#e8edf3]">
           <div className="pt-4 pb-2 px-3 w-full bg-[#F5F5F5] rounded-t-lg">
             <span className="text-[#404954] font-semibold text-[12px] ">
@@ -77,7 +77,7 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
             </span>
           </div>
           <div className="pt-2 pb-4 px-3 w-full space-y-1 bg-white rounded-b-lg ">
-            <span className="text-[#4F79F6] text-[12px] font-bold block bg-blue-100 rounded-lg mx-8">
+             <span className="text-[#4F79F6] text-[12px] font-bold inline-block bg-blue-100 rounded-lg px-2">
               100%
             </span>
             <span className="text-[#808A99] text-2xl font-bold block">
@@ -93,7 +93,7 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
           </div>
           <div className="w-full border-t border-[#F5F5F5]"></div>
           <div className="pt-2 pb-4 px-3 w-full space-y-1 bg-white">
-            <span className="text-[#4F79F6] text-[12px] font-bold block bg-blue-100 rounded-lg mx-8">
+             <span className="text-[#4F79F6] text-[12px] font-bold inline-block bg-blue-100 rounded-lg px-2">
               100%
             </span>
             <span className="text-[#808A99] text-2xl font-bold block">
@@ -109,7 +109,7 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
           </div>
           <div className="w-full border-t border-[#F5F5F5]"></div>
           <div className="pt-2 pb-4 px-3 w-full space-y-1 bg-white ">
-            <span className="text-[#4F79F6] text-[12px] font-bold block bg-blue-100 rounded-lg mx-8">
+            <span className="text-[#4F79F6] text-[12px] font-bold inline-block bg-blue-100 rounded-lg px-2">
               100%
             </span>
             <span className="text-[#808A99] text-2xl font-bold block">
@@ -119,25 +119,27 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
         </div>
       </div>
       {/* Metrics Grid */}
-      <div className="flex flex-col w-full">
+      <div className="flex flex-col w-full mt-3">
         {metrics.map((metric, index) => (
           <div
-            key={index}
-            className="flex items-center gap-4 w-full bg-[#F6F9FE] p-3 rounded-lg mb-3"
-          >
+              key={index}
+              className={`flex items-center gap-2 w-full bg-[#F6F9FE] px-3 rounded-lg ${
+                index !== metrics.length - 1 ? 'mb-3' : ''
+              }`}
+            >
             {/* Label */}
-            <div className="w-13 text-[#404954] font-medium text-right">
+            <div className="w-21 px-4 text-[#404954] font-bold text-right">
               {metric.label} :
             </div>
             {/* New Column */}
             <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-32 text-center overflow-hidden">
-              <div className="p-2 w-full bg-[#F5F5F5] rounded-t-lg border border-b-0 border-[#e8edf3]">
+              <div className="p-1 w-full bg-[#F5F5F5] rounded-t-lg border border-b-0 border-[#e8edf3]">
                 <span className="text-[#404954] font-semibold text-[12px] ">
                   {metric.label} New
                 </span>
               </div>
               <div className="w-full border-t border-[#F5F5F5]"></div>
-              <div className="p-2 w-full space-y-1 bg-white rounded-b-lg border border-[#e8edf3]">
+              <div className="p-1 w-full space-y-1 bg-white rounded-b-lg border border-[#e8edf3]">
                 <span className="text-[#4F79F6] text-[12px] font-bold inline-block bg-blue-100 rounded-lg px-2">
                   {metric.newPercentage}%
                 </span>
@@ -148,13 +150,13 @@ const CallDashboard: React.FC<CallDashboardProps> = ({
             </div>
             {/* Follow Column */}
             <div className="flex flex-col items-center justify-center rounded-lg flex-1 h-30 text-center overflow-hidden">
-              <div className="p-2 w-full bg-[#F5F5F5] rounded-t-lg border border-b-0 border-[#e8edf3]">
+              <div className="p-1 w-full bg-[#F5F5F5] rounded-t-lg border border-b-0 border-[#e8edf3]">
                 <span className="text-[#404954] font-semibold text-[12px] ">
                   {metric.label} Follow
                 </span>
               </div>
               <div className="w-full border-t border-[#F5F5F5]"></div>
-              <div className="p-2 w-full space-y-1 bg-white rounded-b-lg border border-[#e8edf3]">
+              <div className="p-1 w-full space-y-1 bg-white rounded-b-lg border border-[#e8edf3]">
                 <span className="text-[#4F79F6] text-[12px] font-bold inline-block bg-blue-100 rounded-lg px-2">
                   {metric.followPercentage}%
                 </span>

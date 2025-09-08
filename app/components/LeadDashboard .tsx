@@ -88,13 +88,13 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
   return (
     <div className="max-w-6xl mx-auto bg-white rounded-lg">
       {/* Header */}
-      <div className="flex flex-col items-start gap-4 w-full mt-3">
+      <div className="flex flex-col items-start w-full mt-3">
         <div className="flex justify-between items-center w-full text-lg font-medium text-[#4F79F6]">
-          <span className='font-bold text-[16px]'>งานของฉันที่ได้รับ</span>
-          <span className='font-bold text-[16px]'>: {formatNumber(totalItems)} รายการ</span>
+          <span className='font-bold text-[14px]'>งานของฉันที่ได้รับ</span>
+          <span className='font-bold text-[14px]'>: {formatNumber(totalItems)} รายการ</span>
         </div>
         {/* Date Range */}
-        <div className="flex items-end gap-4 w-full relative">
+        <div className="flex items-end gap-4 w-full relative mt-2">
           <ThaiDatePicker
             startValue={startDate}
             endValue={endDate}
@@ -114,111 +114,117 @@ const LeadDashboard: React.FC<LeadDashboardProps> = ({
 
       {/* Main Layout - 3 Sections */}
       <div className="flex-1 w-full pb-3 mt-3">
-        <div className="grid grid-cols-3 gap-3 h-full min-h-[480px] bg-[#F6F9FE] rounded-md p-3">
+        <div className="grid grid-cols-3 gap-1 h-full min-h-[480px] bg-[#F6F9FE] rounded-md p-3">
           {/* Section 1: Labels */}
           <div className="flex flex-col gap-2 h-full ">
             <h3 className="text-center font-medium text-gray-800 mb-2">&nbsp;</h3>
-            <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center text-gray-800">New :</span>
+            <div className="flex items-center justify-center h-26">
+              <span className="font-bold text-sm text-center text-gray-800">New :</span>
             </div>
-            <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center text-gray-800">Cancel/Delete<br/>(ไม่คำขอ) :</span>
+            <div className="flex items-center justify-center h-26">
+              <span className="font-bold text-sm text-center text-gray-800">Cancel/Delete<br/>(ไม่คำขอ) :</span>
             </div>
-            <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center text-gray-800">Follow/<br/>Return :</span>
+            <div className="flex items-center justify-center h-26">
+              <span className="font-bold text-sm text-center text-gray-800">Follow/<br/>Return :</span>
             </div>
-            <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center text-gray-800">Refer/<br/>Pending<br/>(CCS) :</span>
+            <div className="flex items-center justify-center h-26">
+              <span className="font-bold text-sm text-center text-gray-800">Refer/<br/>Pending<br/>(CCS) :</span>
             </div>
-            <div className="flex items-center justify-center h-31">
-              <span className="font-medium text-sm text-center text-gray-800">Book/<br/>Completed :</span>
+            <div className="flex items-center justify-center h-26">
+              <span className="font-bold text-sm text-center text-gray-800">Book/<br/>Completed :</span>
             </div>
           </div>
 
           {/* Section 2: งานของฉัน */}
           <div className="flex flex-col gap-2 h-full">
-            <h3 className="text-center font-medium text-gray-800 mb-2">งานของฉัน</h3>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3] border border-[#e8edf3]">
+            <h3 className="text-center font-bold text-gray-800 mb-2 text-[14px]">งานของฉัน</h3>
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border-[#e8edf3] border">
               <div className="text-center">
-                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
+                <h3 className="text-center text-[9px] text-gray-800 mb-2">&nbsp;</h3>
+                <h3 className="text-center text-[9px] text-gray-800">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6]">{leadData.new}</div>
-                <div className="text-sm text-gray-500">รายการ</div>
+                <div className="text-[9px] text-gray-500 mb-2">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3]">
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border border-[#e8edf3]">
               <div className="text-center">
-                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
+                <h3 className="text-center text-[9px] text-gray-800 mb-2">&nbsp;</h3>
+                <h3 className="text-center text-[9px] text-gray-800">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6] ">{leadData.cancelDelete}</div>
-                <div className="text-sm text-gray-500">รายการ</div>
+                <div className="text-[9px] text-gray-500 mb-2">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3]">
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border border-[#e8edf3]">
               <div className="text-center">
-                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
+                <h3 className="text-center text-[9px] text-gray-800 mb-2">&nbsp;</h3>
+                <h3 className="text-center text-[9px] text-gray-800">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6] ">{leadData.followReturn}</div>
-                <div className="text-sm text-gray-500">รายการ</div>
+                <div className="text-[9px] text-gray-500 mb-2">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3]">
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border border-[#e8edf3]">
               <div className="text-center">
-                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
+                <h3 className="text-center text-[9px] text-gray-800 mb-2">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6] ">{leadData.referPending.count}</div>
-                <div className="text-sm text-gray-500 mb-1">รายการ</div>
+                <div className="text-[9px] text-gray-500 ">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
-                <div className="text-xs text-gray-400 mt-1">{formatNumber(leadData.referPending.amount)} บาท</div>
+                <div className="text-[12px] text-gray-400 mt-1 mb-2 font-bold">{formatNumber(leadData.referPending.amount)} บาท</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3]">
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border border-[#e8edf3]">
               <div className="text-center">
-                <h3 className="text-center text-[10px] text-gray-800 mb-2">&nbsp;</h3>
+                <h3 className="text-center text-[9px] text-gray-800 mb-2">&nbsp;</h3>
                 <div className="text-2xl font-bold text-[#4F79F6] ">{leadData.bookCompleted.count}</div>
-                <div className="text-sm text-gray-500 mb-1">รายการ</div>
+                <div className="text-[9px] text-gray-500 ">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
-                <div className="text-xs text-gray-400 mt-1">{formatNumber(leadData.bookCompleted.amount)} บาท</div>
+                <div className="text-[12px] text-gray-400 mt-1 mb-2 font-bold">1,222,223,233 บาท</div>
               </div>
             </div>
           </div>
 
           {/* Section 3: ค่าเฉลี่ยทีม */}
           <div className="flex flex-col gap-2 h-full">
-            <h3 className="text-center font-medium text-gray-800 mb-2">ค่าเฉลี่ยทีม</h3>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3]">
+            <h3 className="text-center font-bold text-gray-800 mb-2 text-[14px]">ค่าเฉลี่ยทีม</h3>
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border border-[#e8edf3]">
               <div className="text-center">
-                 <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
-                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.new}</div>
-                <div className="text-sm text-gray-500">รายการ</div>
+                 <div className="text-[9px] text-gray-500  bg-[#F5F5F5] rounded-full w-[50px] mx-auto font-bold">JBJB</div>
+                 <h3 className="text-center text-[9px] text-gray-800">&nbsp;</h3>
+                <div className="text-2xl font-bold text-gray-500 ">{goalData.new}</div>
+                <div className="text-[9px] text-gray-500">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3]">
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border border-[#e8edf3]">
               <div className="text-center">
-                 <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
-                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.cancelDelete}</div>
-                <div className="text-sm text-gray-500">รายการ</div>
+                 <div className="text-[9px] text-gray-500  bg-[#F5F5F5] rounded-full w-[50px] mx-auto font-bold">JBJB</div>
+                 <h3 className="text-center text-[9px] text-gray-800">&nbsp;</h3>
+                <div className="text-2xl font-bold text-gray-500 ">{goalData.cancelDelete}</div>
+                <div className="text-[9px] text-gray-500">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3]">
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border border-[#e8edf3]">
               <div className="text-center">
-                 <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
-                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.followReturn}</div>
-                <div className="text-sm text-gray-500">รายการ</div>
+                 <div className="text-[9px] text-gray-500  bg-[#F5F5F5] rounded-full w-[50px] mx-auto font-bold">JBJB</div>
+                 <h3 className="text-center text-[9px] text-gray-800">&nbsp;</h3>
+                <div className="text-2xl font-bold text-gray-500 ">{goalData.followReturn}</div>
+                <div className="text-[9px] text-gray-500">รายการ</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3]">
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border border-[#e8edf3]">
               <div className="text-center">
-                 <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
-                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.referPending}</div>
-                <div className="text-sm text-gray-500 mb-1">รายการ</div>
+                 <div className="text-[9px] text-gray-500  bg-[#F5F5F5] rounded-full w-[50px] mx-auto font-bold">JBJB</div>
+                <div className="text-2xl font-bold text-gray-500 ">{goalData.referPending}</div>
+                <div className="text-[9px] text-gray-500 ">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
-                <div className="text-xs text-gray-400 mt-1">0 บาท</div>
+                <div className="text-[12px] text-gray-400 mt-1 font-bold">0 บาท</div>
               </div>
             </div>
-            <div className="bg-white rounded-lg  flex justify-center items-center h-31 resize border border-[#e8edf3]">
+            <div className="bg-white rounded-lg  flex justify-center items-center h-26 resize border border-[#e8edf3]">
               <div className="text-center">
-                <div className="text-[10px] text-gray-500 mb-1 bg-[#F5F5F5] rounded-full w-[50px] mx-auto">JBJB</div>
-                <div className="text-2xl font-bold text-gray-500 mb-1">{goalData.bookCompleted}</div>
-                <div className="text-sm text-gray-500 mb-1">รายการ</div>
+                <div className="text-[9px] text-gray-500  bg-[#F5F5F5] rounded-full w-[50px] mx-auto font-bold">JBJB</div>
+                <div className="text-2xl font-bold text-gray-500 ">{goalData.bookCompleted}</div>
+                <div className="text-[9px] text-gray-500 ">รายการ</div>
                 <hr className="border-[#e8edf3] w-[100px] mx-auto" />
-                <div className="text-[12px] text-gray-400 mt-1">12,223,233 บาท</div>
+                <div className="text-[12px] text-gray-400 mt-1 font-bold">1,222,223,233 บาท</div>
               </div>
             </div>
           </div>
