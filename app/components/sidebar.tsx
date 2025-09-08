@@ -51,7 +51,7 @@ return (
   </div> */}
 
   {/* Menu Items */}
-  <nav className="flex flex-col px-4">
+  <nav className="flex flex-col px-2">
    {menuItems.map((item, index) => {
     const Icon = item.icon;
     return (
