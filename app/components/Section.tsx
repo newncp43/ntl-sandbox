@@ -1,5 +1,9 @@
 import React from 'react';
 import { Check } from 'lucide-react';
+import {
+  CheckCircleOutlined,
+  DoubleRightOutlined
+} from '@ant-design/icons';
 
 
 // Stepper Component
@@ -7,22 +11,29 @@ interface StepSection {
   id: number;
   label: string;
   status: 'completed' | 'current' | 'pending';
+  salesToolType?: string;
 }
 
-interface StepSection {
+interface SectionStep {
+  salesToolType: string,
   steps: StepSection[];
 }
 
-const Stepper: React.FC<StepSection> = ({ steps }) => {
+
+const Stepper: React.FC<SectionStep> = ({ salesToolType, steps }) => {
+  const listSection = steps.find(s => s.salesToolType === salesToolType);
+  const tempSection : StepSection[]  = listSection.steps;
+
+
   return (
     <nav className="flex items-center w-full" aria-label="Progress">
-      {steps.map((step, index) => (
+      {tempSection.map((step, index) => (
         <React.Fragment key={step.id}>
           {/* Step */}
           
           {/* Label */}
           <div className={
-              `py-2 px-3 rounded-lg border-2 flex
+              `inline-block text-center flex-1 py-2 rounded-lg border-2 flex items-center text-sm
                 ${step.status === 'completed' 
                   ? 'bg-blue-600 border-blue-600 text-white' 
                   : step.status === 'current'
@@ -32,7 +43,7 @@ const Stepper: React.FC<StepSection> = ({ steps }) => {
               `}>
                 {/* <div className="pr-2"> */}
                   <button 
-                    className={`w-6 h-6 rounded-full border-2 transition-colors ${
+                    className={`w-4 h-4 mr-1 rounded-full border-2 transition-colors ${
                       step.status === 'completed'
                       ? 'bg-blue-600 border-blue-600'
                       : step.status === 'current'
@@ -45,7 +56,7 @@ const Stepper: React.FC<StepSection> = ({ steps }) => {
                     )}
                     {
                     step.status === 'completed' && (
-                      <Check className="w-4 h-4" />
+                      <CheckCircleOutlined style={{ fontSize: '16px'}}/>
                     )
                     }
                   </button>
@@ -55,9 +66,15 @@ const Stepper: React.FC<StepSection> = ({ steps }) => {
             
 
           {/* Connector Line */}
-          {index < steps.length - 1 && (
-            <div className="flex-1 mx-2">
-              <div
+          {index < tempSection.length - 1 && (
+            <div className="flex">
+              <DoubleRightOutlined style={{ fontSize: '20px', color: `
+                  ${tempSection[index + 1].status === 'completed' || step.status === 'completed'
+                    ? '#4F79F6'
+                    : '#BFC7CF'
+                  }
+                `}}/>
+              {/* <div
                 className={`
                   h-0.5 transition-all duration-200
                   ${steps[index + 1].status === 'completed' || step.status === 'completed'
@@ -65,8 +82,8 @@ const Stepper: React.FC<StepSection> = ({ steps }) => {
                     : 'bg-gray-300'
                   }
                 `}
-              />
-            </div>
+              />*/}
+            </div> 
           )}
         </React.Fragment>
       ))}
@@ -75,4 +92,4 @@ const Stepper: React.FC<StepSection> = ({ steps }) => {
 };
 
 export default Stepper;
-export type { StepperStep };
+export type { SectionStep };

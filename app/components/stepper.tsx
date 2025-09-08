@@ -13,7 +13,7 @@ interface StepperProps {
 
 const Stepper: React.FC<StepperProps> = ({ steps }) => {
   return (
-    <nav className="flex items-center justify-between w-full max-w-4xl mx-auto py-8" aria-label="Progress">
+    <nav className="flex items-center justify-between w-full max-w-4xl mx-auto py-5" aria-label="Progress">
       {steps.map((step, index) => (
         <React.Fragment key={step.id}>
           {/* Step */}

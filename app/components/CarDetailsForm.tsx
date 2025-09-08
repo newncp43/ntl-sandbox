@@ -19,6 +19,10 @@ interface VehicleFormData {
   plateDigits: string;
   plateProvince: string;
 }
+interface options {
+  label: string;
+  value?: string;
+}
 
 const VehicleDataForm: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState(true);
@@ -26,28 +30,66 @@ const VehicleDataForm: React.FC = () => {
     productIntroduced: false,
     customerHasCar: null,
 		customerWantsToSell: null,
-		carType: 'Car',
-    brand: 'Toyota',
-    model: 'Camry',
-    type: 'Sedan',
-    doors: '4 ประตู',
-    year: '2015',
-    gear: 'Auto',
-    submodel: 'SE Nightshade Hybrid',
-    plateNumber: 'กข',
-    plateDigits: '1234',
-    plateProvince: 'กกก'
+		carType: '',
+    brand: '',
+    model: '',
+    type: '',
+    doors: '',
+    year: '',
+    gear: '',
+    submodel: '',
+    plateNumber: '',
+    plateDigits: '',
+    plateProvince: ''
   });
 
-  const carTypeOption = ['Car', 'Pick-up', 'Motorcycle', 'Land'];
-  const brandOptions = ['Toyota', 'Honda', 'Nissan', 'Mazda', 'BMW', 'Mercedes'];
-  const modelOptions = ['Camry', 'Corolla', 'Vios', 'Yaris', 'Prius'];
-  const typeOptions = ['Sedan', 'SUV', 'Hatchback', 'Pickup', 'Coupe'];
-  const doorOptions = ['2 ประตู', '4 ประตู', '5 ประตู'];
-  const yearOptions = Array.from({ length: 20 }, (_, i) => (2024 - i).toString());
-  const gearOptions = ['Auto', 'Manual', 'CVT'];
-  const submodelOptions = ['SE Nightshade Hybrid', 'LE', 'XLE', 'Limited', 'Platinum'];
-  const plateProvinceOptions = ['กกก', 'กทม', 'นบ', 'นท', 'ปท'];
+  const carTypeOption = [
+    {label: 'เลือกประเภท'},
+    {label: 'Car', value: 'Car'},
+    {label: 'Pick-up', value: 'Pick-up'},
+    {label: 'Motorcycle', value: 'Motorcycle' }
+  ];
+  const brandOptions = [
+    {label: 'เลือกยี่ห้อ (Brand)' },
+    {label: 'Toyota', value: 'Toyota'},
+    {label: 'Honda', value: 'Honda'},
+    {label: 'Nissan', value: 'Nissan'},
+    {label: 'Mazda', value: 'Mazda'},
+    {label: 'BMW', value: 'BMW'},
+    { label: 'Mercedes', value: 'Mercedes' }
+  ];
+  const modelOptions = [
+    {label: 'เลือกรุ่น (Model)' },
+    {label: 'Camry', value: 'Camry'},
+    {label: 'Corolla', value: 'Corolla'},
+    {label: 'Vios', value: 'Vios'},
+    {label: 'Yaris', value: 'Yaris'},
+    { label: 'Prius', value: 'Prius' }
+  ];
+  // const yearOptions = Array.from({ length: 20 }, (_, i) => (2024 - i).toString());
+  const yearOptions = [
+    {label: 'เลือกปี (Year)' },
+    {label: '2024', value: '2024'},
+    {label: '2025', value: '2025'},
+  ];
+  const gearOptions = [
+    { label: 'เลือกเกียร์ (Gear)' },
+    { label: 'Auto', value: 'Auto' },
+    { label: 'Manual', value: 'Manual' },
+    { label: 'CVT', value: 'CVT' }
+  ];
+  const ccOption = [
+    { label: 'เลือก CC เครื่องยนต์' },
+    { label: '1.2', value: '1.2' },
+    { label: '1.5', value: '1.5' },
+    { label: '2.0', value: '2.0' }
+  ];
+  const plateProvinceOptions = [
+    { label: 'เลือกจังหวัด' },
+    { label: 'กรุงเทพมหานคร', value: 'กรุงเทพมหานคร' },
+    { label: 'ชลบุรี', value: 'ชลบุรี' },
+    { label: 'นนทบุรี', value: 'นนทบุรี' }
+  ];
 
   const handleRadioChange = (field: 'customerHasCar' | 'customerWantsToSell', value?: 'yes' | 'no') => {
     setFormData(prev => ({
@@ -63,10 +105,11 @@ const VehicleDataForm: React.FC = () => {
     }));
   };
 
-  const handleInputChange = (field: keyof VehicleFormData, value: string) => {
+  const handleInputChange = (field: keyof VehicleFormData, value: string, event) => {
+    let val = event.target.value;
     setFormData(prev => ({
       ...prev,
-      [field]: value
+      [field]: val
     }));
   };
 
@@ -76,13 +119,13 @@ const VehicleDataForm: React.FC = () => {
   };
 	const SelectCustom: React.FC<{
 		defaultValue: string;
-		value: string;
-		options: string[];
+		value?: string;
+		options: options[];
 		onChange: (value: string) => void;
 		placeholder?: string;
 	}> = ({ defaultValue, value, options, onChange }) => (
-		<Select.Root defaultValue={value} onValueChange={onChange}>
-      <Select.Trigger className="inline-flex items-center justify-between rounded-md border border-gray-300 px-4 py-2 w-48 bg-white text-black shadow-sm">
+		<Select.Root defaultValue={value ? value : defaultValue} onValueChange={onChange}>
+      <Select.Trigger className={`inline-flex items-center justify-between rounded-md border border-gray-300 px-4 py-2 w-48 bg-white shadow-sm text-sm ${(value == 'nodata' || value == '') ?  'text-neutral-300' : 'text-black' }`} >
         <Select.Value />
         <ChevronDown className="h-4 w-4 opacity-50 z-0" />
       </Select.Trigger>
@@ -91,11 +134,11 @@ const VehicleDataForm: React.FC = () => {
         <Select.Viewport className="p-1 z-40">
           {options.map((opt) => (
             <Select.Item
-              key={opt}
-              value={opt}
-              className="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center"
+              key={opt.label}
+              value={opt.value ?? 'nodata'}
+              className="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center text-sm"
             >
-              <Select.ItemText>{opt}</Select.ItemText>
+              <Select.ItemText>{opt.label}</Select.ItemText>
               <Select.ItemIndicator>
                 <Check className="h-4 w-4 ml-2" />
               </Select.ItemIndicator>
@@ -126,62 +169,42 @@ const VehicleDataForm: React.FC = () => {
 				</div>
         {/* Form Content */}
         {isExpanded && (
-          <div className="px-2 py-4 space-y-4">
+          <div className="px-6 py-6 space-y-4">
             {/* Question 5 */}
             <div className="grid grid-cols-2">
 							<div className="col-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									5. นำเข้าข้อมูล Product แล้วสิทธิ์สินเชื่อเพื่อคนมีรถ
+								<p className="text-gray-700 text-sm">
+									3. ประเภทหลักประกันของลูกค้าเป็นประเภทใดคะ/ครับ
 								</p>
-							</div>
+              </div>
+              <div className='col-2 text-right'>
+                <SelectCustom
+									defaultValue="nodata"
+                  value={formData.carType}
+                  options={carTypeOption}
+                  onChange={(value) => handleSelectChange('carType', value)}
+                />
+              </div>
             </div>
 
 						{/* Question 6 */}
 						<div className="grid grid-cols-2">
 							<div className="col-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									6. รถคันนี้เป็นชื่อของลูกค้าใช่ไหมคะ/ครับ
+								<p className="text-gray-700 text-sm">
+									4. หลักประกันผ่อนหมดหรือยังคะ/ครับ
 								</p>
 							</div>
 							<div className="col-2">
-								<div className='text-right'>
-									<button
-                    onClick={() => handleRadioChange('customerHasCar', formData.customerHasCar || undefined)}
-                    className={`px-4 py-2 font-bold border border-blue-500 rounded-lg hover:bg-blue-600 hover:text-white min-w-[84px] ${ (formData.customerHasCar === null || formData.customerHasCar === 'yes') ? 'text-blue-500 bg-white' : 'text-white bg-blue-500' }`}
-                  >
-                    ใช่
-                  </button>
-									<button
-                    onClick={() => handleRadioChange('customerHasCar', formData.customerHasCar || undefined)}
-                    className={`m-1 px-4 py-2 font-bold border border-red-500 rounded-lg hover:bg-red-500 hover:text-white min-w-[84px] ${ (formData.customerHasCar === null || formData.customerHasCar === 'yes') ? 'text-white bg-red-500' : 'text-red-500 bg-white' }`}
-                  >
-                    ไม่ใช่
-                  </button>
-								</div>
-							</div>
-            </div>
-
-						{/* Question 7 */}
-						<div className="grid grid-cols-2">
-							<div className="col-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									7. รถคันนี้ผ่อนหมดหรือยังคะ/ครับ
-								</p>
-							</div>
-							<div className="col-2">
-								<div className='text-right'>
+                <div className='text-right'>
 									<button
                     onClick={() => handleRadioChange('customerWantsToSell', formData.customerWantsToSell || undefined)}
-                    className={`px-4 py-2 font-bold border border-blue-500 rounded-lg hover:bg-blue-600 hover:text-white min-w-[84px] ${ (formData.customerWantsToSell === null || formData.customerWantsToSell === 'yes') ? 'text-blue-500 bg-white' : 'text-white bg-blue-500' }`}
+                    className={`px-4 py-2 font-bold text-sm border border-blue-500 rounded-lg hover:bg-blue-600 hover:text-white min-w-[84px] ${ (formData.customerWantsToSell === null || formData.customerWantsToSell === 'yes') ? 'text-blue-500 bg-white' : 'text-white bg-blue-500' }`}
                   >
                     หมดแล้ว
                   </button>
 									<button
                     onClick={() => handleRadioChange('customerWantsToSell', formData.customerWantsToSell || undefined)}
-                    className={`m-1 px-4 py-2 font-bold border border-red-500 rounded-lg hover:bg-red-500 hover:text-white min-w-[84px] ${ (formData.customerWantsToSell === null || formData.customerWantsToSell === 'yes') ? 'text-white bg-red-500' : 'text-red-500 bg-white' }`}
+                    className={`m-1 px-4 py-2 font-bold text-sm border border-red-500 rounded-lg hover:bg-red-500 hover:text-white min-w-[84px] ${ (formData.customerWantsToSell === null || formData.customerWantsToSell === 'yes') ? 'text-white bg-red-500' : 'text-red-500 bg-white' }`}
                   >
                     ยังไม่หมด
                   </button>
@@ -189,165 +212,142 @@ const VehicleDataForm: React.FC = () => {
 							</div>
             </div>
 
-						{/* Question 8 - Brand */}
 						<div className="grid grid-cols-2">
 							<div className="col-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									8. ประเภทประกันของลูกค้าเป็นประเภทใดคะ/ครับ
+								<p className="text-gray-700 text-sm">
+									5. ยี่ห้อรถของลูกค้า (Brand) อะไรคะ/ครับ
 								</p>
 							</div>
-							<div className="col-2 text-right">
-								<SelectCustom
-									defaultValue="Car"
-                  value={formData.carType}
-                  options={carTypeOption}
-                  onChange={(value) => handleSelectChange('carType', value)}
-                />
-							</div>
-						</div>
-						{/* Question 9 - Brand */}
-						<div className="grid grid-cols-2">
-							<div className="col-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									9. ยี่ห้อรถของลูกค้า (Brand) อะไรคะ/ครับ
-								</p>
-							</div>
-							<div className="col-2 text-right">
-								<SelectCustom
-									defaultValue="Toyota"
+              <div className="col-2 text-right">
+                <SelectCustom
+									defaultValue="nodata"
                   value={formData.brand}
                   options={brandOptions}
                   onChange={(value) => handleSelectChange('brand', value)}
                 />
 							</div>
-						</div>
-						{/* Question 10 - Model */}
-						<div className="grid grid-cols-2">
+            </div>
+
+            <div className="grid grid-cols-2">
 							<div className="col-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									10. รุ่นรถของลูกค้า (Model) อะไรคะ/ครับ
+								<p className="text-gray-700 text-sm">
+									6. รุ่นรถของลูกค้า (Model) อะไรคะ/ครับ
 								</p>
 							</div>
 							<div className="col-2 text-right">
-								<SelectCustom
-									defaultValue="Camry"
+                <SelectCustom
+									defaultValue="nodata"
                   value={formData.model}
                   options={modelOptions}
                   onChange={(value) => handleSelectChange('model', value)}
                 />
 							</div>
-						</div>
-						{/* Question 11 - Type */}
-						<div className="grid grid-cols-2">
+            </div>
+            
+            <div className="grid grid-cols-2">
 							<div className="col-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									11. ประเภทรถ (Type) อะไรคะ/ครับ
+								<p className="text-gray-700 text-sm">
+									7. รถของลูกค้ากี่ปี (Year) คะ
 								</p>
 							</div>
 							<div className="col-2 text-right">
-								<SelectCustom
-									defaultValue="Sedan"
-                  value={formData.type}
-                  options={typeOptions}
-                  onChange={(value) => handleSelectChange('type', value)}
-                />
-							</div>
-						</div>
-						{/* Question 12 - Door */}
-						<div className="grid grid-cols-2">
-							<div className="cols-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									12. รถของลูกค้ากี่ประตู (Door) คะ/ครับ
-								</p>
-							</div>
-							<div className="col-2 text-right">
-								<SelectCustom
-									defaultValue="2 ประตู"
-                  value={formData.doors}
-                  options={doorOptions}
-                  onChange={(value) => handleSelectChange('doors', value)}
-                />
-							</div>
-						</div>
-						{/* Question 13 - Year */}
-						<div className="grid grid-cols-2">
-							<div className="cols-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									13. รถของลูกค้ากี่ปี (Year) คะ/ครับ
-								</p>
-							</div>
-							<div className="col-2 text-right">
-								<SelectCustom
-									defaultValue="2024"
+                <SelectCustom
+									defaultValue="nodata"
                   value={formData.year}
                   options={yearOptions}
                   onChange={(value) => handleSelectChange('year', value)}
                 />
 							</div>
 						</div>
-						{/* Question 14 - Gear */}
-						<div className="grid grid-cols-2">
-							<div className="cols-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									14. เกียร์รถของลูกค้า (Gear) เป็นแบบไหนคะ/ครับ
+
+            <div className="grid grid-cols-2">
+							<div className="col-1">
+								<p className="text-gray-700 text-sm">
+									8. เกียร์รถของลูกค้า (Gear) เป็นแบบไหนคะ/ครับ
 								</p>
 							</div>
 							<div className="col-2 text-right">
-								<SelectCustom
-									defaultValue="Auto"
+                <SelectCustom
+									defaultValue="nodata"
                   value={formData.gear}
                   options={gearOptions}
                   onChange={(value) => handleSelectChange('gear', value)}
                 />
 							</div>
-						</div>
-						{/* Question 15 - Submodel */}
-						<div className="grid grid-cols-2">
-							<div className="cols-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									15.  รุ่นย่อยของลูกค้า (Submodel) เป็นแบบไหนคะ/ครับ
+            </div>
+
+
+            <div className="grid grid-cols-2">
+							<div className="col-1">
+								<p className="text-gray-700 text-sm">
+									9. เครื่องยนต์ของลูกค้ากี่ CC คะ/ครับ
 								</p>
 							</div>
 							<div className="col-2 text-right">
 								<SelectCustom
-									defaultValue="SE Nightshade Hybrid"
-                  value={formData.submodel}
-                  options={submodelOptions}
-                  onChange={(value) => handleSelectChange('submodel', value)}
+									defaultValue="nodata"
+                  value={formData.type}
+                  options={ccOption}
+                  onChange={(value) => handleSelectChange('type', value)}
                 />
 							</div>
-						</div>
-						{/* Question 16 - License Plate */}
-						<div className="grid grid-cols-2">
+            </div>
+            
+            <div className="grid grid-cols-2">
 							<div className="cols-1">
-								<p className="text-gray-700">
-									<span className="text-red-500">*</span>
-									16. ทะเบียนรถของลูกค้า
+								<p className="text-gray-700 text-sm">
+									10. ขอทราบหมวดอักษรของทะเบียนรถของลูกค้าค่ะ/ครับ
 								</p>
 							</div>
 							<div className="col-2 text-right">
-								<SelectCustom
-									defaultValue="กกก"
+                <input
+                  type="text"
+                  placeholder='หมวดอักษร'
+                  value={formData.plateNumber}
+                  onChange={(event) =>  handleInputChange('plateNumber', '', event)}
+                  className="px-4 py-2 w-48 bg-white shadow-sm text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+							</div>
+            </div>
+            
+            <div className="grid grid-cols-2">
+							<div className="cols-1">
+								<p className="text-gray-700 text-sm">
+									11. ขอทราบเลขทะเบียนรถของลูกค้าค่ะ/ครับ
+								</p>
+							</div>
+							<div className="col-2 text-right">
+                <input
+                  type="text"
+                  placeholder='เลขทะเบียน'
+                  value={formData.plateDigits}
+                  onChange={(event) =>  handleInputChange('plateDigits', '', event)}
+                  className="px-4 py-2 w-48 bg-white shadow-sm text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+							</div>
+            </div>
+            
+            <div className="grid grid-cols-2">
+							<div className="cols-1">
+								<p className="text-gray-700 text-sm">
+									12. เขอทราบจังหวัดทะเบียนรถของลูกค้าค่ะ/ครับ
+								</p>
+							</div>
+							<div className="col-2 text-right">
+                <SelectCustom
+									defaultValue="nodata"
                   value={formData.plateProvince}
                   options={plateProvinceOptions}
                   onChange={(value) => handleSelectChange('plateProvince', value)}
                 />
 							</div>
-						</div>
-
+            </div>
+            
 						{/* Get Ratebook Button */}
 						<div className="flex justify-end">
               <button
                 onClick={handleGetRatebook}
-                className="bg-blue-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                className="bg-blue-600 w-48 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
               >
                 Get Ratebook
               </button>
