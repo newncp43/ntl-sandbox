@@ -36,8 +36,8 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
         {/* Right Side - User Controls */}
         <div className="flex items-center space-x-4">
           {/* Voice Toggle */}
-          <div className="flex items-center space-x-2 bg-[#F3F6F9] px-3 py-1 rounded-full">
-            <span className="text-sm text-[#1B222B]">Voice</span>
+          <div className="flex items-center space-x-2 bg-[#F3F6F9] px-2 py-1 rounded-full">
+            <span className="text-sm text-[#1B222B] mr-8">Voice</span>
             <div className="relative">
               <input 
                 type="checkbox" 
@@ -47,7 +47,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
               />
               <div 
                 className={`relative w-10 h-6 rounded-full shadow-inner cursor-pointer transition-colors duration-200 ${
-                  voiceEnabled ? 'bg-green-400' : 'bg-gray-300'
+                  voiceEnabled ? 'bg-[#44BD85]' : 'bg-gray-300'
                 }`}
                 onClick={() => setVoiceEnabled(!voiceEnabled)}
               >
@@ -61,7 +61,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
           </div>
 
           {/* Non-Voice Toggle */}
-          <div className="flex items-center space-x-2 bg-[#F3F6F9] px-3 py-1 rounded-full">
+          <div className="flex items-center space-x-2 bg-[#F3F6F9] px-2 py-1 rounded-full">
             <span className="text-sm text-[#1B222B]">Non-Voice</span>
             <div className="relative">
               <input 
@@ -72,7 +72,7 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
               />
               <div 
                 className={`relative w-10 h-6 rounded-full shadow-inner cursor-pointer transition-colors duration-200 ${
-                  nonVoiceEnabled ? 'bg-green-400' : 'bg-gray-300'
+                  nonVoiceEnabled ? 'bg-[#44BD85]' : 'bg-gray-300'
                 }`}
                 onClick={() => setNonVoiceEnabled(!nonVoiceEnabled)}
               >

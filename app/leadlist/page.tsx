@@ -17,10 +17,7 @@ import EmployeeModal from "../components/EmployeeModal";
 import SearchFiltersModal from "../components/SearchFilters";
 import Link from "next/link";
 import Breadcrumb from "../components/breadcrumb";
-import { DatePicker, Space, TimePicker, TimeRangePickerProps } from "antd";
-import dayjs, { Dayjs } from "dayjs";
-import dayTh from "dayjs/locale/th";
-import th from "antd/es/date-picker/locale/th_TH";
+import ThaiDatePicker from '../components/ThaiDatePicker';
 
 interface Lead {
   id: string;
@@ -42,6 +39,11 @@ interface Lead {
   hotLead: boolean;
   agentName: string;
   team: string;
+}
+
+interface DateRange {
+  start: Date | null;
+  end: Date | null;
 }
 
 interface LeadData {
@@ -70,55 +72,17 @@ const breadcrumbItems: BreadcrumbItem[] = [
   { label: "หน้าหลัก", href: "/" },
   { label: "Dashboard", href: "/agentdashboard" },
 ];
-
-const { RangePicker } = DatePicker;
-
-const buddhistLocale: typeof th = {
-  ...th,
-  lang: {
-    ...th.lang,
-    fieldDateFormat: "BBBB-MM-DD",
-    fieldDateTimeFormat: "BBBB-MM-DD HH:mm:ss",
-    yearFormat: "BBBB",
-    cellYearFormat: "BBBB",
-  },
-};
-
-const handleRangeChange = (
-  dates: null | (Dayjs | null)[],
-  dateStrings: string[]
-) => {
-  if (dates) {
-    console.log("Range from:", dates[0], "to:", dates[1]);
-    console.log("Range strings:", dateStrings);
-  } else {
-    console.log("Range cleared");
-  }
-};
-
-const rangePresets: TimeRangePickerProps["presets"] = [
-  { label: "Last 7 Days", value: [dayjs().add(-7, "d"), dayjs()] },
-  { label: "Last 14 Days", value: [dayjs().add(-14, "d"), dayjs()] },
-  { label: "Last 30 Days", value: [dayjs().add(-30, "d"), dayjs()] },
-  { label: "Last 90 Days", value: [dayjs().add(-90, "d"), dayjs()] },
-];
-
 const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
   const [sortField, setSortField] = useState<string>("");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
   const [showModal, setShowModal] = useState(false);
   const [showLeadModal, setShowLeadModal] = useState(false);
   const [showEmployeeModal, setShowEmployeeModal] = useState(false);
-
   // --- input states (what user types / visible inputs) ---
-  const [dateFrom, setDateFrom] = useState<string>("");
-  const [dateTo, setDateTo] = useState<string>("");
   const [agentNameFilter, setAgentNameFilter] = useState<string>("");
   const [teamFilter, setTeamFilter] = useState<string>("");
 
   // --- applied filters (used by the table) ---
-  const [appliedDateFrom, setAppliedDateFrom] = useState<string>("");
-  const [appliedDateTo, setAppliedDateTo] = useState<string>("");
   const [appliedAgentName, setAppliedAgentName] = useState<string>("");
   const [appliedTeam, setAppliedTeam] = useState<string>("");
 
@@ -128,6 +92,26 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [itemsPerPage, setItemsPerPage] = useState<number>(10);
   const tableWrapperRef = useRef<HTMLDivElement | null>(null);
+  const [startDate, setStartDate] = useState<string>("01/02/2568");
+  const [endDate, setEndDate] = useState<string>("20/02/2568");
+  const [dateRange, setDateRange] = useState<DateRange>({
+    start: parseThaiDate("01/02/2568"),
+    end: parseThaiDate("20/02/2568")
+  });
+
+  function parseThaiDate(dateStr: string): Date | null {
+    const parts = dateStr.split('/');
+    if (parts.length !== 3) return null;
+    const day = parseInt(parts[0]);
+    const month = parseInt(parts[1]) - 1;
+    const year = parseInt(parts[2]) - 543; // แปลงจากปี พ.ศ. เป็น ค.ศ.
+    return new Date(year, month, day);
+  }
+
+  const handleDateRangeChange = (range: DateRange) => {
+    setDateRange(range);
+  };
+
 
   const baseLeads: Lead[] = [
     {
@@ -325,7 +309,11 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       ) {
         return false;
       }
-      if (appliedDateFrom || appliedDateTo) {
+      
+      // เพิ่ม date filtering logic ถ้าต้องการ
+      if (dateRange.start || dateRange.end) {
+        // สามารถเพิ่ม logic สำหรับ filter ตามวันที่ได้ที่นี่
+        // โดยแปลง lead.assignedDate ให้เป็น Date และเปรียบเทียบกับ dateRange
       }
 
       return true;
@@ -356,8 +344,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
   }, [
     appliedAgentName,
     appliedTeam,
-    appliedDateFrom,
-    appliedDateTo,
+    dateRange, // เปลี่ยนจาก appliedDateFrom, appliedDateTo
     allLeads,
     sortField,
     sortDirection,
@@ -390,20 +377,20 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
   const handleSearch = () => {
     setAppliedAgentName(agentNameFilter);
     setAppliedTeam(teamFilter);
-    setAppliedDateFrom(dateFrom);
-    setAppliedDateTo(dateTo);
     setCurrentPage(1);
   };
 
   const handleClearFilters = () => {
     setAgentNameFilter("");
     setTeamFilter("");
-    setDateFrom("");
-    setDateTo("");
+    setStartDate("01/02/2568");
+    setEndDate("20/02/2568");
+    setDateRange({
+      start: parseThaiDate("01/02/2568"),
+      end: parseThaiDate("20/02/2568")
+    });
     setAppliedAgentName("");
     setAppliedTeam("");
-    setAppliedDateFrom("");
-    setAppliedDateTo("");
     setCurrentPage(1);
   };
 
@@ -546,22 +533,21 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
             <div className="flex items-center space-x-2">
               <button
                 onClick={() => setShowAdvancedFilters(true)}
-                className="flex items-center px-4 py-2 border-none rounded-md hover:bg-gray-50 bg-[#E9EFFD] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                className="flex items-center px-4 py-1.5 border-none rounded-md hover:bg-gray-50 bg-[#E9EFFD] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               >
-                <FunnelIcon className="w-6 h-6 mr-2 text-blue-500" />
+                <FunnelIcon className="w-6 h-6 text-blue-500" />
                 <span className="text-sm font-medium text-gray-700">
-                  ฟิลเตอร์
                 </span>
               </button>
               <button
                 onClick={handleClearFilters}
-                className="flex items-center px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50"
+                className="flex text-sm items-center font-bold text-[#4F79F6] px-8 py-1.5 border border-[#4F79F6] rounded-md "
               >
                 เคลียร์
               </button>
               <button
                 onClick={handleSearch}
-                className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                className="flex text-sm items-center px-8 font-bold py-1.5 bg-[#4F79F6] text-white rounded-md "
               >
                 ค้นหา
               </button>
@@ -573,27 +559,26 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
         <div className="px-6 py-4 border-gray-200">
           <div className="grid grid-cols-12 mb-4 items-stretch"> {/* <-- items-stretch */}
             {/* RangePicker column with vertical border (md and up) */}
-            <div className="col-span-12 md:col-span-6 flex items-center min-w-0 bg-white border-[#e8edf3] rounded px-2 py-0 md:pr-4 md:border-r md:border-gray-200 h-full">
-              <span className="block text-sm font-medium text-gray-700 whitespace-nowrap truncate mr-2">
-                Opportunity ของวันที่ที่ Assign :
+            <div className="col-span-12 md:col-span-6 flex items-center min-w-0 bg-white border-[#e8edf3] rounded py-0 md:pr-4 md:border-r md:border-gray-200 h-full">
+              <span className="block text-sm font-bold text-gray-700 whitespace-nowrap truncate mr-2">
+                Opportunity ของฉันที่ :
               </span>
               <div className="flex-1 min-w-0">
-                <RangePicker
-                  className="custom-rangepicker"
-                  presets={rangePresets}
-                  locale={buddhistLocale}
-                  onChange={handleRangeChange}
-                  format="BBBB-MM-DD"
-                  style={{ width: "100%" }}
-                  size="large"
-                />
+                <ThaiDatePicker
+                  startValue={startDate}
+                  endValue={endDate}
+                  onStartChange={setStartDate}
+                  onEndChange={setEndDate}
+                  dateRange={dateRange}
+                  onDateRangeChange={handleDateRangeChange}
+                />   
               </div>
             </div>
 
             {/* Agent select — add left padding so it doesn't touch the border */}
             <div className="col-span-12 md:col-span-3 select-floating bg-white border-[#e8edf3] rounded md:pl-4">
               <select
-                className="select bg-white w-full text-sm px-2 h-10"
+                className="select bg-white w-full text-sm px-2"
                 aria-label="Agent name"
                 id="selectAgent"
               >
@@ -628,13 +613,6 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       <div className="px-6 py-4 flex items-center justify-between">
         <div className="flex items-cente">
           <h2 className="text-lg font-semibold">รายการค้นหา</h2>
-          <span className="text-sm text-gray-600">
-            ผลการค้นหา{" "}
-            <span className="font-semibold text-blue-600">
-              {filteredLeads.length}
-            </span>{" "}
-            รายการ
-          </span>
         </div>
         <div className="flex items-center space-x-2">
           {/* <button 
@@ -644,6 +622,13 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
             <PlusIcon className="w-4 h-4 mr-2" />
             เพิ่ม Lead
           </button> */}
+          <span className="text-sm text-gray-600">
+            ผลการค้นหา{" "}
+            <span className="font-semibold text-blue-600">
+              {filteredLeads.length}
+            </span>{" "}
+            รายการ
+          </span>
           <button
             onClick={handleOpenLeadModal}
             className="p-2 text-blue-600 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors"
@@ -1043,26 +1028,30 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       />
 
       {/* Advanced Filters Modal (SearchFiltersModal) */}
-      <SearchFiltersModal
+     <SearchFiltersModal
         isOpen={showAdvancedFilters}
         onClose={() => setShowAdvancedFilters(false)}
         initialFilters={{
           agentName: agentNameFilter,
           team: teamFilter,
-          district: dateFrom,
-          region: dateTo,
+          district: startDate,  // เปลี่ยนจาก dateFrom เป็น startDate
+          region: endDate,      // เปลี่ยนจาก dateTo เป็น endDate
         }}
         onApply={(filters) => {
           setAgentNameFilter(filters.agentName || "");
           setTeamFilter(filters.team || "");
-          setDateFrom(filters.district || "");
-          setDateTo(filters.region || "");
-
+          setStartDate(filters.district || "");  // เปลี่ยนจาก setDateFrom เป็น setStartDate
+          setEndDate(filters.region || "");      // เปลี่ยนจาก setDateTo เป็น setEndDate
+          
+          // Update dateRange when filters are applied
+          setDateRange({
+            start: parseThaiDate(filters.district || ""),
+            end: parseThaiDate(filters.region || "")
+          });
+          
           setAppliedAgentName(filters.agentName || "");
           setAppliedTeam(filters.team || "");
-          setAppliedDateFrom(filters.district || "");
-          setAppliedDateTo(filters.region || "");
-
+          // ลบ setAppliedDateFrom และ setAppliedDateTo ออก เพราะใช้ dateRange แทน
           setCurrentPage(1);
           setShowAdvancedFilters(false);
         }}

@@ -341,7 +341,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                     infos={[
                     { label: "Acc Name", value: "mhog" },
                     { label: "Last Msg", value: "Morning" },
-                    { label: "Duration", value: "A12" },
+                    { label: "Duration", value: "00:00:10" },
                     ]}
                 />
                 </div>
@@ -352,7 +352,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                     infos={[
                     { label: "Acc Name", value: "mhog" },
                     { label: "Last Msg", value: "Morning" },
-                    { label: "Duration", value: "A12" },
+                    { label: "Duration", value: "00:00:10" },
                     ]}
                 />
                 </div>
@@ -363,10 +363,22 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                     infos={[
                     { label: "Acc Name", value: "mhog" },
                     { label: "Last Msg", value: "Morning" },
-                    { label: "Duration", value: "A12" },
+                    { label: "Duration", value: "00:00:10" },
                     ]}
                 />
                 </div>
+                <div className="mt-3">
+                  <MyWork
+                    title="New (3)"
+                    badgeImageSrc="line.svg" 
+                    infos={[
+                    { label: "Acc Name", value: "mhog" },
+                    { label: "Last Msg", value: "Morning" },
+                    { label: "Duration", value: "00:00:10" },
+                    ]}
+                />
+                </div>
+                
               </div>
             )}
           </>

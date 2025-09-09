@@ -45,6 +45,12 @@ const MOCK_MESSAGES: MessageItem[] = [
     name: "Jaidee Mhee",
     timestamp: "08/07/2568 09:45",
     subtitle: "Marisa Sannarong | 0y, 0m 5d"
+  },
+  {
+    id: "6",
+    name: "Jaidee Mhee",
+    timestamp: "08/07/2568 09:45",
+    subtitle: "Marisa Sannarong | 0y, 0m 5d"
   }
 ];
 
