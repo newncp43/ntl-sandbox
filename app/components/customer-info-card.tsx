@@ -27,6 +27,7 @@ interface CustomerData {
   line: string;
   bucket: string;
   pdpaConsent: boolean;
+  getRights: boolean;
 }
 
 interface CustomerInfoCardProps {

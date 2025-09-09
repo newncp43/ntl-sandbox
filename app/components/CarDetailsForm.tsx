@@ -105,7 +105,7 @@ const VehicleDataForm: React.FC = () => {
     }));
   };
 
-  const handleInputChange = (field: keyof VehicleFormData, value: string, event) => {
+  const handleInputChange = (field: keyof VehicleFormData, value: string, event: React.ChangeEvent<HTMLInputElement>) => {
     let val = event.target.value;
     setFormData(prev => ({
       ...prev,
@@ -129,7 +129,7 @@ const VehicleDataForm: React.FC = () => {
   }> = ({ defaultValue, value, options, onChange }) => (
     <Select.Root defaultValue={value ? value : defaultValue} onValueChange={onChange}>
       <Select.Trigger disabled={isDisabled}
-        className={`inline-flex items-center justify-between rounded-md border border-gray-300 px-4 py-2 w-48  shadow-sm text-sm ${(value == 'nodata' || value == '') ? 'text-gray-100' : 'text-black'} ${isDisabled ? 'text-gray-300 bg-gray-100' : 'bg-white'}`} >
+        className={`inline-flex items-center justify-between rounded-md border border-gray-300 px-4 py-2 w-48  shadow-sm text-sm ${((value == 'nodata' || value == '') && isDisabled) ? 'text-gray-300 bg-gray-100' : 'text-black '} ${isDisabled ? 'text-gray-300 bg-gray-100' : 'text-gray-100 bg-white'}`} >
         <Select.Value />
         <ChevronDown className="h-4 w-4 opacity-50 z-0" />
       </Select.Trigger>

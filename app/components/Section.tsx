@@ -21,8 +21,8 @@ interface SectionStep {
 
 
 const Stepper: React.FC<SectionStep> = ({ salesToolType, steps }) => {
-  const listSection = steps.find(s => s.salesToolType === salesToolType);
-  const tempSection : StepSection[]  = listSection.steps;
+  // const listSection = steps.find(s => s.salesToolType === salesToolType);
+  const tempSection : StepSection[]  = steps;
 
 
   return (
@@ -93,3 +93,4 @@ const Stepper: React.FC<SectionStep> = ({ salesToolType, steps }) => {
 
 export default Stepper;
 export type { SectionStep };
+export type { StepSection };

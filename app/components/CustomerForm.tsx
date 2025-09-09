@@ -67,7 +67,7 @@ const CustomerForm: React.FC<CustomerInfo> = ({ customer }) => {
     }));
   };
 
-  const handleInputChange = (field: keyof CustomerData, value: string, event) => {
+  const handleInputChange = (field: keyof CustomerData, value: string, event: React.ChangeEvent<HTMLInputElement>) => {
     let val = event.target.value;
     setFormData(prev => ({
       ...prev,

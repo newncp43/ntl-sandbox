@@ -14,12 +14,18 @@ interface VehicleFormData {
 interface CustomerData {
   leadId: string;
   oppId: string;
+  content: string;
+  salesToolType: string;
   name: string;
   type: string;
   prefix: string;
   phone: string;
+  phoneNumber: string;
+  phoneConfirmed: string;
   address: string;
   occupation: string;
+  age: number;
+  province: string;
   facebook: string;
   line: string;
   bucket: string;
@@ -43,6 +49,14 @@ const LoanCalculator: React.FC<CustomerInfo> = ({ customer }) => {
     { label: 'เลือกสิทธิ์' },
     { label: 'Revolving,Topup,ไม่สนใจ', value: 'Revolving,Topup,ไม่สนใจ' }
   ];
+  const [CustomerData, setCustomerData] = useState<CustomerData>(customer);
+
+  const handleSelectChange = (field: keyof CustomerData, value: string) => {
+    setCustomerData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
 
   const SelectCustom: React.FC<{
 		defaultValue: string;
