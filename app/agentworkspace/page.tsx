@@ -323,7 +323,6 @@ export default function AgentworkspacePage() {
             {renderCustomerForm(customerData.salesToolType)}
             {renderLocation(customerData.salesToolType)}
             {renderDocument(customerData.salesToolType)}
-            {/* ปรับส่วนอื่น ๆ ตามขั้นตอนถัดไป */}
           </div>
           
         </div>
