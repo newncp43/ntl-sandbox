@@ -11,12 +11,18 @@ interface VehicleFormData {
 interface CustomerData {
   leadId: string;
   oppId: string;
+  content: string;
+  salesToolType: string;
   name: string;
   type: string;
   prefix: string;
   phone: string;
+  phoneNumber: string;
+  phoneConfirmed: string;
   address: string;
   occupation: string;
+  age: number;
+  province: string;
   facebook: string;
   line: string;
   bucket: string;

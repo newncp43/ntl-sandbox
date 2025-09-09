@@ -11,12 +11,18 @@ interface VehicleFormData {
 interface CustomerData {
   leadId: string;
   oppId: string;
+  content: string;
+  salesToolType: string;
   name: string;
   type: string;
   prefix: string;
   phone: string;
+  phoneNumber: string;
+  phoneConfirmed: string;
   address: string;
   occupation: string;
+  age: number;
+  province: string;
   facebook: string;
   line: string;
   bucket: string;
@@ -35,6 +41,7 @@ const LoanCalculator: React.FC<CustomerInfo> = ({ customer }) => {
   const [formData, setFormData] = useState<VehicleFormData>({
     interested: null
   });
+  const [CustomerData, setCustomerData] = useState<CustomerData>(customer);
   
   const loanTerms = [
     { months: 12, payment: 9500.00 },
@@ -73,6 +80,14 @@ const LoanCalculator: React.FC<CustomerInfo> = ({ customer }) => {
     setFormData(prev => ({
       ...prev,
       [field]: value
+    }));
+  };
+
+  const handleInputChange = (field: keyof CustomerData, value: string, event: React.ChangeEvent<HTMLInputElement>) => {
+    let val = event.target.value;
+    setCustomerData(prev => ({
+      ...prev,
+      [field]: val
     }));
   };
 
@@ -188,7 +203,7 @@ const LoanCalculator: React.FC<CustomerInfo> = ({ customer }) => {
                 <input
                   type="text"
                   placeholder='เบอร์โทร'
-                  value={formData.phoneNumber}
+                  value={customer.phoneNumber}
                   onChange={(event) =>  handleInputChange('phoneNumber', '', event)}
                   className="px-4 py-2 w-48 bg-white shadow-sm text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />

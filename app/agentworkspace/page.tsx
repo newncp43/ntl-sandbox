@@ -3,10 +3,10 @@ import React, { useEffect, useRef, useState, CSSProperties } from 'react';
 import { Car, Section } from 'lucide-react';
 
 import Stepper, { StepperStep } from '../components/stepper';
-import Sections, { SectionStep } from '../components/Section';
+import Sections, { SectionStep, StepSection } from '../components/Section';
 import CustomerInfoCard, { CustomerData } from '../components/customer-info-card';
 import Breadcrumb from '../components/breadcrumb';
-import GreetingForm from '../components/GreetingForm';
+import GreetingForm, { ScriptItem }from '../components/GreetingForm';
 import CarDetailsForm from '../components/CarDetailsForm';
 import CarDetailsFormRevolving from '../components/CarDetailsFormRevolving';
 
@@ -43,7 +43,7 @@ export default function AgentworkspacePage() {
     leadId: 'L1234567890L1234567890L1234567890L1234567890L1234567890',
     oppId: 'OPP1234567890L1234567890L1234567890L1234567890L1234567890',
     content: 'website|car|loan|t1(08:30 - 12:00)',
-    salesToolType: 'Top up and Voice Revolving',
+    salesToolType: 'Voice New Loan',
     name: 'ชยุตพงษ์ กาญจนา',
     type: 'Existing',
     prefix: 'แบม',
@@ -57,7 +57,8 @@ export default function AgentworkspacePage() {
     facebook: 'Chayutpong Kanjana',
     line: 'chayut.k',
     bucket: '-',
-    pdpaConsent: true});
+    pdpaConsent: true,
+    getRights: false});
   // const customerData: CustomerData = {
   //   leadId: 'L1234567890L1234567890L1234567890L1234567890L1234567890',
   //   oppId: 'OPP1234567890L1234567890L1234567890L1234567890L1234567890',
@@ -221,12 +222,19 @@ export default function AgentworkspacePage() {
   function renderDocument(type: string) {
     if (type === 'Voice New Loan' || type === 'Voice Refinance Car' || type === 'Voice Top Up') {
       const findDocument = DocumentsText.find(s => s.salesToolType === customerData.salesToolType);
-      const textDoc: string[] = findDocument?.texts;
+      const textDoc : string[] = findDocument?.texts ?? [];
       console.log('textDoc :: ', textDoc);
       
       return <Documents salesToolType={customerData.salesToolType} texts={textDoc}/>
     }
   }
+  const findSection : SectionStep | undefined = sections.find(s => s.salesToolType === customerData.salesToolType);
+  
+  const listSection: StepSection[] = (findSection?.steps) ?? [];
+  console.log('findSection :: ', findSection);
+  console.log('listSection :: ', listSection);
+  
+
   const elRef = useRef<HTMLDivElement | null>(null);
   const [style, setStyle] = useState<CSSProperties>({
     position: 'fixed',
@@ -272,7 +280,6 @@ export default function AgentworkspacePage() {
         ...prev,
         [field]: value
       }));
-      console.log('CustomerData :: ', CustomerData);
     };
   return (
     <div className="min-h-screen bg-gray-50">
@@ -316,7 +323,7 @@ export default function AgentworkspacePage() {
                   onChange={(value) => handleSelectChange('salesToolType', value)}
                 />
             </div>
-            <Sections salesToolType={customerData.salesToolType} steps={sections} />
+            <Sections salesToolType={customerData.salesToolType} steps={listSection} />
             <GreetingForm customer={customerData} />
             {renderCarDetails(customerData.salesToolType)}
             {renderLoadCalculator(customerData.salesToolType)}
