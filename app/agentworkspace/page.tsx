@@ -299,7 +299,7 @@ export default function AgentworkspacePage() {
         <Stepper steps={stepperSteps} />
       </div>
   
-      
+        
       {/* Main Content Area */}
       <div className="px-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
