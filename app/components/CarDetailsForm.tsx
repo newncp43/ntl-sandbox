@@ -29,8 +29,8 @@ const VehicleDataForm: React.FC = () => {
   const [formData, setFormData] = useState<VehicleFormData>({
     productIntroduced: false,
     customerHasCar: null,
-		customerWantsToSell: null,
-		carType: '',
+    customerWantsToSell: null,
+    carType: '',
     brand: '',
     model: '',
     type: '',
@@ -44,33 +44,33 @@ const VehicleDataForm: React.FC = () => {
   });
 
   const carTypeOption = [
-    {label: 'เลือกประเภท'},
-    {label: 'Car', value: 'Car'},
-    {label: 'Pick-up', value: 'Pick-up'},
-    {label: 'Motorcycle', value: 'Motorcycle' }
+    { label: 'เลือกประเภท' },
+    { label: 'Car', value: 'Car' },
+    { label: 'Pick-up', value: 'Pick-up' },
+    { label: 'Motorcycle', value: 'Motorcycle' }
   ];
   const brandOptions = [
-    {label: 'เลือกยี่ห้อ (Brand)' },
-    {label: 'Toyota', value: 'Toyota'},
-    {label: 'Honda', value: 'Honda'},
-    {label: 'Nissan', value: 'Nissan'},
-    {label: 'Mazda', value: 'Mazda'},
-    {label: 'BMW', value: 'BMW'},
+    { label: 'เลือกยี่ห้อ (Brand)' },
+    { label: 'Toyota', value: 'Toyota' },
+    { label: 'Honda', value: 'Honda' },
+    { label: 'Nissan', value: 'Nissan' },
+    { label: 'Mazda', value: 'Mazda' },
+    { label: 'BMW', value: 'BMW' },
     { label: 'Mercedes', value: 'Mercedes' }
   ];
   const modelOptions = [
-    {label: 'เลือกรุ่น (Model)' },
-    {label: 'Camry', value: 'Camry'},
-    {label: 'Corolla', value: 'Corolla'},
-    {label: 'Vios', value: 'Vios'},
-    {label: 'Yaris', value: 'Yaris'},
+    { label: 'เลือกรุ่น (Model)' },
+    { label: 'Camry', value: 'Camry' },
+    { label: 'Corolla', value: 'Corolla' },
+    { label: 'Vios', value: 'Vios' },
+    { label: 'Yaris', value: 'Yaris' },
     { label: 'Prius', value: 'Prius' }
   ];
   // const yearOptions = Array.from({ length: 20 }, (_, i) => (2024 - i).toString());
   const yearOptions = [
-    {label: 'เลือกปี (Year)' },
-    {label: '2024', value: '2024'},
-    {label: '2025', value: '2025'},
+    { label: 'เลือกปี (Year)' },
+    { label: '2024', value: '2024' },
+    { label: '2025', value: '2025' },
   ];
   const gearOptions = [
     { label: 'เลือกเกียร์ (Gear)' },
@@ -117,15 +117,19 @@ const VehicleDataForm: React.FC = () => {
     console.log('Getting ratebook with data:', formData);
     // Handle ratebook logic here
   };
-	const SelectCustom: React.FC<{
-		defaultValue: string;
-		value?: string;
-		options: options[];
-		onChange: (value: string) => void;
-		placeholder?: string;
-	}> = ({ defaultValue, value, options, onChange }) => (
-		<Select.Root defaultValue={value ? value : defaultValue} onValueChange={onChange}>
-      <Select.Trigger className={`inline-flex items-center justify-between rounded-md border border-gray-300 px-4 py-2 w-48 bg-white shadow-sm text-sm ${(value == 'nodata' || value == '') ?  'text-neutral-300' : 'text-black' }`} >
+
+  const [isDisabled, setIsDisabled] = useState(false);
+
+  const SelectCustom: React.FC<{
+    defaultValue: string;
+    value?: string;
+    options: options[];
+    onChange: (value: string) => void;
+    placeholder?: string;
+  }> = ({ defaultValue, value, options, onChange }) => (
+    <Select.Root defaultValue={value ? value : defaultValue} onValueChange={onChange}>
+      <Select.Trigger disabled={isDisabled}
+        className={`inline-flex items-center justify-between rounded-md border border-gray-300 px-4 py-2 w-48  shadow-sm text-sm ${(value == 'nodata' || value == '') ? 'text-gray-100' : 'text-black'} ${isDisabled ? 'text-gray-300 bg-gray-100' : 'bg-white'}`} >
         <Select.Value />
         <ChevronDown className="h-4 w-4 opacity-50 z-0" />
       </Select.Trigger>

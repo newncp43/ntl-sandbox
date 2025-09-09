@@ -6,7 +6,7 @@ import Stepper, { StepperStep } from '../components/stepper';
 import Sections, { SectionStep } from '../components/Section';
 import CustomerInfoCard, { CustomerData } from '../components/customer-info-card';
 import Breadcrumb from '../components/breadcrumb';
-import GreetingForm from '../components/GreetingForm';
+import GreetingForm, { ScriptItem }from '../components/GreetingForm';
 import CarDetailsForm from '../components/CarDetailsForm';
 import CarDetailsFormRevolving from '../components/CarDetailsFormRevolving';
 

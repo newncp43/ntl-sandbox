@@ -92,50 +92,42 @@ const GreetingsScript: React.FC<CustomerInfo> = ({ customer }) => {
         {/* Script List */}
         <div className="px-6 py-6 space-y-4">
           {scriptItems.map((item, key) => (
-            <div key={item.id} className="relative">
-              {/* Script Item */}
-              <div className="grid grid-flow-col items-center">
-                {/* Text Content */}
-                <div className="row-span-2">
-                  <div className="flex-1">
-                    <p className="text-gray-700 leading-5 text-sm">
-                      {item.id}.
-                      {item.text.map((str, index) => (
-                        <React.Fragment key={index}>
-                          {str}
-                          { item.badges && item.badges[index] ?
-                          <span  className="inline-flex font-bold items-center text-sm ml-2 mr-2 px-2 py-1 text-blue-600 bg-blue-100 rounded-full whitespace-nowrap" >{item.badges[index]}</span>
-                          : ''}
-                        </React.Fragment>
-                      ))}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Answer Buttons */}
-                <div className="row-span-2 text-right">
-                  <button
-                    onClick={() => handleResponse('yes', item.id, key)}
-                    className={`px-4 py-2 font-bold text-sm border border-blue-500 rounded-lg hover:bg-blue-600 hover:text-white min-w-[84px] text-sm ${ (item.result === undefined || item.result === false) ? 'text-blue-500 bg-white' : 'text-white bg-blue-500' }`}
-                  >
-                  สะดวก
-                  </button>
-                  <button
-                    onClick={() => handleResponse('no', item.id, key)}
-                    className={`m-1 px-4 py-2 font-bold text-sm border border-red-500 rounded-lg hover:bg-red-500 hover:text-white min-w-[84px] text-sm ${ (item.result !== undefined && item.result === false) ? 'text-white bg-red-500' : 'text-red-500 bg-white' }`}
-                  >
-                    ไม่สะดวก
-                  </button>
-                </div>
-                
+            <div className='mb-1' key={key}>
+            <div className="grid grid-cols-2">
+              <div className="col-1 text-sm">
+              {item.id}.
+              {item.text.map((str, index) => (
+              <React.Fragment key={index}>
+              {str}
+              { item.badges && item.badges[index] ?
+              <span  className="inline-flex font-bold items-center text-sm ml-2 mr-2 px-2 py-1 text-blue-600 bg-blue-100 rounded-full whitespace-nowrap" >{item.badges[index]}</span>
+              : ''}
+            </React.Fragment>
+              ))}
               </div>
-              <div className="grid grid-flow-col">
-                  { item.result === false ?
-                    <span className="text-center text-sm rounded px-3 text-neutral-400 bg-yellow-50 mt-5" >{ item.unHappy }</span>
-                  : ''}
-                </div>
-            </div>
-                
+              <div className="col-2 text-right">
+                <button
+                  onClick={() => handleResponse('yes', item.id, key)}
+                  className={`px-4 py-2 font-bold text-sm border border-blue-500 rounded-lg hover:bg-blue-600 hover:text-white min-w-[84px] text-sm ${ (item.result === undefined || item.result === false) ? 'text-blue-500 bg-white' : 'text-white bg-blue-500' }`}
+                >
+                สะดวก
+                </button>
+                <button
+                  onClick={() => handleResponse('no', item.id, key)}
+                  className={`m-1 px-4 py-2 font-bold text-sm border border-red-500 rounded-lg hover:bg-red-500 hover:text-white min-w-[84px] text-sm ${ (item.result !== undefined && item.result === false) ? 'text-white bg-red-500' : 'text-red-500 bg-white' }`}
+                >
+                  ไม่สะดวก
+                </button>
+              </div>
+            </div> 
+            <div className="grid grid-cols-1">
+            <div className="col-1">
+                { item.result === false ?
+                  <span className="text-center text-sm rounded px-3 text-neutral-400 bg-yellow-50 mt-5" >{ item.unHappy }</span>
+                : ''}
+              </div>
+            </div>  
+            </div>  
           ))}
         </div>
       </div>
@@ -146,3 +138,4 @@ const GreetingsScript: React.FC<CustomerInfo> = ({ customer }) => {
 };
 
 export default GreetingsScript;
+export type { ScriptItem };
