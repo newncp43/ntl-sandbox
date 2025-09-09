@@ -165,7 +165,7 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
 
 
       {/* panel */}
-      <div className="relative z-10 w-full max-w-6xl bg-white rounded-lg border overflow-auto max-h-[90vh]">
+      <div className="relative z-10 mt-30 w-full  max-w-6xl bg-white rounded-lg border overflow-auto max-h-[90vh]">
         {/* header */}
         <div className="flex items-center justify-between px-6 py-4 ">
           <h3 className="text-lg font-semibold text-black">ตัวกรอง</h3>
