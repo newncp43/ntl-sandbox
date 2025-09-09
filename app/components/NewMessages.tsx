@@ -69,7 +69,7 @@ const NewMessages: React.FC<NewMessagesProps> = ({
             {/* Left Icon */}
             <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center ">
               <Image
-                  src="/phone.svg"
+                  src="/phone-chat.svg"
                   alt="phone Icon"
                   width={50}
                   height={50}
