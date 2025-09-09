@@ -327,11 +327,11 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
                 className={`
                   relative h-7 text-xs rounded transition-colors
                   ${!isCurrentMonth ? 'text-black' : 'text-black'}
-                  ${isDisabled ? 'text-gray-300 cursor-not-allowed' : 'hover:bg-blue-100 cursor-pointer'}
-                  ${isSelected ? 'bg-blue-500 text-white font-semibold' : ''}
-                  ${isInRange && !isSelected ? 'bg-blue-100 text-blue-700' : ''}
-                  ${isToday && !isSelected ? 'bg-blue-500 text-white font-semibold' : ''}
-                  ${(isSunday || isSaturday) && isCurrentMonth && !isSelected && !isToday ? 'text-red-500' : ''}
+                  ${isDisabled ? 'text-gray-300 cursor-not-allowed' : 'hover:bg-[#4F6BF6] cursor-pointer'}
+                  ${isSelected ? 'bg-[#4F6BF6] text-white font-semibold' : ''}
+                  ${isInRange && !isSelected ? 'bg-[#4F6BF6] text-white' : ''}
+                  ${isToday && !isSelected ? 'bg-[#4F6BF6] text-white font-semibold' : ''}
+                  ${(isSunday || isSaturday) && isCurrentMonth && !isSelected && !isToday ? 'text-gray-300' : ''}
                 `}
               >
                 {date.getDate()}
@@ -348,7 +348,7 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
       {/* Start Date Input */}
       <div className="relative flex-1">
         <div className="flex flex-col gap-1">
-          <span className="text-sm text-gray-600">{labels.start}</span>
+          {/* <span className="text-sm text-gray-600">{labels.start}</span> */}
           <div className="input-floating max-w-sm">
             <input
               type="text"
@@ -372,7 +372,7 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
       {/* End Date Input */}
       <div className="relative flex-1">
         <div className="flex flex-col gap-1">
-          <span className="text-sm text-gray-600">{labels.end}</span>
+          {/* <span className="text-sm text-gray-600">{labels.end}</span> */}
           <div className="relative">
             <input
               type="text"
@@ -411,25 +411,25 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
               <div className="space-y-2">
                 <button
                   onClick={() => setPresetRange('today')}
-                  className="w-full text-[#808A99] font-semibold text-left px-3 py-2 text-sm rounded  hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] font-bold text-left px-3 py-2 text-sm rounded  hover:text-[#4F79F6] transition-colors"
                 >
                   วันนี้
                 </button>
                 <button
                   onClick={() => setPresetRange('1week')}
-                  className="w-full text-[#808A99] font-semibold text-left px-3 py-2 text-sm rounded  hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] font-bold text-left px-3 py-2 text-sm rounded  hover:text-[#4F79F6] transition-colors"
                 >
                   7 วันที่ผ่านมา
                 </button>
                 <button
                   onClick={() => setPresetRange('1month')}
-                  className="w-full text-[#808A99] font-semibold text-left px-3 py-2 text-sm rounded  hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] font-bold text-left px-3 py-2 text-sm rounded  hover:text-[#4F79F6] transition-colors"
                 >
                   1 เดือนที่ผ่านมา
                 </button>
                 <button
                   onClick={() => setPresetRange('4months')}
-                  className="w-full text-[#808A99] font-semibold text-left px-3 py-2 text-sm rounded  hover:text-blue-600 transition-colors"
+                  className="w-full text-[#808A99] font-bold text-left px-3 py-2 text-sm rounded  hover:text-[#4F79F6] transition-colors"
                 >
                   4 เดือนที่ผ่านมา
                 </button>
