@@ -17,8 +17,8 @@ import EmployeeModal from "../components/EmployeeModal";
 import SearchFiltersModal from "../components/SearchFilters";
 import Link from "next/link";
 import Breadcrumb from "../components/breadcrumb";
-import ThaiDatePicker from '../components/ThaiDatePicker';
-
+import ThaiDatePicker from "../components/ThaiDatePicker";
+import Image from "next/image";
 interface Lead {
   id: string;
   slaTimer: string;
@@ -96,22 +96,21 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
   const [endDate, setEndDate] = useState<string>("20/02/2568");
   const [dateRange, setDateRange] = useState<DateRange>({
     start: parseThaiDate("01/02/2568"),
-    end: parseThaiDate("20/02/2568")
+    end: parseThaiDate("20/02/2568"),
   });
 
   function parseThaiDate(dateStr: string): Date | null {
-    const parts = dateStr.split('/');
+    const parts = dateStr.split("/");
     if (parts.length !== 3) return null;
     const day = parseInt(parts[0]);
     const month = parseInt(parts[1]) - 1;
-    const year = parseInt(parts[2]) - 543; // แปลงจากปี พ.ศ. เป็น ค.ศ.
+    const year = parseInt(parts[2]) - 543;
     return new Date(year, month, day);
   }
 
   const handleDateRangeChange = (range: DateRange) => {
     setDateRange(range);
   };
-
 
   const baseLeads: Lead[] = [
     {
@@ -120,9 +119,9 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       slaStatus: "hot",
       status: "ใหม่",
       oppId: "OPPID1234567890123456",
-      leadId: "LID-0001",
-      campaign: "Campaign A",
-      leadGroup: "Hot",
+      leadId: "L123456789876543210121",
+      campaign: "application/motorcycle/refinance A",
+      leadGroup: "STS",
       rating: 5,
       customerName: "นายสมพร แสงสี",
       province: "กรุงเทพ",
@@ -133,17 +132,17 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       leadExpiredDate: "18/04/2568",
       hotLead: true,
       agentName: "ศุภกิจ ประสานงาน",
-      team: "GL เลขานุการ (แนบ)",
+      team: "JBJB",
     },
     {
       id: "2",
       slaTimer: "",
       slaStatus: "normal",
-      status: "ติดต่อ",
+      status: "ติดตาม",
       oppId: "OPPID1234567890123457",
-      leadId: "LID-0002",
-      campaign: "Campaign B",
-      leadGroup: "Warm",
+      leadId: "L123456789876543210122",
+      campaign: "application/motorcycle/refinance B",
+      leadGroup: "STS",
       rating: 4,
       customerName: "นางสาวสมใจ ดีใจ",
       province: "ชลบุรี",
@@ -154,7 +153,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       leadExpiredDate: "25/04/2568",
       hotLead: false,
       agentName: "วิไล สุขสันต์",
-      team: "GL เลขานุการ (แนบ)",
+      team: "JBJB",
     },
     {
       id: "3",
@@ -162,9 +161,9 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       slaStatus: "cold",
       status: "ยกเลิก",
       oppId: "OPPID1234567890123458",
-      leadId: "LID-0003",
-      campaign: "Campaign C",
-      leadGroup: "Cold",
+      leadId: "L123456789876543210123",
+      campaign: "application/motorcycle/refinance C",
+      leadGroup: "STS",
       rating: 2,
       customerName: "นายธนา ร่วมสุข",
       province: "เชียงใหม่",
@@ -175,17 +174,17 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       leadExpiredDate: "15/04/2568",
       hotLead: false,
       agentName: "สมชาย วิจิตร",
-      team: "Sales Team A",
+      team: "JBJB",
     },
     {
       id: "4",
       slaTimer: "20:00",
       slaStatus: "normal",
-      status: "ใหม่",
+      status: "ตีคืน",
       oppId: "OPPID1234567890123459",
-      leadId: "LID-0004",
-      campaign: "Campaign A",
-      leadGroup: "Warm",
+      leadId: "L123456789876543210124",
+      campaign: "application/motorcycle/refinance A",
+      leadGroup: "STS",
       rating: 3,
       customerName: "นางสาวบุษร ประหยัดดวง",
       province: "ภูเก็ต",
@@ -196,7 +195,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       leadExpiredDate: "22/04/2568",
       hotLead: true,
       agentName: "ศุภกิจ ประสานงาน",
-      team: "Sales Team B",
+      team: "JBJB",
     },
     {
       id: "5",
@@ -204,9 +203,9 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       slaStatus: "normal",
       status: "ระหว่างดำเนินการ",
       oppId: "OPPID1234567890123460",
-      leadId: "LID-0005",
-      campaign: "Campaign D",
-      leadGroup: "Hot",
+      leadId: "L123456789876543210125",
+      campaign: "application/motorcycle/refinance D",
+      leadGroup: "STS",
       rating: 5,
       customerName: "นางสาวธรรม สมบูรณ์",
       province: "นครราชสีมา",
@@ -217,17 +216,17 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       leadExpiredDate: "30/04/2568",
       hotLead: true,
       agentName: "วิไล สุขสันต์",
-      team: "GL เลขานุการ (แนบ)",
+      team: "JBJB",
     },
     {
       id: "6",
       slaTimer: "30:00",
       slaStatus: "hot",
-      status: "สร้างรายงานแล้ว",
+      status: "สร้างสัญญาแล้ว",
       oppId: "OPPID1234567890123461",
-      leadId: "LID-0006",
-      campaign: "Campaign B",
-      leadGroup: "Hot",
+      leadId: "L123456789876543210126",
+      campaign: "application/motorcycle/refinance B",
+      leadGroup: "STS",
       rating: 4,
       customerName: "นายอนันต์ สุขดี",
       province: "กรุงเทพ",
@@ -238,17 +237,17 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       leadExpiredDate: "01/05/2568",
       hotLead: true,
       agentName: "สมชาย วิจิตร",
-      team: "Sales Team A",
+      team: "JBJB",
     },
     {
       id: "7",
       slaTimer: "00:00",
       slaStatus: "hot",
-      status: "หมดอายุ",
+      status: "ระหว่างดำเนินการ",
       oppId: "OPPID1234567890123462",
-      leadId: "LID-0007",
-      campaign: "Campaign C",
-      leadGroup: "Cold",
+      leadId: "L123456789876543210127",
+      campaign: "application/motorcycle/refinance C",
+      leadGroup: "STS",
       rating: 1,
       customerName: "นางสาววิมาน สุวรรณ",
       province: "สงขลา",
@@ -259,7 +258,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       leadExpiredDate: "28/04/2568",
       hotLead: false,
       agentName: "มานะ ทำดี",
-      team: "Sales Team B",
+      team: "JBJB",
     },
   ];
 
@@ -270,10 +269,15 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       | "hot"
       | "normal"
       | "cold",
-    status: ["ใหม่", "ติดต่อ", "ยกเลิก"][i % 4],
+    status: ["ใหม่", "ติดตาม", "ยกเลิก"][i % 4],
     oppId: `OPPID123456789012${(3463 + i).toString()}`,
     leadId: `LID-${(i + 8).toString().padStart(4, "0")}`,
-    campaign: ["Campaign A", "Campaign B", "Campaign C", "Campaign D"][i % 4],
+    campaign: [
+      "application/motorcycle/refinance A",
+      "application/motorcycle/refinance B",
+      "application/motorcycle/refinance C",
+      "application/motorcycle/refinance D",
+    ][i % 4],
     leadGroup: ["Hot", "Warm", "Cold"][i % 3],
     rating: (i % 5) + 1,
     customerName: `ลูกค้า${i + 8} ทดสอบ`,
@@ -290,7 +294,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       "สมชาย วิจิตร",
       "มานะ ทำดี",
     ][i % 4],
-    team: ["GL เลขานุการ (แนบ)", "Sales Team A", "Sales Team B"][i % 3],
+    team: ["JBJB", "JBJB", "JBJB"][i % 3],
   }));
 
   const allLeads: Lead[] = [...baseLeads, ...extra];
@@ -309,7 +313,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       ) {
         return false;
       }
-      
+
       // เพิ่ม date filtering logic ถ้าต้องการ
       if (dateRange.start || dateRange.end) {
         // สามารถเพิ่ม logic สำหรับ filter ตามวันที่ได้ที่นี่
@@ -344,7 +348,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
   }, [
     appliedAgentName,
     appliedTeam,
-    dateRange, // เปลี่ยนจาก appliedDateFrom, appliedDateTo
+    dateRange,
     allLeads,
     sortField,
     sortDirection,
@@ -387,7 +391,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
     setEndDate("20/02/2568");
     setDateRange({
       start: parseThaiDate("01/02/2568"),
-      end: parseThaiDate("20/02/2568")
+      end: parseThaiDate("20/02/2568"),
     });
     setAppliedAgentName("");
     setAppliedTeam("");
@@ -429,13 +433,21 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "ใหม่":
-        return "text-green-500";
-      case "ติดต่อ":
-        return "text-orange-500";
+        return "text-[#683AB7] bg-[#EDE7F6] rounded-full px-2 py-1";
+      case "ติดตาม":
+        return "text-[#FFB300] bg-[#FFF8E1] rounded-full px-2 py-1";
       case "ยกเลิก":
-        return "text-red-500";
+        return "text-[#EF3A4D] bg-[#FEEBED] rounded-full px-2 py-1";
+      case "ระหว่างดำเนินการ":
+        return "text-[#4F79F6] bg-[#E9EFFD] rounded-full px-2 py-1";
+      case "สร้างสัญญาแล้ว":
+        return "text-[#00BC4E] bg-[#E5F5ED] rounded-full px-2 py-1";
+      case "ตีคืน":
+        return "text-[#FFB300] bg-[#FFF8E1] rounded-full px-2 py-1";
+      case "ลบใบคำขอ":
+        return "text-[#EF3A4D] bg-[#FEEBED] rounded-full px-2 py-1";
       default:
-        return "text-gray-700";
+        return "text-[#EF3A4D]";
     }
   };
 
@@ -498,17 +510,6 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
     setShowModal(false);
   };
 
-  // horizontal scroll helpers
-  const scrollTableLeft = (distance = 300) => {
-    if (!tableWrapperRef.current) return;
-    tableWrapperRef.current.scrollBy({ left: -distance, behavior: "smooth" });
-  };
-
-  const scrollTableRight = (distance = 300) => {
-    if (!tableWrapperRef.current) return;
-    tableWrapperRef.current.scrollBy({ left: distance, behavior: "smooth" });
-  };
-
   return (
     <div className="min-h-screen bg-gray-50 p-4">
       {/* Breadcrumb */}
@@ -526,7 +527,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
               <button className="py-4 px-1 border-b-2 border-blue-500 text-blue-600 font-medium">
                 ค้นหาข้อมูลปัจจุบัน
               </button>
-              <button className="py-4 px-1 text-gray-500 hover:text-gray-700">
+              <button className="py-4 px-1 text-gray-500 hover:text-[#404954]">
                 ค้นหาข้อมูลย้อนหลัง
               </button>
             </div>
@@ -536,8 +537,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
                 className="flex items-center px-4 py-1.5 border-none rounded-md hover:bg-gray-50 bg-[#E9EFFD] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               >
                 <FunnelIcon className="w-6 h-6 text-blue-500" />
-                <span className="text-sm font-medium text-gray-700">
-                </span>
+                <span className="text-sm font-medium text-[#404954]"></span>
               </button>
               <button
                 onClick={handleClearFilters}
@@ -557,10 +557,12 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
 
         {/* Filters Section (inputs bind to input states, not applied filters) */}
         <div className="px-6 py-4 border-gray-200">
-          <div className="grid grid-cols-12 mb-4 items-stretch"> {/* <-- items-stretch */}
-            {/* RangePicker column with vertical border (md and up) */}
+          <div className="grid grid-cols-12 mb-4 items-stretch">
+            {" "}
+            {/* <-- items-stretch /}
+            {/ RangePicker column with vertical border (md and up) */}
             <div className="col-span-12 md:col-span-6 flex items-center min-w-0 bg-white border-[#e8edf3] rounded py-0 md:pr-4 md:border-r md:border-gray-200 h-full">
-              <span className="block text-sm font-bold text-gray-700 whitespace-nowrap truncate mr-2">
+              <span className="block text-sm font-bold text-[#404954] whitespace-nowrap truncate mr-2">
                 Opportunity ของฉันที่ :
               </span>
               <div className="flex-1 min-w-0">
@@ -571,36 +573,40 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
                   onEndChange={setEndDate}
                   dateRange={dateRange}
                   onDateRangeChange={handleDateRangeChange}
-                />   
+                />
               </div>
             </div>
-
             {/* Agent select — add left padding so it doesn't touch the border */}
             <div className="col-span-12 md:col-span-3 select-floating bg-white border-[#e8edf3] rounded md:pl-4">
               <select
-                className="select bg-white w-full text-sm px-2"
-                aria-label="Agent name"
-                id="selectAgent"
+                className="select"
+                id="selectDisabledFloating"
+                aria-label="Disabled select"
+                disabled
               >
-                <option>มาริษา ครับผม</option>
-                <option>The Shawshank Redemption</option>
+                <option>พงษ์ธเนศ นามสวัสดิ์</option>
               </select>
-              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectAgent">
+              <label
+                className="select-floating-label bg-white text-gray-400"
+                htmlFor="selectAgent"
+              >
                 Agent name
               </label>
             </div>
-
             {/* Team select */}
             <div className="col-span-12 md:col-span-3 select-floating bg-white rounded md:pl-4">
               <select
-                className="select bg-white w-full text-sm px-2 h-10"
-                aria-label="Team"
-                id="selectTeam"
+                className="select"
+                id="selectDisabledFloating"
+                aria-label="Disabled select"
+                disabled
               >
                 <option>JBJB</option>
-                <option>The Shawshank Redemption</option>
               </select>
-              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectTeam">
+              <label
+                className="select-floating-label bg-white text-gray-400"
+                htmlFor="selectAgent"
+              >
                 Team
               </label>
             </div>
@@ -608,320 +614,328 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
         </div>
       </div>
 
-
-      {/* Actions Bar */}
-      <div className="px-6 py-4 flex items-center justify-between">
-        <div className="flex items-cente">
-          <h2 className="text-lg font-semibold">รายการค้นหา</h2>
-        </div>
-        <div className="flex items-center space-x-2">
-          {/* <button 
-            onClick={handleAddLead}
-            className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-          >
-            <PlusIcon className="w-4 h-4 mr-2" />
-            เพิ่ม Lead
-          </button> */}
-          <span className="text-sm text-gray-600">
-            ผลการค้นหา{" "}
-            <span className="font-semibold text-blue-600">
-              {filteredLeads.length}
-            </span>{" "}
-            รายการ
-          </span>
-          <button
-            onClick={handleOpenLeadModal}
-            className="p-2 text-blue-600 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors"
-          >
-            <UserIcon className="w-5 h-5" />
-          </button>
-        </div>
-      </div>
-
-      {/* Table */}
-      <div className="relative">
-        {/* scroll controls */}
-        <div className="absolute right-2 top-1/2 transform -translate-y-1/2 z-20 flex space-x-2">
-          {/* <button
-            aria-label="Scroll left"
-            onClick={() => scrollTableLeft(300)}
-            className="p-1 bg-white border rounded shadow hover:bg-gray-50"
-          >
-            <ChevronLeftIcon className="w-5 h-5" />
-          </button>
-          <button
-            aria-label="Scroll right"
-            onClick={() => scrollTableRight(300)}
-            className="p-1 bg-white border rounded shadow hover:bg-gray-50"
-          >
-            <ChevronRightIcon className="w-5 h-5" />
-          </button> */}
+      <div className="bg-white rounded-lg mt-4">
+        {/* Actions Bar */}
+        <div className="px-6 py-4 flex items-center justify-between">
+          <div className="flex items-cente">
+            <h2 className="text-lg font-bold text-[#404954]">รายการค้นหา</h2>
+          </div>
+          <div className="flex items-center space-x-2">
+            <span className="text-sm text-gray-600 mr-8">
+              ผลการค้นหา{" "}
+              <span className="font-bold text-blue-600 m-2">
+                {filteredLeads.length}
+              </span>{" "}
+              รายการ
+            </span>
+            <button
+              onClick={handleOpenLeadModal}
+              className="p-2 text-blue-600 bg-blue-100 rounded-md hover:bg-blue-200 transition-colors"
+            >
+              <Image
+                src="/user-search.svg"
+                alt="user-search"
+                width={16}
+                height={16}
+              />
+            </button>
+          </div>
         </div>
 
-        <div className="overflow-x-auto" ref={tableWrapperRef}>
-          <table className="w-full min-w-[1400px]">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <div
-                    className="flex items-center cursor-pointer justify-center"
-                    onClick={() => handleSort("slaTimer")}
-                  >
-                    เวลา คงเหลือ
-                    {renderSortIcon("slaTimer")}
-                  </div>
-                </th>
+        {/* Table */}
+        <div className="relative">
+          <div className="overflow-x-auto" ref={tableWrapperRef}>
+            <table className="w-full min-w-[1400px] table-fixed">
+              <thead className="bg-white">
+                <tr>
+                  <th className="w-32 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div
+                      className="flex items-center justify-center cursor-pointer"
+                      onClick={() => handleSort("slaTimer")}
+                    >
+                      เวลา คงเหลือ
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <div
-                    className="flex items-center cursor-pointer"
-                    onClick={() => handleSort("status")}
-                  >
-                    สถานะ
-                    {renderSortIcon("status")}
-                  </div>
-                </th>
+                  <th className="w-40 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div
+                      className="flex items-center justify-center cursor-pointer"
+                      onClick={() => handleSort("status")}
+                    >
+                      สถานะ
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <div
-                    className="flex items-center cursor-pointer"
-                    onClick={() => handleSort("oppId")}
-                  >
-                    OPP ID
-                    {renderSortIcon("oppId")}
-                  </div>
-                </th>
+                  <th className="w-56 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div
+                      className="flex items-center justify-center cursor-pointer"
+                      onClick={() => handleSort("oppId")}
+                    >
+                      OPP ID
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Lead ID
-                </th>
+                  <th className="w-32 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      Hot lead
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Hot lead
-                </th>
+                  <th className="w-42 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div
+                      className="flex items-center justify-center cursor-pointer"
+                      onClick={() => handleSort("customerName")}
+                    >
+                      <span>ชื่อ-นามสกุล</span>
+                      {renderSortIcon("customerName")}
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Agent
-                </th>
+                  <th className="w-30 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      ประเภท หลักประกัน
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Team
-                </th>
+                  <th className="w-24 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      ช่องทาง
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  แคมเปญ
-                </th>
+                  <th className="w-40 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      Lead Assigned Date
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  กลุ่ม Lead
-                </th>
+                  <th className="w-38 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      Lead Follow Up Date
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Rating
-                </th>
+                  <th className="w-44 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      Aging from Last Modify Date
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  ชื่อ-นามสกุล
-                  {renderSortIcon("customerName")}
-                </th>
+                  <th className="w-30 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      Lead Expired Date
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  ประเภท
-                </th>
+                  <th className="w-42 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      Agent
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  ช่องทาง
-                </th>
+                  <th className="w-24 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">Team</div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Lead Assigned Date
-                </th>
+                  <th className="w-60 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      Lead ID
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Lead Follow Up Date
-                </th>
+                  <th className="w-70 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      แคมเปญ
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Aging from Last Modify Date
-                </th>
+                  <th className="w-28 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      กลุ่ม Lead
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Lead Expired Date
-                </th>
+                  <th className="w-22 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      Rating
+                    </div>
+                  </th>
 
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  ดูรายละเอียด
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {currentLeads.map((lead) => (
-                <tr key={lead.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center">
+                  {/* <th className="w-24 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
+                    <div className="flex items-center justify-center">
+                      ดูรายละเอียด
+                    </div>
+                  </th> */}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                {currentLeads.map((lead) => (
+                  <tr key={lead.id} className="odd:bg-white even:bg-[#fbfcff] hover:bg-gray-50">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center justify-center">
+                        <span
+                          className={`text-sm font-medium ${getSLATimerColor(
+                            lead.slaStatus
+                          )}`}
+                        >
+                          {lead.slaTimer || "-"}
+                        </span>
+                        <div className="ml-2">
+                          {getSLAIcon(lead.slaStatus, lead.slaTimer)}
+                        </div>
+                      </div>
+                    </td>
+
+                    <td className="px-6 py-4 whitespace-nowrap text-center">
                       <span
-                        className={`text-sm font-medium ${getSLATimerColor(
-                          lead.slaStatus
+                        className={`text-sm font-medium ${getStatusColor(
+                          lead.status
                         )}`}
                       >
-                        {lead.slaTimer || "-"}
+                        {lead.status}
                       </span>
-                      <div className="ml-2">
-                        {getSLAIcon(lead.slaStatus, lead.slaTimer)}
+                    </td>
+
+                    <td className="px-6 py-4 whitespace-nowrap text-center">
+                      <a
+                        href="#"
+                        className="text-sm text-blue-600 hover:text-blue-800 underline"
+                      >
+                        {lead.oppId}
+                      </a>
+                    </td>
+
+                    <td className="px-6 py-4 whitespace-nowrap text-center">
+                      <div className="flex items-center justify-center text-[#404954]">
+                        {lead.hotLead ? "Yes" : "No"}
                       </div>
-                    </div>
-                  </td>
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span
-                      className={`text-sm font-medium ${getStatusColor(
-                        lead.status
-                      )}`}
-                    >
-                      {lead.status}
-                    </span>
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.customerName}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <a
-                      href="#"
-                      className="text-sm text-blue-600 hover:text-blue-800 underline"
-                    >
-                      {lead.oppId}
-                    </a>
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.province}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.leadId}
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.channel}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    <div className="flex items-center">
-                      {getHotLeadIcon(lead.hotLead)}
-                      <span className="ml-2 text-sm">
-                        {lead.hotLead ? "Hot" : "-"}
-                      </span>
-                    </div>
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.assignedDate}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.agentName}
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.followUpDate}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.team}
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.ageFromModify}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.campaign}
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.leadExpiredDate}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.leadGroup}
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.agentName}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {/* render stars */}
-                    <div
-                      title={`${lead.rating} / 5`}
-                      className="flex items-center"
-                    >
-                      <span className="text-sm font-medium mr-2">
-                        {lead.rating}
-                      </span>
-                      <span className="text-xs">
-                        {"★".repeat(lead.rating) + "☆".repeat(5 - lead.rating)}
-                      </span>
-                    </div>
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.team}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.customerName}
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.leadId}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.province}
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.campaign}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.channel}
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954] text-center">
+                      {lead.leadGroup}
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.assignedDate}
-                  </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#404954]">
+                      {/* render stars */}
+                      <div
+                        title={`${lead.rating} / 5`}
+                        className="flex items-center justify-center"
+                      >
+                        <span className="text-sm font-medium mr-2">
+                          {lead.rating}
+                        </span>
+                        <span className="text-xs">
+                          {"★".repeat(lead.rating) +
+                            "☆".repeat(5 - lead.rating)}
+                        </span>
+                      </div>
+                    </td>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.followUpDate}
-                  </td>
+                    {/* <td className="px-6 py-4 whitespace-nowrap text-center">
+                      <button className="text-blue-600 hover:text-blue-800">
+                        <EyeIcon className="w-4 h-4" />
+                      </button>
+                    </td> */}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.ageFromModify}
-                  </td>
-
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lead.leadExpiredDate}
-                  </td>
-
-                  <td className="px-6 py-4 whitespace-nowrap text-center">
-                    <button className="text-blue-600 hover:text-blue-800">
-                      <EyeIcon className="w-4 h-4" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        {/* Improved Pagination */}
+        <div className="px-6 py-4 flex items-center justify-between border-t border-gray-200">
+          <div className="flex items-center space-x-2">
+            <span className="text-sm text-[#404954]">แสดงผล</span>
+            <select
+              value={itemsPerPage}
+              onChange={(e) => handleItemsPerPageChange(Number(e.target.value))}
+              className="border border-gray-300 rounded px-2 py-1 text-sm"
+            >
+              <option value={10}>10</option>
+              <option value={25}>25</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+            </select>
+            <span className="text-sm text-[#404954]">รายการ / หน้า</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={goToPreviousPage}
+              disabled={currentPage === 1}
+              className={`px-3 py-1 border border-gray-300 rounded text-sm ${
+                currentPage === 1
+                  ? "text-gray-400 cursor-not-allowed"
+                  : "hover:bg-gray-50 text-[#404954]"
+              }`}
+            >
+              {"<"}
+            </button>
+            <button className="px-3 py-1 bg-blue-600 text-white rounded text-sm">
+              {currentPage}
+            </button>
+            <span className="text-sm text-[#404954]">จาก</span>
+            <span className="text-sm font-semibold text-[#404954]">
+              {totalPages}
+            </span>
+            <button
+              onClick={goToNextPage}
+              disabled={currentPage === totalPages}
+              className={`px-3 py-1 border border-gray-300 rounded text-sm ${
+                currentPage === totalPages
+                  ? "text-gray-400 cursor-not-allowed"
+                  : "hover:bg-gray-50 text-[#404954]"
+              }`}
+            >
+              {">"}
+            </button>
+          </div>
         </div>
       </div>
-
-      {/* Improved Pagination */}
-      <div className="px-6 py-4 flex items-center justify-between border-t border-gray-200">
-        <div className="flex items-center space-x-2">
-          <span className="text-sm text-gray-700">แสดงผล</span>
-          <select
-            value={itemsPerPage}
-            onChange={(e) => handleItemsPerPageChange(Number(e.target.value))}
-            className="border border-gray-300 rounded px-2 py-1 text-sm"
-          >
-            <option value={10}>10</option>
-            <option value={25}>25</option>
-            <option value={50}>50</option>
-            <option value={100}>100</option>
-          </select>
-          <span className="text-sm text-gray-700">รายการ / หน้า</span>
-        </div>
-        <div className="flex items-center space-x-2">
-          <button
-            onClick={goToPreviousPage}
-            disabled={currentPage === 1}
-            className={`px-3 py-1 border border-gray-300 rounded text-sm ${
-              currentPage === 1
-                ? "text-gray-400 cursor-not-allowed"
-                : "hover:bg-gray-50 text-gray-700"
-            }`}
-          >
-            {"<"}
-          </button>
-          <button className="px-3 py-1 bg-blue-600 text-white rounded text-sm">
-            {currentPage}
-          </button>
-          <span className="text-sm text-gray-700">จาก</span>
-          <span className="text-sm font-semibold">{totalPages}</span>
-          <button
-            onClick={goToNextPage}
-            disabled={currentPage === totalPages}
-            className={`px-3 py-1 border border-gray-300 rounded text-sm ${
-              currentPage === totalPages
-                ? "text-gray-400 cursor-not-allowed"
-                : "hover:bg-gray-50 text-gray-700"
-            }`}
-          >
-            {">"}
-          </button>
-        </div>
-      </div>
-
       {/* Create Lead Modal */}
       {showModal && (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
@@ -943,7 +957,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
                   />
                 </svg>
               </div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-2">
+              <h2 className="text-xl font-semibold text-[#404954] mb-2">
                 คุณได้รับ Lead ใหม่
               </h2>
               <p className="text-sm text-gray-500 text-center">
@@ -997,7 +1011,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
               <div className="flex space-x-3 mt-8">
                 <button
                   onClick={handleCloseModal}
-                  className="flex-1 px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors font-medium"
+                  className="flex-1 px-6 py-3 border border-gray-300 rounded-lg text-[#404954] hover:bg-gray-50 transition-colors font-medium"
                 >
                   ยกเลิก
                 </button>
@@ -1028,27 +1042,27 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
       />
 
       {/* Advanced Filters Modal (SearchFiltersModal) */}
-     <SearchFiltersModal
+      <SearchFiltersModal
         isOpen={showAdvancedFilters}
         onClose={() => setShowAdvancedFilters(false)}
         initialFilters={{
           agentName: agentNameFilter,
           team: teamFilter,
-          district: startDate,  // เปลี่ยนจาก dateFrom เป็น startDate
-          region: endDate,      // เปลี่ยนจาก dateTo เป็น endDate
+          district: startDate, // เปลี่ยนจาก dateFrom เป็น startDate
+          region: endDate, // เปลี่ยนจาก dateTo เป็น endDate
         }}
         onApply={(filters) => {
           setAgentNameFilter(filters.agentName || "");
           setTeamFilter(filters.team || "");
-          setStartDate(filters.district || "");  // เปลี่ยนจาก setDateFrom เป็น setStartDate
-          setEndDate(filters.region || "");      // เปลี่ยนจาก setDateTo เป็น setEndDate
-          
+          setStartDate(filters.district || ""); // เปลี่ยนจาก setDateFrom เป็น setStartDate
+          setEndDate(filters.region || ""); // เปลี่ยนจาก setDateTo เป็น setEndDate
+
           // Update dateRange when filters are applied
           setDateRange({
             start: parseThaiDate(filters.district || ""),
-            end: parseThaiDate(filters.region || "")
+            end: parseThaiDate(filters.region || ""),
           });
-          
+
           setAppliedAgentName(filters.agentName || "");
           setAppliedTeam(filters.team || "");
           // ลบ setAppliedDateFrom และ setAppliedDateTo ออก เพราะใช้ dateRange แทน

@@ -1,7 +1,10 @@
+'use client';
 import React, { useEffect, useState } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
 import { X as XIcon } from 'lucide-react';
 import Image from "next/image";
+import ThaiDatePicker from '../components/ThaiDatePicker';
+
 export interface FilterData {
   status: string;
   region: string;
@@ -49,12 +52,22 @@ const defaultFilters: FilterData = {
   productCategory: ''
 };
 
+type DateRange = { start: Date | null; end: Date | null };
+
 export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFilters }: Props) {
   const [filters, setFilters] = useState<FilterData>(defaultFilters);
+
+  // date picker state
+  const [startDate, setStartDate] = useState<string>(''); // formatted Thai strings e.g. "01/02/2568"
+  const [endDate, setEndDate] = useState<string>('');
+  const [dateRange, setDateRange] = useState<DateRange>({ start: null, end: null });
 
   useEffect(() => {
     if (isOpen) {
       setFilters({ ...defaultFilters, ...(initialFilters || {}) });
+      // optional: if initialFilters contains date-like fields, map them here
+      // e.g. setStartDate(initialFilters?.dateFrom || '');
+      // setEndDate(initialFilters?.dateTo || '');
     }
   }, [isOpen, initialFilters]);
 
@@ -102,33 +115,6 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
     </div>
   );
 
-  const DatePickerField = ({
-    placeholder,
-    field,
-    icon
-  }: {
-    placeholder: string;
-    field: keyof FilterData;
-    icon?: React.ReactNode;
-  }) => (
-    <div className="flex-1 min-w-0 relative">
-      {icon && (
-        <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-          {icon}
-        </div>
-      )}
-      <input
-        type="date"
-        placeholder={placeholder}
-        value={filters[field]}
-        onChange={(e) => handleInputChange(field, e.target.value)}
-        className={`w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 ${
-          icon ? 'pl-10' : ''
-        }`}
-      />
-    </div>
-  );
-
   const InputField = ({
     placeholder,
     field,
@@ -140,7 +126,7 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
   }) => (
     <div className="flex-1 min-w-0 relative">
       {icon && (
-        <div className="absolute left-3 top-1/2 transform text-black">
+        <div className="absolute left-3 top-1/2 transform text-black -translate-y-1/2">
           {icon}
         </div>
       )}
@@ -159,66 +145,60 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center p-6" aria-modal="true" role="dialog">
+    <div className="fixed inset-0 z-50 bg-white/50  flex items-start justify-center p-6" aria-modal="true" role="dialog">
       {/* backdrop */}
       <div className="absolute inset-0 bg-opacity-20" onClick={onClose} />
 
-
       {/* panel */}
-      <div className="relative z-10 w-full max-w-6xl bg-white rounded-lg border overflow-auto max-h-[90vh]">
+      <div className="relative z-10 mt-30 w-full max-w-6xl bg-white rounded-lg border overflow-auto max-h-[90vh]">
         {/* header */}
         <div className="flex items-center justify-between px-6 py-4 ">
           <h3 className="text-lg font-semibold text-black">ตัวกรอง</h3>
-          <button className="btn btn-outline btn-accent px-8"> <Image
-            src="/clear.svg"
-            alt="Clear"
-            width={16}
-            height={16}
-          />เคลียร์</button>
+          <button className="btn btn-outline btn-accent px-8">
+            <Image src="/clear.svg" alt="Clear" width={16} height={16} />
+            เคลียร์
+          </button>
         </div>
-  
+
         {/* body */}
         <div className="p-6 space-y-4">
-          {/* Row 1 - Full width components */}
+          {/* Row 1 - use ThaiDatePicker (spans both columns) */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="w-full">
-              <DatePickerField
-                placeholder="ตำบล"
-                field="district"
-                icon={<Calendar size={16} />}
-              />
-            </div>
-
-            <div className="w-full">
-              <DatePickerField
-                placeholder="คิง"
-                field="region"
-                icon={<Calendar size={16} />}
+            <div className="col-span-2">
+              <ThaiDatePicker
+                startValue={startDate}
+                endValue={endDate}
+                onStartChange={(d) => setStartDate(d)}
+                onEndChange={(d) => setEndDate(d)}
+                dateRange={dateRange}
+                onDateRangeChange={(r) => setDateRange(r)}
+                placeholder={{ start: 'เลือกวันที่เริ่มต้น', end: 'เลือกวันที่สิ้นสุด' }}
               />
             </div>
           </div>
 
+          {/* rest of the form */}
           <div className="grid grid-cols-2 gap-4">
             <div className="select-floating w-full bg-white border-[#e8edf3]">
-              <select className="select bg-white " aria-label="Select floating label" id="selectFloating">
+              <select  className="select bg-white " aria-label="Select floating label" id="selectFloating1">
                 <option>มาริษา ครับผม</option>
                 <option>The Shawshank Redemption</option>
                 <option>Pulp Fiction</option>
                 <option>The Dark Knight</option>
                 <option>List</option>
               </select>
-              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectFloating">Agent name</label>
+              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectFloating1">Agent name</label>
             </div>
 
             <div className="select-floating w-full bg-white">
-              <select className="select bg-white" aria-label="Select floating label" id="selectFloating">
+              <select className="select bg-white" aria-label="Select floating label" id="selectFloating2">
                 <option>JBJB</option>
                 <option>The Shawshank Redemption</option>
                 <option>Pulp Fiction</option>
                 <option>The Dark Knight</option>
                 <option>List</option>
               </select>
-              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectFloating">Team</label>
+              <label className="select-floating-label bg-white text-gray-400" htmlFor="selectFloating2">Team</label>
             </div>
           </div>
 
@@ -251,7 +231,7 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
 
           {/* Row 3 */}
           <div className="flex flex-wrap gap-4">
-           <InputField
+            <InputField
               placeholder="ชื่อ"
               field="customerName"
             />
@@ -263,7 +243,7 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
 
           {/* Row 4 */}
           <div className="flex flex-wrap gap-4">
-             <InputField
+            <InputField
               placeholder="ทะเบียนรถ/เลขที่โฉนด"
               field="productType"
             />
@@ -275,14 +255,14 @@ export default function SearchFiltersModal({ isOpen, onClose, onApply, initialFi
               placeholder="เลขทะเบียนรถ/เลขที่โฉนด"
               field="customerEmail"
             />
-             <DropdownField
+            <DropdownField
               label="จังหวัด"
               field="province"
               options={["Group A", "Group B", "Group C", "VIP"]}
             />
           </div>
 
-          <div className="grid grid-cols-4  gap-4">
+          <div className="grid grid-cols-4 gap-4">
             <InputField
               placeholder="Lead ID"
               field="customerName"

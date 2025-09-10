@@ -1,7 +1,7 @@
-'use client';
-import React, { useState, useRef, useEffect } from 'react';
-import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
-import Image from 'next/image';
+"use client";
+import React, { useState, useRef, useEffect } from "react";
+import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 interface DateRange {
   start: Date | null;
   end: Date | null;
@@ -34,13 +34,13 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
   onDateRangeChange,
   placeholder = {
     start: "เลือกวันที่เริ่มต้น",
-    end: "เลือกวันที่สิ้นสุด"
+    end: "เลือกวันที่สิ้นสุด",
   },
   labels = {
     start: "ตั้งแต่",
-    end: "ถึง"
+    end: "ถึง",
   },
-  className = ""
+  className = "",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [leftMonth, setLeftMonth] = useState(new Date());
@@ -55,23 +55,36 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
   const pickerRef = useRef<HTMLDivElement>(null);
 
   const thaiMonths = [
-    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+    "มกราคม",
+    "กุมภาพันธ์",
+    "มีนาคม",
+    "เมษายน",
+    "พฤษภาคม",
+    "มิถุนายน",
+    "กรกฎาคม",
+    "สิงหาคม",
+    "กันยายน",
+    "ตุลาคม",
+    "พฤศจิกายน",
+    "ธันวาคม",
   ];
 
-  const thaiDays = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+  const thaiDays = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (pickerRef.current && !pickerRef.current.contains(event.target as Node)) {
+      if (
+        pickerRef.current &&
+        !pickerRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
         setIsSelectingRange(false);
         setHoveredDate(null);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Update selectedRange when dateRange prop changes
@@ -80,14 +93,14 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
   }, [dateRange]);
 
   const formatThaiDate = (date: Date): string => {
-    const day = date.getDate().toString().padStart(2, '0');
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, "0");
+    const month = (date.getMonth() + 1).toString().padStart(2, "0");
     const year = date.getFullYear() + 543;
     return `${day}/${month}/${year}`;
   };
 
   const parseThaiDate = (dateStr: string): Date | null => {
-    const parts = dateStr.split('/');
+    const parts = dateStr.split("/");
     if (parts.length !== 3) return null;
     const day = parseInt(parts[0]);
     const month = parseInt(parts[1]) - 1;
@@ -116,8 +129,10 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
   };
 
   const isDateSelected = (date: Date): boolean => {
-    if (selectedRange.start && date.getTime() === selectedRange.start.getTime()) return true;
-    if (selectedRange.end && date.getTime() === selectedRange.end.getTime()) return true;
+    if (selectedRange.start && date.getTime() === selectedRange.start.getTime())
+      return true;
+    if (selectedRange.end && date.getTime() === selectedRange.end.getTime())
+      return true;
     return false;
   };
 
@@ -131,11 +146,10 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
       if (selectedRange.start) {
         const start = selectedRange.start;
         const end = date;
-        
-        const finalRange = start <= end 
-          ? { start, end }
-          : { start: end, end: start };
-        
+
+        const finalRange =
+          start <= end ? { start, end } : { start: end, end: start };
+
         setSelectedRange(finalRange);
         setIsSelectingRange(false);
         setHoveredDate(null);
@@ -158,39 +172,39 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
     const startingDayOfWeek = firstDay.getDay();
 
     const days = [];
-    
+
     const prevMonth = new Date(year, month - 1, 0);
     for (let i = startingDayOfWeek - 1; i >= 0; i--) {
       const day = prevMonth.getDate() - i;
       days.push({
         date: new Date(prevMonth.getFullYear(), prevMonth.getMonth(), day),
-        isCurrentMonth: false
+        isCurrentMonth: false,
       });
     }
-    
+
     for (let day = 1; day <= daysInMonth; day++) {
       days.push({
         date: new Date(year, month, day),
-        isCurrentMonth: true
+        isCurrentMonth: true,
       });
     }
-    
+
     const remainingDays = 42 - days.length;
     for (let day = 1; day <= remainingDays; day++) {
       days.push({
         date: new Date(year, month + 1, day),
-        isCurrentMonth: false
+        isCurrentMonth: false,
       });
     }
-    
+
     return days;
   };
 
-  const navigateMonth = (direction: 'prev' | 'next', isLeft: boolean) => {
+  const navigateMonth = (direction: "prev" | "next", isLeft: boolean) => {
     if (isLeft) {
-      setLeftMonth(prev => {
+      setLeftMonth((prev) => {
         const newMonth = new Date(prev);
-        if (direction === 'prev') {
+        if (direction === "prev") {
           newMonth.setMonth(prev.getMonth() - 1);
         } else {
           newMonth.setMonth(prev.getMonth() + 1);
@@ -204,9 +218,9 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
         return newMonth;
       });
     } else {
-      setRightMonth(prev => {
+      setRightMonth((prev) => {
         const newMonth = new Date(prev);
-        if (direction === 'prev') {
+        if (direction === "prev") {
           newMonth.setMonth(prev.getMonth() - 1);
         } else {
           newMonth.setMonth(prev.getMonth() + 1);
@@ -221,24 +235,24 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
     }
   };
 
-  const setPresetRange = (type: 'today' | '1week' | '1month' | '4months') => {
+  const setPresetRange = (type: "today" | "1week" | "1month" | "4months") => {
     const today = new Date();
     let start: Date;
     const end: Date = new Date(today);
 
     switch (type) {
-      case 'today':
+      case "today":
         start = new Date(today);
         break;
-      case '1week':
+      case "1week":
         start = new Date(today);
         start.setDate(today.getDate() - 6);
         break;
-      case '1month':
+      case "1month":
         start = new Date(today);
         start.setMonth(today.getMonth() - 1);
         break;
-      case '4months':
+      case "4months":
         start = new Date(today);
         start.setMonth(today.getMonth() - 4);
         break;
@@ -278,20 +292,21 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-3 border-b border-[#e8edf3]">
           <button
-            onClick={() => navigateMonth('prev', isLeft)}
+            onClick={() => navigateMonth("prev", isLeft)}
             className="p-1 hover:bg-gray-100 rounded"
           >
             <ChevronLeft size={18} />
           </button>
-          
+
           <div className="text-center">
             <div className="font-semibold text-sm text-black">
-              {thaiMonths[currentMonth.getMonth()]} {currentMonth.getFullYear() + 543}
+              {thaiMonths[currentMonth.getMonth()]}{" "}
+              {currentMonth.getFullYear() + 543}
             </div>
           </div>
-          
+
           <button
-            onClick={() => navigateMonth('next', isLeft)}
+            onClick={() => navigateMonth("next", isLeft)}
             className="p-1 hover:bg-gray-100 rounded"
           >
             <ChevronRight size={18} />
@@ -301,7 +316,12 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
         {/* Days of week header */}
         <div className="grid grid-cols-7 gap-1 p-2 bg-white">
           {thaiDays.map((day, index) => (
-            <div key={day} className={`text-center text-xs font-medium py-1 ${index === 0 || index === 6 ? 'text-red-500' : 'text-gray-600'}`}>
+            <div
+              key={day}
+              className={`text-center text-xs font-medium py-1 ${
+                index === 0 || index === 6 ? "text-red-500" : "text-gray-600"
+              }`}
+            >
               {day}
             </div>
           ))}
@@ -326,12 +346,31 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
                 disabled={isDisabled}
                 className={`
                   relative h-7 text-xs rounded transition-colors
-                  ${!isCurrentMonth ? 'text-black' : 'text-black'}
-                  ${isDisabled ? 'text-gray-300 cursor-not-allowed' : 'hover:bg-[#4F6BF6] cursor-pointer'}
-                  ${isSelected ? 'bg-[#4F6BF6] text-white font-semibold' : ''}
-                  ${isInRange && !isSelected ? 'bg-[#4F6BF6] text-white' : ''}
-                  ${isToday && !isSelected ? 'bg-[#4F6BF6] text-white font-semibold' : ''}
-                  ${(isSunday || isSaturday) && isCurrentMonth && !isSelected && !isToday ? 'text-gray-300' : ''}
+                  ${
+                    !isCurrentMonth
+                      ? "text-black hover:text-white"
+                      : "text-black hover:text-white"
+                  }
+                  ${
+                    isDisabled
+                      ? "text-gray-300 cursor-not-allowed"
+                      : "hover:bg-[#4F6BF6] cursor-pointer"
+                  }
+                  ${isSelected ? "bg-[#4F6BF6] text-white font-semibold" : ""}
+                  ${isInRange && !isSelected ? "bg-[#4F6BF6] text-white" : ""}
+                  ${
+                    isToday && !isSelected
+                      ? "bg-[#4F6BF6] text-white font-semibold"
+                      : ""
+                  }
+                  ${
+                    (isSunday || isSaturday) &&
+                    isCurrentMonth &&
+                    !isSelected &&
+                    !isToday
+                      ? "text-gray-300"
+                      : ""
+                  }
                 `}
               >
                 {date.getDate()}
@@ -344,18 +383,18 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
   };
 
   return (
-    <div className={`flex gap-4 ${className}`} ref={pickerRef}>
+    <div className={`relative flex gap-4 ${className}`} ref={pickerRef}>
       {/* Start Date Input */}
       <div className="relative flex-1">
         <div className="flex flex-col gap-1">
-          {/* <span className="text-sm text-gray-600">{labels.start}</span> */}
-          <div className="input-floating max-w-sm">
+          {/* เปลี่ยนจาก max-w-sm เป็น w-full */}
+          <div className="input-floating w-full">
             <input
               type="text"
               value={startValue}
               placeholder={placeholder.start}
               readOnly
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen(true)}
               className="w-full text-[#1B222B] px-3 py-2 border border-gray-300 rounded-md bg-white text-sm cursor-pointer hover:bg-gray-100 transition-colors"
             />
             <Image
@@ -410,31 +449,31 @@ const ThaiDatePicker: React.FC<ThaiDatePickerProps> = ({
             <div className="w-48 border-l border-gray-200 p-4">
               <div className="space-y-2">
                 <button
-                  onClick={() => setPresetRange('today')}
+                  onClick={() => setPresetRange("today")}
                   className="w-full text-[#808A99] font-bold text-left px-3 py-2 text-sm rounded  hover:text-[#4F79F6] transition-colors"
                 >
                   วันนี้
                 </button>
                 <button
-                  onClick={() => setPresetRange('1week')}
+                  onClick={() => setPresetRange("1week")}
                   className="w-full text-[#808A99] font-bold text-left px-3 py-2 text-sm rounded  hover:text-[#4F79F6] transition-colors"
                 >
                   7 วันที่ผ่านมา
                 </button>
                 <button
-                  onClick={() => setPresetRange('1month')}
+                  onClick={() => setPresetRange("1month")}
                   className="w-full text-[#808A99] font-bold text-left px-3 py-2 text-sm rounded  hover:text-[#4F79F6] transition-colors"
                 >
                   1 เดือนที่ผ่านมา
                 </button>
                 <button
-                  onClick={() => setPresetRange('4months')}
+                  onClick={() => setPresetRange("4months")}
                   className="w-full text-[#808A99] font-bold text-left px-3 py-2 text-sm rounded  hover:text-[#4F79F6] transition-colors"
                 >
                   4 เดือนที่ผ่านมา
                 </button>
               </div>
-              
+
               {/* Selection Info */}
               {/* <div className="mt-4 pt-4 border-t border-gray-200">
                 <div className="text-xs text-gray-600 mb-2">ช่วงที่เลือก:</div>

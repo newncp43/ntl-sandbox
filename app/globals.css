@@ -5,8 +5,11 @@
 
 .select {
     border: 1px solid #d1d5db; /* border-gray-300 */
+    color : #959A9F;
 }
-
+.select-floating-label{
+    color : #959A9F;
+}
 /* Import Third-party override css */
 /* @import "flyonui/src/vendor/flatpickr.css"; */
 /* @import "flyonui/src/vendor/notyf.css"; */
