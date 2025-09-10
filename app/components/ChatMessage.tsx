@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import MyWork from "./MyWork";
-import NewMessages from "./NewMessages"; 
+import NewMessages from "./NewMessages";
 
 interface ChatMessageProps {
   message?: string;
@@ -18,7 +18,7 @@ interface MyWorkItem {
   id: string;
   title: string;
   subtitle?: string;
-  infoCols: { label: string; value: string }[]; 
+  infoCols: { label: string; value: string }[];
 }
 
 interface StatusOption {
@@ -78,20 +78,25 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<"new" | "mywork">("new");
   const [myWorkItems] = useState<MyWorkItem[]>(MOCK_MYWORK);
-  const [currentStatus, setCurrentStatus] = useState<StatusOption>(STATUS_OPTIONS[0]);
+  const [currentStatus, setCurrentStatus] = useState<StatusOption>(
+    STATUS_OPTIONS[0]
+  );
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setShowDropdown(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleStatusChange = (status: StatusOption) => {
@@ -100,7 +105,11 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   };
 
   return (
-      <div className={`fixed bottom-0 left-0 right-0 w-full z-50 flex justify-start pl-1 pb-1 ${!isExpanded ? 'bg-white' : ''}`}>
+    <div
+      className={`fixed bottom-0 left-0 right-0 w-full z-50 flex justify-start pl-1 pb-1 ${
+        !isExpanded ? "bg-white" : ""
+      }`}
+    >
       <div
         className={`${
           isExpanded ? "w-96 h-[570px]" : "w-96 h-10"
@@ -143,7 +152,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                     className="text-xs text-white"
                     style={{ fontFamily: "Noto Sans Thai, sans-serif" }}
                   >
-                    ({currentStatus.label})
+                    {currentStatus.label}
                   </span>
                 </div>
               )}
@@ -186,7 +195,10 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             {isExpanded && (
               <div className="flex flex-row items-center p-0 gap-2 w-88 h-5.25 flex-none order-1 self-stretch">
                 {/* Status Frame with Dropdown */}
-                <div className="relative flex flex-row items-center p-0 gap-1.5 w-15.25 h-5.25 flex-none order-0" ref={dropdownRef}>
+                <div
+                  className="relative flex flex-row items-center p-0 gap-1.5 w-15.25 h-5.25 flex-none order-0"
+                  ref={dropdownRef}
+                >
                   {/* Status Dot */}
                   <div
                     className="w-2.5 h-2.5 rounded-full flex-none order-1 border border-white"
@@ -194,11 +206,10 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                       backgroundColor: currentStatus.color,
                     }}
                   />
-                  
+
                   <button
                     className="w-15 h-5.25 flex-none order-2 flex items-center text-white cursor-pointer hover:opacity-80"
                     style={{
-                      fontFamily: "Noto Sans Thai, sans-serif",
                       fontWeight: 400,
                       fontSize: "14px",
                       lineHeight: "21px",
@@ -208,9 +219,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                       setShowDropdown(!showDropdown);
                     }}
                   >
-                    ({currentStatus.label})
+                    {currentStatus.label}
                   </button>
-
                   {/* Dropdown Menu */}
                   {showDropdown && (
                     <div className="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-10 min-w-[120px]">
@@ -269,9 +279,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                 <div className="flex flex-row items-center p-0 w-43.5 h-10 flex-none order-0 flex-grow">
                   <button
                     className={`flex flex-row justify-center items-center px-1 py-3 gap-2 w-43.5 h-10 flex-none order-0 flex-grow border-b-2 ${
-                      activeTab === "new"
-                        ? ""
-                        : "border-b border-b-[#BFC7CF]"
+                      activeTab === "new" ? "" : "border-b border-b-[#BFC7CF]"
                     }`}
                     style={{
                       borderBottomColor:
@@ -296,9 +304,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                 <div className="flex flex-row items-center p-0 w-43.5 h-10 flex-none order-1 flex-grow">
                   <button
                     className={`flex flex-row justify-center items-center px-1 py-0 gap-2 w-43.5 h-10 flex-none order-0 flex-grow border-b ${
-                      activeTab === "mywork"
-                        ? "border-b-2"
-                        : ""
+                      activeTab === "mywork" ? "border-b-2" : ""
                     }`}
                     style={{
                       borderBottomColor:
@@ -326,59 +332,58 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             {/* Tab Content */}
             {activeTab === "new" ? (
               <div className="flex flex-col p-0 w-96 h-[442px] bg-white rounded-lg flex-none order-2 self-stretch flex-grow">
-                <NewMessages 
+                <NewMessages
                   onMessageClick={(messageId) => {
-                    console.log('Message clicked:', messageId);
+                    console.log("Message clicked:", messageId);
                   }}
                 />
               </div>
             ) : (
-              <div className="flex flex-col p-3 w-96 h-[442px] bg-white rounded-lg flex-none order-2 self-stretch flex-grow">   
+              <div className="flex flex-col p-3 w-96 h-[442px] bg-white rounded-lg flex-none order-2 self-stretch flex-grow">
                 <div className="">
                   <MyWork
                     title="New (0)"
-                    badgeImageSrc="line.svg" 
+                    badgeImageSrc="line.svg"
                     infos={[
-                    { label: "Acc Name", value: "mhog" },
-                    { label: "Last Msg", value: "Morning" },
-                    { label: "Duration", value: "00:00:10" },
+                      { label: "Acc Name", value: "mhog" },
+                      { label: "Last Msg", value: "Morning" },
+                      { label: "Duration", value: "00:00:10" },
                     ]}
-                />
+                  />
                 </div>
                 <div className="mt-3">
                   <MyWork
                     title="New (3)"
-                    badgeImageSrc="line.svg" 
+                    badgeImageSrc="line.svg"
                     infos={[
-                    { label: "Acc Name", value: "mhog" },
-                    { label: "Last Msg", value: "Morning" },
-                    { label: "Duration", value: "00:00:10" },
+                      { label: "Acc Name", value: "mhog" },
+                      { label: "Last Msg", value: "Morning" },
+                      { label: "Duration", value: "00:00:10" },
                     ]}
-                />
+                  />
                 </div>
                 <div className="mt-3">
                   <MyWork
                     title="New (3)"
-                    badgeImageSrc="line.svg" 
+                    badgeImageSrc="line.svg"
                     infos={[
-                    { label: "Acc Name", value: "mhog" },
-                    { label: "Last Msg", value: "Morning" },
-                    { label: "Duration", value: "00:00:10" },
+                      { label: "Acc Name", value: "mhog" },
+                      { label: "Last Msg", value: "Morning" },
+                      { label: "Duration", value: "00:00:10" },
                     ]}
-                />
+                  />
                 </div>
                 <div className="mt-3">
                   <MyWork
                     title="New (3)"
-                    badgeImageSrc="line.svg" 
+                    badgeImageSrc="line.svg"
                     infos={[
-                    { label: "Acc Name", value: "mhog" },
-                    { label: "Last Msg", value: "Morning" },
-                    { label: "Duration", value: "00:00:10" },
+                      { label: "Acc Name", value: "mhog" },
+                      { label: "Last Msg", value: "Morning" },
+                      { label: "Duration", value: "00:00:10" },
                     ]}
-                />
+                  />
                 </div>
-                
               </div>
             )}
           </>
