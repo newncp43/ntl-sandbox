@@ -104,7 +104,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
     if (parts.length !== 3) return null;
     const day = parseInt(parts[0]);
     const month = parseInt(parts[1]) - 1;
-    const year = parseInt(parts[2]) - 543; // แปลงจากปี พ.ศ. เป็น ค.ศ.
+    const year = parseInt(parts[2]) - 543;
     return new Date(year, month, day);
   }
 
@@ -272,7 +272,12 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
     status: ["ใหม่", "ติดตาม", "ยกเลิก"][i % 4],
     oppId: `OPPID123456789012${(3463 + i).toString()}`,
     leadId: `LID-${(i + 8).toString().padStart(4, "0")}`,
-    campaign: ["application/motorcycle/refinance A", "application/motorcycle/refinance B", "application/motorcycle/refinance C", "application/motorcycle/refinance D"][i % 4],
+    campaign: [
+      "application/motorcycle/refinance A",
+      "application/motorcycle/refinance B",
+      "application/motorcycle/refinance C",
+      "application/motorcycle/refinance D",
+    ][i % 4],
     leadGroup: ["Hot", "Warm", "Cold"][i % 3],
     rating: (i % 5) + 1,
     customerName: `ลูกค้า${i + 8} ทดสอบ`,
@@ -343,7 +348,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
   }, [
     appliedAgentName,
     appliedTeam,
-    dateRange, 
+    dateRange,
     allLeads,
     sortField,
     sortDirection,
@@ -505,17 +510,6 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
     setShowModal(false);
   };
 
-  // horizontal scroll helpers
-  const scrollTableLeft = (distance = 300) => {
-    if (!tableWrapperRef.current) return;
-    tableWrapperRef.current.scrollBy({ left: -distance, behavior: "smooth" });
-  };
-
-  const scrollTableRight = (distance = 300) => {
-    if (!tableWrapperRef.current) return;
-    tableWrapperRef.current.scrollBy({ left: distance, behavior: "smooth" });
-  };
-
   return (
     <div className="min-h-screen bg-gray-50 p-4">
       {/* Breadcrumb */}
@@ -585,12 +579,12 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
             {/* Agent select — add left padding so it doesn't touch the border */}
             <div className="col-span-12 md:col-span-3 select-floating bg-white border-[#e8edf3] rounded md:pl-4">
               <select
-                className="select bg-white w-full text-sm px-2 h-9.5"
-                aria-label="Agent name"
-                id="selectAgent"
+                className="select"
+                id="selectDisabledFloating"
+                aria-label="Disabled select"
+                disabled
               >
-                <option>มาริษา ครับผม</option>
-                <option>The Shawshank Redemption</option>
+                <option>พงษ์ธเนศ นามสวัสดิ์</option>
               </select>
               <label
                 className="select-floating-label bg-white text-gray-400"
@@ -602,16 +596,16 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
             {/* Team select */}
             <div className="col-span-12 md:col-span-3 select-floating bg-white rounded md:pl-4">
               <select
-                className="select bg-white w-full text-sm px-2 h-9.5"
-                aria-label="Team"
-                id="selectTeam"
+                className="select"
+                id="selectDisabledFloating"
+                aria-label="Disabled select"
+                disabled
               >
                 <option>JBJB</option>
-                <option>The Shawshank Redemption</option>
               </select>
               <label
                 className="select-floating-label bg-white text-gray-400"
-                htmlFor="selectTeam"
+                htmlFor="selectAgent"
               >
                 Team
               </label>
@@ -652,7 +646,7 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
         <div className="relative">
           <div className="overflow-x-auto" ref={tableWrapperRef}>
             <table className="w-full min-w-[1400px] table-fixed">
-              <thead className="bg-gray-50">
+              <thead className="bg-white">
                 <tr>
                   <th className="w-32 px-6 py-3 text-sm font-bold text-[#404954] uppercase tracking-wider">
                     <div
@@ -774,9 +768,9 @@ const LeadList: React.FC<LeadListProps> = ({ className = "" }) => {
                   </th> */}
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200">
                 {currentLeads.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-gray-50">
+                  <tr key={lead.id} className="odd:bg-white even:bg-[#fbfcff] hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center justify-center">
                         <span
