@@ -8,6 +8,7 @@ import {
   MicrophoneIcon
 } from '@heroicons/react/24/outline';
 import { LogOut } from 'lucide-react';
+import NotificationDropdown from '../notifications/components/NotificationDropdown';
 
 interface HeaderProps {
   className?: string;
@@ -96,9 +97,10 @@ const Header: React.FC<HeaderProps> = ({ className = '' }) => {
             <button className="p-2 text-[#404954] hover:text-gray-600 bg-[#F3F6F9] rounded-md">
               <Image src="/people.svg" alt="User" width={20} height={20} />
             </button>
-            <button className="p-2 text-[#404954] hover:text-gray-600 bg-[#F3F6F9] rounded-md">
+            {/* <button className="p-2 text-[#404954] hover:text-gray-600 bg-[#F3F6F9] rounded-md">
               <BellIcon className="w-5 h-5" />
-            </button>
+            </button> */}
+            <NotificationDropdown/>
             <button className="p-2 text-[#404954] hover:text-gray-600 bg-[#F3F6F9] rounded-md">
               <LogOut className="w-5 h-5" />
             </button>
