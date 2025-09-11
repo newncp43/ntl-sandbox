@@ -3,6 +3,7 @@
 export function timeAgo(timestamp: string): string {
   const now = new Date(); // สร้างวัตถุ Date จากเวลาปัจจุบันของเครื่องผู้ใช้
   const past = new Date(timestamp); // สร้างวัตถุ Date จากเวลาที่ได้จาก API (เวลา UTC)
+  console.log('past:', timestamp);
   console.log('past:', past);
   // ผลลัพธ์จากการลบกันจะได้ผลต่างของเวลาที่แม่นยำ ไม่ว่า Timezone จะต่างกันหรือไม่ก็ตาม
   const seconds = Math.floor((now.getTime() - past.getTime()) / 1000);

@@ -2,7 +2,7 @@ export interface Notification {
   id: number;
   sType: string;
   sMessage: string;
-  bRead: boolean;
+  bIsRead: boolean;
   bIsImportant: boolean;
-  dCreatedAt: string; // ใช้ string สำหรับ Date/Time ที่มาจาก API
+  dCreatedate: string; // ใช้ string สำหรับ Date/Time ที่มาจาก API
 }

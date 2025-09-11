@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Notification } from '../types/notification';
 
-const WS_URL = 'ws://localhost:8080/ws';
+const WS_URL = process.env.API_WEBSOCKET_URL || 'localhost:8080';
 
-export function useWebSocket() {
+
+export function useWebSocket(userID: string) {
   const [newNotification, setNewNotification] = useState<Notification | null>(null);
 
   useEffect(() => {
-    const ws = new WebSocket(WS_URL);
+    // ws://localhost:8080/api/v1/ws/CF33159
+    const ws = new WebSocket(`ws://${WS_URL}/api/v1/ws/${userID}`);
+
 
     ws.onmessage = (event) => {
       try {
         const data = JSON.parse(event.data);
-        setNewNotification(data as Notification);
+        console.log('WebSocket data ', data);
+        if (data.type === 'notification') setNewNotification(data.data as Notification);
       } catch (error) {
         console.error('Failed to parse WebSocket message:', error);
       }
