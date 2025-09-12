@@ -37,8 +37,8 @@ const NotificationDropdown = () => {
       try {
         const data = await getNotifications(userId, 1);
         if (data.status === 'success') {
-          setUnreadCount(data.unread_count);
-          setNotifications(data.data);
+          setUnreadCount(data.unread_count ?? 0);
+          setNotifications(data.data ?? []);
           if (data.data && data.data.length < maxItemsToShow) {
             setHasMore(false);
           }
@@ -115,7 +115,7 @@ const NotificationDropdown = () => {
       // console.error('Error fetching more notifications:', newNotifications);
       if (newNotifications.status === 'success') {
         if (newNotifications.data && newNotifications.data.length > 0) {
-            setNotifications(prev => [...prev, ...newNotifications.data]);
+            setNotifications(prev => [...prev, ...(newNotifications.data ?? [])]);
             setPage(nextPage);
 
             if (newNotifications.data.length < maxItemsToShow) {
@@ -138,6 +138,7 @@ const NotificationDropdown = () => {
   const handleMarkAllAsRead = async () => {
     await markAllAsRead(userId);
     setNotifications(notifications.map(n => ({ ...n, bIsRead: true })));
+    setUnreadCount(0);
   };
   const handleNotificationClick = async (notification: Notification) => {
     await markAsRead(notification.id);
@@ -146,6 +147,7 @@ const NotificationDropdown = () => {
             n.id === notification.id ? { ...n, bIsRead: true } : n
         )
     );
+    setUnreadCount((prevCount) => prevCount - 1);
   }
 
   const getIconForType = (type: string, isRead: boolean) => {
