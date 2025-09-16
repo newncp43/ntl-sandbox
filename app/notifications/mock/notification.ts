@@ -49,7 +49,7 @@ export const mockNotifications = [
         "sEmployeeID": "CF33159",
         "sEmployeeName": "สมหมาย ใจใหญ่",
         "dDateTimeFollowUp": "0001-01-01T00:00:00Z",
-        "sReason": "ไม่บอก",
+        "sReason": "ไม่บอกจ้าาา",
         "sRemark": "",
         "sCurrentBranch": "",
         "sNewBranch": "",
